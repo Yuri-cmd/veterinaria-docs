@@ -118,3 +118,9 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - Los permisos vienen de `/auth/me` y se consultan con `can` / `canAny` / `usePermissions` (`shared/auth`). El frontend solo oculta; la API es quien decide.
 - La sede activa vive en `shared/branch` (por usuario en `localStorage`) y el cliente HTTP la envía en `X-Branch-Id` salvo en `/auth/*`. Cambiarla invalida las consultas, excepto la sesión.
 - Idioma: `index.html` usa `lang="es-PE"`.
+
+## Desplegables (`Select`)
+- `shared/ui/molecules/Select.tsx` reemplaza al `<select>` nativo, cuyo menú no se puede estilizar. Sigue el patrón *combobox* de solo selección: botón con `role="combobox"` y lista `role="listbox"`.
+- Teclado: flechas, Inicio/Fin, Enter o Espacio para elegir, Escape para cerrar y letras para saltar a una opción. Se cierra al hacer clic fuera o con Tab.
+- Variante `tone="on-primary"` para fondos de marca (barra lateral). Lo usan `BranchSelect` y los filtros de Auditoría.
+- En pruebas se opera con `getByRole('combobox', { name })` y luego `getByRole('option', { name })`; `selectOptions` ya no aplica. `QuantityInput` conserva un `<select>` nativo para la unidad.

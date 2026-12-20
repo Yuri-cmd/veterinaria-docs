@@ -28,8 +28,8 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 ### Acceso (§34)
 - [x] `users`, roles y permisos (spatie/laravel-permission 8 con *teams* = organización, ULID) + `user_branch_scopes` con FK compuesta que impide apuntar a una sede de otra organización. Super admin = `users.is_platform_admin` (solo permisos `platform.*`, sin acceso clínico).
 - [x] Roles base y matriz de permisos (`PermissionCatalog`, 12 roles de clínica) sembrados por organización con `SeedOrganizationRoles`; los ◐ condicionales se conceden al rol y los exige cada Policy clínica.
-- [ ] Login, logout, recuperación de contraseña, bloqueo progresivo, sin enumeración. (C22) Hecho en H00: login, logout, bloqueo progresivo y sin enumeración. Falta: recuperación de contraseña.
-- [ ] MFA TOTP obligatorio para roles sensibles (admin, director médico, super_admin).
+- [x] Login, logout, recuperación de contraseña, bloqueo progresivo, sin enumeración. (C22) Recuperación por correo: respuesta 202 idéntica exista o no la cuenta, enlace de un solo uso con vencimiento, contraseña de 10+ caracteres con letras y números, límite por IP y por correo, y el envío ocurre después de responder para no filtrar por tiempos. Cambiar la contraseña cierra las demás sesiones (Sanctum). Backend listo; faltan las pantallas del frontend.
+- [ ] MFA TOTP obligatorio para roles sensibles (admin, director médico, super_admin). Backend hecho: alta con QR/URI y confirmación con código, 10 códigos de recuperación de un solo uso (guardados como huella), desafío en el login con bloqueo tras 5 fallos y código TOTP no reutilizable, baja con contraseña. La obligatoriedad por rol está tras `AUTH_MFA_ENFORCED` (apagada por defecto): activarla solo cuando exista la pantalla de alta en el frontend, porque un administrador sin MFA queda limitado a `/auth/*`. Faltan las pantallas del frontend.
 - [ ] Gestión de sesiones activas y revocación.
 - [ ] Bloqueo por inactividad configurable + cambio rápido de usuario con PIN. 🆕 R13
 - [ ] *Break-glass* para soporte SaaS con motivo, expiración y notificación. 🆕 R6
@@ -44,7 +44,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] `audit_logs` automático (trait `Auditable` en Organization, Branch y User) con antes/después, motivo, IP, UA, sede y request id. La contraseña y tokens nunca se guardan; un cambio que solo toca la contraseña no genera registro.
 - [x] Append-only + cadena de hash + job de verificación. 🆕 R6 (C17). Triggers de MySQL rechazan UPDATE/DELETE en `audit_logs`, `security_events` y `access_logs`; una cadena por organización (+ `platform`) con cabeza en `audit_chain_heads` que detecta recortes; `vms:audit:verify` programado cada hora y evento crítico si se rompe. Pendiente en producción: usuario de BD de la app sin UPDATE/DELETE/TRUNCATE y particionado mensual.
 - [x] `access_logs` (servicio `AccessLogger` listo; lo invocan los módulos clínicos al exponer datos sensibles, desde H02/H03).
-- [ ] `security_events` ✔ (login correcto/fallido/bloqueado, cierre de sesión, cambios de roles y permisos, cadena rota; el correo se guarda como huella). Falta MFA (cuando exista).
+- [ ] `security_events` ✔ (login correcto/fallido/bloqueado, cierre de sesión, cambios de roles y permisos, cadena rota; el correo se guarda como huella). Incluye los eventos de MFA y de recuperación de contraseña (sin secretos ni códigos).
 - [ ] Consulta de auditoría: API ✔ (`GET /api/v1/audit/logs` y `/audit/security-events`, filtros y paginación por cursor, permiso `audit.log.view`). Falta la pantalla.
 
 ### Catálogos (§29)
