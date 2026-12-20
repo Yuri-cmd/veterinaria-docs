@@ -113,3 +113,8 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - **Escala y medidas:** texto `display-lg`, `headline-lg/md`, `title-lg/md`, `body-lg/md`, `label-lg/md/sm`, `mono-md`; radios `sm` 6, `base` 8, `md` 12, `lg` 16, `xl` 24; espaciados `gutter-xs…xl`. Controles de al menos 44 px de alto.
 - **Pendiente:** interruptor de tema oscuro, logo definitivo y fotografía original del panel de marca (hoy `login-hero.jpg` es un recorte provisional), y un token de "advertencia" propio (hoy se usa tertiary).
 - **A11y a revisar:** el borde de los campos usa `outline-variant` (contraste bajo, según el diseño) y `on-secondary-container` sobre `secondary-container` tiene poco contraste; validar con la dirección de diseño.
+## Menú, sede activa y permisos (H01)
+- `src/app/modules.ts` es la **fuente única** de módulos: de ahí salen el menú lateral y las rutas protegidas (`RequirePermission`). Agregar un módulo es agregar una entrada.
+- Los permisos vienen de `/auth/me` y se consultan con `can` / `canAny` / `usePermissions` (`shared/auth`). El frontend solo oculta; la API es quien decide.
+- La sede activa vive en `shared/branch` (por usuario en `localStorage`) y el cliente HTTP la envía en `X-Branch-Id` salvo en `/auth/*`. Cambiarla invalida las consultas, excepto la sesión.
+- Idioma: `index.html` usa `lang="es-PE"`.

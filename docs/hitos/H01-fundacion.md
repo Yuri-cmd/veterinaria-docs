@@ -53,7 +53,10 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 
 ### Frontend
 - [ ] Administración: organización, sedes, áreas, recursos, usuarios, roles, catálogos.
-- [ ] Selector de sede activa persistente.
+- [x] Selector de sede activa persistente (por usuario en `localStorage`, se envía como `X-Branch-Id`; al cambiar se invalidan las consultas).
+- [x] Menú lateral filtrado por permisos (`app/modules.ts` es la fuente única de menú y guardas de ruta) y página 403.
+- [x] Dashboard según el diseño de Stitch, con datos de demostración marcados y bloques por permiso. Se reemplaza por datos reales en H02+.
+- Usuarios de desarrollo (`APP_ENV=local`, clave `secreto-123`): `dev@vms.test` (admin), `vet@vms.test`, `recepcion@vms.test`, `laboratorio@vms.test`, `auditor@vms.test`.
 - [ ] Bandeja de tareas/alertas (vacía pero funcional).
 
 ## Criterios de aceptación
