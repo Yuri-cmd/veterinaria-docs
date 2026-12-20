@@ -52,7 +52,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [ ] Semillas: especies, razas, tipos de documento PE, ubigeo INEI, unidades, vías de administración, sexos/estado reproductivo. 🆕 R15
 
 ### Frontend
-- [x] Pantalla de auditoría (`/auditoria`): pestañas Cambios y Seguridad, filtros por fechas, acción/tipo y severidad, paginación por cursor, horas en la zona de la organización y nombre del usuario. Solo lectura. Pendiente: filtrar por usuario (requiere el listado de usuarios) y mostrar roles en español.
+- [x] Pantalla de auditoría (`/auditoria`): pestañas Cambios y Seguridad, filtros por fechas, acción/tipo y severidad, paginación por cursor, horas en la zona de la organización y nombre del usuario. Solo lectura. Incluye filtro por usuario (`GET /audit/actors`) y roles y estados en español. Los códigos de permisos se muestran tal cual (son técnicos).
 - [ ] Administración: organización, sedes, áreas, recursos, usuarios, roles, catálogos.
 - [x] Selector de sede activa persistente (por usuario en `localStorage`, se envía como `X-Branch-Id`; al cambiar se invalidan las consultas).
 - [x] Menú lateral filtrado por permisos (`app/modules.ts` es la fuente única de menú y guardas de ruta) y página 403.
