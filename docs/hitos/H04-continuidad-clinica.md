@@ -1,0 +1,55 @@
+# H04 — Continuidad clínica
+
+**Spec:** §12 Preventiva, §13 Laboratorio, §14 Imágenes, §15 Procedimientos, §19 Seguimiento, §20 Derivaciones. **Edición:** Practice (12, 19) / Clinic (resto). **Depende de:** H03. **Estado:** ⬜
+
+> Para el **MVP piloto** basta con Preventiva + Seguimiento + Importador (R16). El resto puede seguir en paralelo al piloto.
+
+## Tareas
+
+### Medicina preventiva (§12) — MVP
+- [ ] Catálogo de vacunas y antiparasitarios; protocolos por especie/edad/condición (configurables).
+- [ ] Registro de aplicación con lote, vencimiento, vía, lugar anatómico, profesional.
+- [ ] Generación de próximo refuerzo sin duplicados; fecha sugerida vs confirmada.
+- [ ] Carné de vacunación y certificado PDF.
+- [ ] Lista de pendientes/vencidos por sede.
+- [ ] Reacciones post-vacunales vinculadas a expediente.
+
+### Seguimiento (§19) — MVP
+- [ ] Seguimientos creados desde consulta, cirugía, laboratorio, alta (polimórfico al origen).
+- [ ] Tipos configurables; responsable y vencimiento (usa `tasks`).
+- [ ] Registro de contacto: contactado/no, respuesta del tutor ≠ evaluación profesional.
+- [ ] Mensaje enviado ≠ control completado.
+- [ ] Bandeja de vencidos.
+
+### Importador de datos (🆕 R16) — MVP
+- [ ] Plantillas CSV/XLSX: clientes, pacientes, vacunas, citas futuras.
+- [ ] Modo simulación, errores por fila, deduplicación, marca `source=migration`, reversión por lote.
+
+### Laboratorio (§13)
+- [ ] Catálogo de pruebas y parámetros; rangos de referencia por especie/edad/método con fuente.
+- [ ] Orden → ítems → muestra (código de barras/QR, etiqueta imprimible). 🆕 R19
+- [ ] Recepción/rechazo de muestra con motivo; cadena de custodia.
+- [ ] Resultados estructurados con unidad, bandera fuera de rango (sin diagnóstico automático).
+- [ ] Resultado parcial/final, corrección con versión; técnico ≠ validador.
+- [ ] Laboratorio externo: carga manual de PDF + referencia externa.
+- [ ] Resultado crítico → alerta con responsable. (C07)
+
+### Imágenes (§14)
+- [ ] Solicitud, estudio (modalidad, región, proyecciones), preparación.
+- [ ] Carga de archivos (DICOM/JPG/PDF) a S3 privado, conservando original y metadatos.
+- [ ] Informe con validación del informante; comparación con previos.
+- [ ] Enlace a visor externo (D07).
+
+### Procedimientos (§15)
+- [ ] Catálogo; planificado vs realizado; materiales planificados vs consumidos.
+- [ ] Consentimiento cuando corresponda; incidencias con alerta; fotos antes/después.
+
+### Derivaciones (§20)
+- [ ] Referencia con especialista/clínica destino (catálogo), motivo estructurado, prioridad.
+- [ ] Selección mínima necesaria de documentos; paquete descargable; versión enviada conservada.
+- [ ] Respuesta integrada al expediente; alertas de derivaciones sin respuesta.
+
+## Criterios de aceptación
+- [ ] Flujos §35.D (vacunación) y §35.E (laboratorio) en E2E.
+- [ ] C07 en verde.
+- [ ] Importación de datos reales anonimizados de la clínica piloto sin errores no explicados.

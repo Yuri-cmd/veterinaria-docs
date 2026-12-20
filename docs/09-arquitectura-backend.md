@@ -1,0 +1,156 @@
+﻿# Arquitectura limpia del backend (Laravel)
+
+Monolito **modular** con capas limpias dentro de cada módulo. Objetivo: que la lógica clínica no dependa de HTTP, Eloquent "mágico" ni proveedores externos, y que cada módulo pueda probarse y razonarse solo.
+Skill de apoyo: `.claude/skills/laravel-module` (genera y revisa módulos con esta estructura).
+
+## Principios
+1. **Dependencias hacia adentro:** `Http → Application → Domain`. `Infrastructure` implementa interfaces del dominio. El dominio no importa nada de `Illuminate\Http`.
+2. **Un caso de uso = una Action** (`ScheduleAppointment`, `CloseEncounter`). Es el único lugar donde vive la regla de negocio.
+3. **Controladores delgados:** validan (FormRequest), autorizan (Policy), llaman una Action, devuelven Resource. Nada más.
+4. **Módulos con fronteras:** un módulo no escribe tablas de otro. Para leer usa el `Contracts/` público del otro módulo; para reaccionar usa eventos.
+5. **Pragmatismo con Eloquent:** los modelos Eloquent son la entidad de persistencia (no se duplican en "entidades puras"); pero las reglas van en Actions, Value Objects y State machines, no en controladores ni observers ocultos.
+6. **Todo efecto externo pasa por cola** (notificaciones, PDFs, integraciones) usando outbox.
+
+## Estructura
+
+```
+backend/app/
+├── Core/                         # Compartido por todos los módulos (sin dominio clínico)
+│   ├── Tenancy/                  # BelongsToOrganization, ResolveTenant, TenantContext
+│   ├── Auth/                     # Gates base, break-glass, feature flags (R5)
+│   ├── Audit/                    # Auditable, AuditLogger, cadena de hash (R6)
+│   ├── States/                   # StateMachine, Transition, InvalidTransition
+│   ├── Clinical/                 # Addenda, LateEntry, LockVersion (R2/R3)
+│   ├── Sequences/                # Correlativos (R8)
+│   ├── Tasks/                    # tasks + alerts (R7)
+│   ├── ValueObjects/             # Quantity(value,unit), Weight, PeDocument, Phone(E.164), DateRange
+│   ├── Http/                     # ProblemDetails, ApiController base, paginación
+│   └── Support/
+└── Modules/
+    └── Scheduling/               # Ejemplo de módulo
+        ├── Domain/
+        │   ├── Enums/            # AppointmentStatus
+        │   ├── States/           # AppointmentTransitions (permitidas)
+        │   ├── ValueObjects/     # TimeSlot
+        │   ├── Rules/            # Reglas puras: OverlapPolicy, BufferRule
+        │   ├── Events/           # AppointmentConfirmed, AppointmentCancelled
+        │   ├── Exceptions/       # SlotUnavailable (mapeada a 409)
+        │   └── Contracts/        # Interfaces que el dominio necesita (AvailabilityRepository)
+        ├── Application/
+        │   ├── Actions/          # ScheduleAppointment, ConfirmAppointment, CancelAppointment
+        │   ├── Data/             # DTOs de entrada/salida (spatie/laravel-data o readonly class)
+        │   ├── Queries/          # Lecturas complejas: DailyAgendaQuery
+        │   └── Listeners/        # Reacciones a eventos de otros módulos
+        ├── Infrastructure/
+        │   ├── Models/           # Eloquent: Appointment, WaitingListEntry
+        │   ├── Repositories/     # Implementaciones de Contracts (solo si hay lógica de consulta real)
+        │   ├── Jobs/
+        │   └── Providers/        # SchedulingServiceProvider (rutas, bindings, policies, eventos)
+        ├── Http/
+        │   ├── Controllers/      # AppointmentController
+        │   ├── Requests/         # ScheduleAppointmentRequest
+        │   ├── Resources/        # AppointmentResource
+        │   └── routes.php        # Prefijo /api/v1, middleware feature:scheduling
+        ├── Policies/             # AppointmentPolicy
+        ├── Contracts/            # API pública del módulo para otros módulos (SchedulingFacade)
+        ├── Database/
+        │   ├── Migrations/
+        │   ├── Factories/
+        │   └── Seeders/
+        └── Tests/
+            ├── Unit/             # Rules, ValueObjects, Transitions
+            ├── Feature/          # Endpoints + permisos negativos + tenant
+            └── Arch/             # Fronteras del módulo
+```
+
+## Flujo de una petición
+
+```
+HTTP → Route (auth, tenant, feature:x)
+     → FormRequest (forma de los datos)
+     → Controller → $this->authorize() (Policy)
+     → Action::handle(DTO)
+          DB::transaction {
+            reglas de dominio (Rules, StateMachine, lockForUpdate)
+            persistencia (Models)
+            audit + evento de dominio
+          }
+     → Resource (JSON) | ProblemDetails (error)
+Eventos → Listeners/Jobs en cola (notificaciones, PDFs, integraciones)
+```
+
+## Ejemplo de Action
+
+```php
+final class ScheduleAppointment
+{
+    public function __construct(
+        private AvailabilityChecker $availability,
+        private Sequences $sequences,
+    ) {}
+
+    public function handle(ScheduleAppointmentData $data, User $actor): Appointment
+    {
+        return DB::transaction(function () use ($data, $actor) {
+            $patient = Patient::query()->lockForUpdate()->findOrFail($data->patientId);
+            PatientIsSchedulable::assert($patient);              // R1: no fallecidos
+            $this->availability->assertFree($data->slot, $data->resourceIds); // C06
+
+            $appointment = Appointment::create([
+                'code'       => $this->sequences->next('APT'),
+                'patient_id' => $patient->id,
+                'starts_at'  => $data->slot->start,
+                'ends_at'    => $data->slot->end,
+                'status'     => AppointmentStatus::Requested,
+                'created_by' => $actor->id,
+            ]);
+            $appointment->resources()->attach($data->resourceIds);
+
+            AppointmentScheduled::dispatch($appointment);
+            return $appointment;
+        });
+    }
+}
+```
+
+## Reglas de dependencia (verificadas con Pest Arch)
+
+```php
+arch('dominio no depende de HTTP')
+    ->expect('App\Modules\*\Domain')->not->toUse(['Illuminate\Http', 'App\Modules\*\Http']);
+arch('controladores no usan modelos de otros módulos')
+    ->expect('App\Modules\Scheduling\Http')->not->toUse('App\Modules\Clinical\Infrastructure');
+arch('actions son finales')
+    ->expect('App\Modules\*\Application\Actions')->classes()->toBeFinal();
+```
+
+## Qué NO hacer
+- Lógica de negocio en controladores, FormRequests, observers o mutators.
+- `Model::update(['status'=>...])` sin pasar por la StateMachine.
+- Llamar APIs externas dentro de la transacción o del request (usar cola).
+- Repositorios "por si acaso" que solo envuelven `Model::find`. Se crean cuando hay consulta compleja o se necesita una interfaz.
+- Helpers globales con lógica de dominio.
+- Consultas sin scope de tenant (`withoutGlobalScopes` solo en `Core/Tenancy` y con test).
+
+## Base de datos (MySQL 8.0, ADR-0005)
+- InnoDB, `utf8mb4_0900_ai_ci`, modo estricto; conexión en UTC (`time_zone='+00:00'`).
+- `dateTime('x', 6)` en UTC para todo instante (nunca `timestamp`, límite 2038); `date` para fechas clínicas sin hora; columna `*_precision` (`day|month|year`) cuando es estimada (R20).
+- ULID `CHAR(26)`; índices compuestos empezando por `organization_id`.
+- Restricciones en BD además de en código: FKs (compuestas `(organization_id, id)` en relaciones críticas), `CHECK (ends_at > starts_at)`, `UNIQUE (organization_id, microchip)`.
+- Unicidad condicional → columna generada + UNIQUE (MySQL no tiene índices parciales).
+- **Solapamientos** (agenda, camas, quirófanos): no hay restricción de exclusión; patrón obligatorio:
+
+```php
+DB::transaction(function () use ($slot, $resourceIds) {
+    Resource::whereIn('id', $resourceIds)->orderBy('id')->lockForUpdate()->get(); // serializa por recurso
+    $overlap = AppointmentResource::whereIn('resource_id', $resourceIds)
+        ->whereHas('appointment', fn ($q) => $q->active()
+            ->where('starts_at', '<', $slot->end)->where('ends_at', '>', $slot->start))
+        ->exists();
+    if ($overlap) throw new SlotUnavailable();   // → 409
+    // ... crear cita
+});
+```
+  `orderBy('id')` en el bloqueo evita deadlocks cuando dos transacciones toman varios recursos.
+- Búsqueda: columna `search_text` normalizada + índice FULLTEXT `WITH PARSER ngram`.
+- Migraciones pequeñas (MySQL no revierte DDL dentro de transacciones).

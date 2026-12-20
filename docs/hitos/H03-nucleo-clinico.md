@@ -1,0 +1,58 @@
+# H03 — Núcleo clínico
+
+**Spec:** §8 Consultas, §9 Historia clínica, §10 Diagnósticos, §11 Recetas y tratamientos, §24 Documentos. **Edición:** Practice. **Depende de:** H02. **Estado:** ⬜
+
+## Tareas
+
+### Consulta (§8)
+- [ ] `clinical_encounters` vinculada a paciente, cliente, admisión/cita, sede, profesional, tipo.
+- [ ] Anamnesis estructurada; marca dato reportado vs observado.
+- [ ] Examen general y por sistemas con valores `normal / anormal / no_evaluado` (nunca default "normal"). 
+- [ ] Formularios configurables por especie/especialidad/tipo (definición JSON validada; datos en columnas/tablas).
+- [ ] Evaluación: diagnósticos presuntivo/diferencial/confirmado, gravedad, pronóstico.
+- [ ] Plan vinculado a órdenes (recetas, procedimientos, futuros lab/imágenes).
+- [ ] Cierre con reglas de completitud; cerrado = inmutable; correcciones por adenda. (C02)
+- [ ] Bloqueo optimista en edición concurrente. 🆕 R2 (C15)
+- [ ] `occurred_at` vs `recorded_at` + marca de registro tardío. 🆕 R3 (C19)
+- [ ] Autoguardado de borrador en servidor. 🆕 R3
+- [ ] Plantillas/macros por motivo, "copiar desde última consulta", "todo normal" explícito. 🆕 R18
+- [ ] Notas restringidas (`restricted`).
+
+### Historia clínica (§9)
+- [ ] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica).
+- [ ] Filtros por tipo, fecha, profesional, diagnóstico.
+- [ ] Resumen: alertas, alergias, medicación activa, últimas mediciones, gráfico de peso.
+- [ ] Exportación PDF completa o parcial con motivo + `access_logs`.
+
+### Diagnósticos (§10)
+- [ ] Catálogo con sinónimos, clasificación, aplicabilidad por especie, riesgo/zoonosis.
+- [ ] `encounter_diagnoses` y `patient_diagnoses` (problemas activos/resueltos) con estado y fecha.
+- [ ] Desactivar/sustituir, nunca borrar si fue usado.
+- [ ] Seleccionar diagnóstico nunca genera receta automáticamente.
+
+### Recetas y tratamientos (§11)
+- [ ] Catálogo de medicamentos (principio activo, forma, concentración, presentación, controlado sí/no). (D09)
+- [ ] Receta con peso usado + fecha, profesional con credencial vigente. (C03)
+- [ ] Posología estructurada con unidades estandarizadas y conversiones centralizadas. 🆕 R4
+- [ ] Calculadora de dosis como ayuda; guarda cálculo, peso, concentración usados.
+- [ ] Bloqueo por alergia/contraindicación con override motivado y auditado. 🆕 R4 (C14)
+- [ ] Alertas de límite de dosis por especie y de peso desactualizado. 🆕 R4
+- [ ] Planes terapéuticos; estados de tratamiento de §2.
+- [ ] Modificar = nueva versión; anular con motivo; correlativo legal. 🆕 R8 (C16)
+- [ ] Separación prescrito / dispensado / administrado (tablas distintas). (C04)
+- [ ] Registro de reacciones adversas.
+
+### Documentos (§24)
+- [ ] Plantillas versionadas por organización/sede (no se sobrescriben si fueron usadas).
+- [ ] Generación PDF (D02) con numeración, metadatos, hash SHA-256; copia exacta inmutable.
+- [ ] Estados borrador/emitido/firmado/anulado/sustituido.
+- [ ] Firma simple en pantalla con evidencia (fecha, IP, dispositivo, firmante) — no rotulada como "firma digital". (D08)
+- [ ] Plantillas mínimas: consentimiento consulta, receta, informe, constancia, certificado de defunción, consentimiento de eutanasia. 🆕 R1
+- [ ] Subida de archivos: MIME real, tamaño, antivirus en cola. 🆕 R10 (C21)
+- [ ] Formularios de contingencia imprimibles (consulta, triaje). 🆕 R3
+
+## Criterios de aceptación
+- [ ] Flujo §35.A completo (1–10) en E2E.
+- [ ] C02, C03, C04, C14, C15, C16, C19, C21 en verde.
+- [ ] Una receta impresa contiene los campos exigidos por Ley 31151 (validado por asesoría).
+- [ ] Un veterinario del piloto registra una consulta típica en tiempo ≤ al papel (medido).

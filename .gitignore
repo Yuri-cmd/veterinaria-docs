@@ -1,0 +1,10 @@
+# Código: cada uno tiene su propio repositorio (veterinaria-back y veterinaria-front)
+/backend/
+/frontend/
+
+# Configuración local de Claude Code (puede contener rutas y permisos personales)
+.claude/settings.local.json
+
+.env
+.env.*
+*.log

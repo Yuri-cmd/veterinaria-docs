@@ -1,0 +1,56 @@
+# H02 — Identidad y operación
+
+**Spec:** §4 Clientes, §5 Pacientes, §6 Agenda, §7 Admisión y triaje, §3 (panel de cola), §27 (horarios). **Edición:** Practice. **Depende de:** H01. **Estado:** ⬜
+
+## Tareas
+
+### Clientes (§4)
+- [ ] `clients` (persona natural/jurídica, tipo y nro. de documento normalizado), contactos, direcciones con ubigeo.
+- [ ] Búsqueda unificada (documento, teléfono, correo, nombre) con `search_text` normalizado + FULLTEXT `ngram`. 🆕 R9
+- [ ] Detección de posibles duplicados al crear + fusión controlada y reversible (`merge_logs`). 🆕 R9
+- [ ] Preferencias (canal, horario, opt-in marketing separado de operativo).
+- [ ] Responsables alternos y autorizaciones con alcance, evidencia, vigencia (recoger ≠ recibir info ≠ autorizar procedimiento).
+- [ ] Registro de verificación de identidad (método, quién, cuándo). 🆕 R14
+- [ ] Historial del cliente (mascotas, citas, comunicaciones, consentimientos).
+- [ ] Solicitudes de datos personales (ARCO) registrables.
+
+### Pacientes (§5)
+- [ ] `patients` (código por organización, especie obligatoria, raza, sexo, nacimiento exacto o estimado/parcial). 🆕 R20
+- [ ] `patient_owners` N:M con titularidad, relación y permisos.
+- [ ] Identificadores (microchip con unicidad, tatuaje), fotos múltiples (EXIF limpiado). 🆕 R10
+- [ ] Antecedentes con fuente y fecha de confirmación; alergias por principio activo (prepara R4).
+- [ ] Alertas del paciente visibles en agenda/admisión/consulta.
+- [ ] `patient_weights` como eventos fechados (no un campo).
+- [ ] Estado vital + acción `RegisterPatientDeath` con efectos (cancela citas, cierra recordatorios, bloquea nuevas citas). 🆕 R1 (C13)
+- [ ] Fusión de paciente provisional con expediente existente (necesario para emergencias).
+- [ ] Ficha del paciente + etiqueta/QR + resumen de emergencia.
+
+### Personal: horarios (§27)
+- [ ] `staff_schedules`, ausencias, vacaciones, guardias.
+
+### Agenda (§6)
+- [ ] Servicios con duración, buffer y recursos requeridos.
+- [ ] Disponibilidad calculada (horario sede ∩ horario profesional − bloqueos − citas).
+- [ ] Citas con estados de §2 y transiciones controladas; motivo obligatorio para cancelar/inasistencia.
+- [ ] Anti-solapamiento con bloqueo de fila del recurso (`FOR UPDATE`) + verificación de rango + test concurrente. 🆕 R2 (C06)
+- [ ] Recurrencia simple (controles periódicos).
+- [ ] Lista de espera.
+- [ ] Calendario día/semana/mes por profesional, sala y sede (frontend).
+- [ ] Bloqueo de citas para paciente fallecido/inactivo. 🆕 R1
+
+### Admisión y triaje (§7)
+- [ ] Admisión desde cita o sin cita; paciente provisional permitido.
+- [ ] Signos vitales con unidad, hora y autor (`vital_signs` reutilizable en H03).
+- [ ] Triaje con escalas configurables, banderas clínicas, prioridad con historial de cambios.
+- [ ] Destino (espera, consulta, emergencia, hospitalización, derivación) con quién/cuándo.
+- [ ] Ticket de admisión imprimible (térmica 80 mm). 🆕 R19
+
+### Panel de cola (§3 parcial)
+- [ ] Panel en tiempo real (Reverb): en espera, en triaje, en consulta, finalizados; por sede.
+- [ ] No mostrar datos clínicos a roles sin permiso.
+
+## Criterios de aceptación
+- [ ] Flujo §35.A pasos 1–5 de punta a punta en E2E (Playwright).
+- [ ] C05, C06, C08, C13 en verde.
+- [ ] Buscar "jose perez" encuentra "José Pérez"; crear duplicado obvio muestra advertencia.
+- [ ] Dos recepcionistas reservando el mismo hueco a la vez: solo una tiene éxito.

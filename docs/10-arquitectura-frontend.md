@@ -1,0 +1,115 @@
+# Arquitectura del frontend (React) — features + diseño atómico
+
+Dos ejes combinados:
+- **Por funcionalidad (feature-sliced):** el código de negocio se agrupa por módulo (`patients`, `scheduling`, `clinical`...), espejo de los módulos del backend.
+- **Diseño atómico** para la UI reutilizable: átomos → moléculas → organismos → plantillas → páginas.
+
+Skill de apoyo: `.claude/skills/react-feature` (genera y revisa features y componentes con esta estructura).
+
+## Estructura
+
+```
+frontend/src/
+├── app/                      # Arranque: providers, router, QueryClient, i18n, theme, error boundary
+│   ├── providers/
+│   ├── router/               # rutas por feature, guardas por permiso/feature flag
+│   └── main.tsx
+├── shared/                   # Sin conocimiento del dominio veterinario
+│   ├── ui/                   # DISEÑO ATÓMICO (design system)
+│   │   ├── atoms/            # Button, Input, Label, Badge, Icon, Spinner, Avatar
+│   │   ├── molecules/        # FormField, SearchBox, DateRangePicker, QuantityInput, StatusBadge
+│   │   ├── organisms/        # DataTable, Modal, Drawer, Timeline, CalendarGrid, ConfirmDialog
+│   │   └── templates/        # AppShell, ListDetailLayout, WizardLayout, PrintLayout
+│   ├── api/                  # cliente HTTP, tipos generados de OpenAPI, manejo ProblemDetails
+│   ├── lib/                  # fechas/zona horaria, unidades, formateadores, validadores (DNI, RUC)
+│   ├── hooks/                # useDebounce, useHotkeys, useIdleLock (R13)
+│   └── auth/                 # sesión, usePermission, useFeature, <Can>
+├── entities/                 # Modelos de dominio reutilizables entre features
+│   ├── patient/              # PatientCard, PatientAlertsBanner, usePatient, tipos
+│   ├── client/
+│   └── staff/
+├── features/                 # Un caso de uso de UI por carpeta
+│   ├── scheduling/
+│   │   ├── api/              # queries y mutations (TanStack Query): useAppointments, useScheduleAppointment
+│   │   ├── model/            # esquemas Zod, mapeos, lógica de UI pura (estados permitidos)
+│   │   ├── components/       # organismos propios: AppointmentForm, AvailabilityGrid
+│   │   ├── pages/            # páginas enrutables: AgendaPage, AppointmentDetailPage
+│   │   ├── routes.tsx
+│   │   └── index.ts          # API pública de la feature (lo único importable desde fuera)
+│   ├── clinical/
+│   ├── admission/
+│   └── ...
+└── test/                     # utilidades de test, MSW handlers
+```
+
+## Niveles atómicos: qué va en cada uno
+
+| Nivel | Definición | Ejemplo VMS | Puede usar |
+|---|---|---|---|
+| Átomo | Elemento indivisible, sin lógica de negocio | `Button`, `Input`, `Badge` | nada del proyecto |
+| Molécula | Combinación pequeña con una responsabilidad | `FormField` (label+input+error), `QuantityInput` (valor+unidad) | átomos |
+| Organismo | Bloque de UI completo y genérico | `DataTable`, `Timeline`, `CalendarGrid` | átomos, moléculas |
+| Template | Estructura de página sin datos | `ListDetailLayout`, `PrintLayout` | todo `shared/ui` |
+| Página | Template + datos reales de una feature | `AgendaPage` (en `features/*/pages`) | todo |
+
+Organismos **de dominio** (p. ej. `PatientAlertsBanner`, `PrescriptionForm`) viven en `entities/` o `features/`, no en `shared/ui`.
+
+## Reglas de dependencia
+
+```
+app → features → entities → shared
+```
+- `shared` no importa de `entities`/`features`.
+- Una feature no importa archivos internos de otra; solo su `index.ts`.
+- Se verifican con `eslint-plugin-boundaries` en CI.
+
+## Datos y estado
+- **Estado de servidor:** solo TanStack Query (nada de duplicarlo en Redux/Zustand). Claves: `['patients', id]`, `['appointments', {branchId, date}]`.
+- **Estado de UI local:** `useState`/`useReducer`; Zustand solo para estado global de UI (sede activa, preferencias).
+- **Formularios:** React Hook Form + Zod; los esquemas Zod reflejan las reglas del backend, pero el backend es la verdad (errores 422 se mapean a campos).
+- **Tiempo real:** eventos Reverb invalidan queries, no editan la caché a mano.
+- **Conflictos (409, R2):** mostrar diff y permitir recargar; nunca reintentar sobrescribiendo.
+
+## Permisos en la UI
+`<Can permission="prescription.issue">` y `useFeature('laboratory')` solo **ocultan**; la API decide. Ninguna regla de permiso se calcula en el cliente.
+
+## Ejemplo de feature
+
+```tsx
+// features/scheduling/api/useScheduleAppointment.ts
+export function useScheduleAppointment() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: ScheduleInput) =>
+      api.post('/appointments', input, { headers: { 'Idempotency-Key': crypto.randomUUID() } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['appointments'] }),
+  });
+}
+
+// features/scheduling/pages/AgendaPage.tsx
+export function AgendaPage() {
+  const { data, isLoading } = useAppointments(useAgendaFilters());
+  return (
+    <ListDetailLayout
+      header={<AgendaToolbar />}
+      list={<CalendarGrid events={data ?? []} loading={isLoading} />}
+    />
+  );
+}
+```
+
+## Calidad
+- TypeScript `strict`, sin `any` (regla ESLint).
+- Accesibilidad AA en átomos (foco, `aria-*`, contraste): si el átomo es accesible, todo lo es.
+- Storybook para `shared/ui` (catálogo vivo del design system).
+- Tests: átomos/moléculas con Testing Library; features con MSW; flujos con Playwright.
+- Fechas siempre a través de `shared/lib/datetime` (zona horaria de la organización).
+
+## Sistema de diseño (tokens)
+Los colores, tipografías, escala de texto, radios y espaciados se definen **una sola vez** en `src/index.css`: variables `--vms-*` en `:root` (claro) y `.dark` (oscuro), expuestas a Tailwind v4 con `@theme inline`. Los componentes los usan por nombre: `bg-primary`, `text-on-surface`, `border-outline-variant`, `bg-error-container`, `text-headline-lg`, `p-gutter-lg`... Nunca hexadecimales ni colores de Tailwind sueltos (`teal-700`, `slate-600`). Fuente del diseño: exportación de Stitch (paleta completa claro y oscuro).
+- **Paleta (Material 3, "VMS Veterinaria"):** primary `#005E53`, primary-container `#00796B`, secondary `#44655E`, tertiary `#843F29`, surface/background `#F6FAF8`, on-surface `#181D1B`, error `#BA1A1A`, outline `#6E7A76`, outline-variant `#BDC9C5`. El tema oscuro ya tiene todos sus tokens (`.dark`); falta el interruptor en la interfaz.
+- **Tipografías (autoalojadas con `@fontsource`, sin pedir nada a Google):** `font-display`/`font-headline` = Alatsi (solo peso 400, sin negrita), `font-title`/`font-body`/`font-label` = Instrument Sans (400/500/600), `font-mono` = Red Hat Mono (códigos y cantidades).
+- **Iconos:** Material Symbols Outlined, subconjunto autoalojado (`src/assets/fonts/material-symbols-outlined.woff2`). Se usan con `<Icon name="..." />`; para un icono nuevo hay que regenerar el subconjunto.
+- **Escala y medidas:** texto `display-lg`, `headline-lg/md`, `title-lg/md`, `body-lg/md`, `label-lg/md/sm`, `mono-md`; radios `sm` 6, `base` 8, `md` 12, `lg` 16, `xl` 24; espaciados `gutter-xs…xl`. Controles de al menos 44 px de alto.
+- **Pendiente:** interruptor de tema oscuro, logo definitivo y fotografía original del panel de marca (hoy `login-hero.jpg` es un recorte provisional), y un token de "advertencia" propio (hoy se usa tertiary).
+- **A11y a revisar:** el borde de los campos usa `outline-variant` (contraste bajo, según el diseño) y `on-secondary-container` sobre `secondary-container` tiene poco contraste; validar con la dirección de diseño.
