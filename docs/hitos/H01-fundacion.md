@@ -41,11 +41,11 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [ ] Alerta de credencial por vencer (usa `alerts`).
 
 ### Auditoría y seguridad (§31)
-- [ ] `audit_logs` automático (trait `Auditable`) con antes/después, motivo, IP, UA, sede.
-- [ ] Append-only + cadena de hash + job de verificación. 🆕 R6 (C17)
-- [ ] `access_logs` (lecturas/descargas/exportaciones sensibles).
-- [ ] `security_events` (login fallido, MFA, cambios de permisos).
-- [ ] Pantalla de consulta de auditoría con filtros (rol auditor).
+- [x] `audit_logs` automático (trait `Auditable` en Organization, Branch y User) con antes/después, motivo, IP, UA, sede y request id. La contraseña y tokens nunca se guardan; un cambio que solo toca la contraseña no genera registro.
+- [x] Append-only + cadena de hash + job de verificación. 🆕 R6 (C17). Triggers de MySQL rechazan UPDATE/DELETE en `audit_logs`, `security_events` y `access_logs`; una cadena por organización (+ `platform`) con cabeza en `audit_chain_heads` que detecta recortes; `vms:audit:verify` programado cada hora y evento crítico si se rompe. Pendiente en producción: usuario de BD de la app sin UPDATE/DELETE/TRUNCATE y particionado mensual.
+- [x] `access_logs` (servicio `AccessLogger` listo; lo invocan los módulos clínicos al exponer datos sensibles, desde H02/H03).
+- [ ] `security_events` ✔ (login correcto/fallido/bloqueado, cierre de sesión, cambios de roles y permisos, cadena rota; el correo se guarda como huella). Falta MFA (cuando exista).
+- [ ] Consulta de auditoría: API ✔ (`GET /api/v1/audit/logs` y `/audit/security-events`, filtros y paginación por cursor, permiso `audit.log.view`). Falta la pantalla.
 
 ### Catálogos (§29)
 - [ ] Mecanismo genérico de catálogo versionado con estado (activo/inactivo) y "no borrar si referenciado".
@@ -58,7 +58,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 
 ## Criterios de aceptación
 - [ ] C01 `TenantIsolationTest` cubre todos los endpoints de H01 (hoy cubre `branches` y `/me`; crece con cada endpoint).
-- [ ] C12, C17, C18, C22 en verde.
+- [ ] C12, C17, C18, C22 en verde (C17 ✔, C22 ✔; faltan C12 y C18).
 - [x] Usuario con rol en sede A no ve datos de sede B salvo permiso explícito (`admin.branches.all_access`).
-- [ ] Cambiar un permiso queda auditado (pendiente: `audit_logs`) y surte efecto sin reiniciar sesión (✔ probado).
+- [x] Cambiar un permiso queda auditado y surte efecto sin reiniciar sesión (probado).
 - [ ] Ningún catálogo referenciado puede eliminarse (solo desactivarse).
