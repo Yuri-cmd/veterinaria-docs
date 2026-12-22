@@ -182,3 +182,8 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - `App\Modules\Staff`: `staff` (ficha), `staff_specialties` (códigos del catálogo `specialty`) y `credentials` (CMVP).
 - Atribución profesional ≠ rol: los módulos clínicos deben exigir `Staff::hasValidProfessionalCredential()` además del permiso para prescribir, diagnosticar o firmar.
 - Rutas con `{id}`: se resuelven en el controlador (`Staff::query()->whereKey($id)->firstOrFail()`), no con el enlace automático de rutas, que corre antes de que `tenant` fije la clínica y daría 404 siempre.
+
+## Sedes: áreas, recursos y calendario (H01)
+- `areas` y `resources` cuelgan de una sede con FK compuesta `(organization_id, branch_id)`. La agenda (H02) reserva contra `resources`; si `is_exclusive`, una reserva a la vez.
+- `BranchCalendar` responde si una sede abre un día y en qué tramos (hora local de la clínica), restando feriados nacionales (`PeruHolidays`, calculados por año) y días no laborables propios (`holidays`). Un feriado extraordinario se registra como día propio.
+- Datos de ejemplo en local: `DemoFacilitiesSeeder` (4 áreas, 7 recursos y horario lunes a sábado por sede).

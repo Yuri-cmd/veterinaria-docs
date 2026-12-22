@@ -19,8 +19,8 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 
 ### Organización y administración (§29)
 - [x] `organizations` (razón social, RUC validado con dígito verificador, zona horaria, moneda, idioma). Falta: logo.
-- [ ] `branches` ✔ (con `UNIQUE (organization_id, id)` para FKs compuestas). Faltan `areas`, `rooms`, `resources` (tipo, capacidad, exclusivo sí/no).
-- [ ] Horario de atención por sede + feriados. 🆕 R15
+- [x] `branches` ✔ (con `UNIQUE (organization_id, id)` para FKs compuestas), `areas` (tipo de área) y `resources` (consultorio, quirófano, cama, canil, jaula, equipo…; capacidad, exclusivo sí/no, área opcional). Los consultorios son recursos de tipo `consulting_room`: no hay tabla `rooms` aparte. FKs compuestas con la organización; `lock_version`; API por sede.
+- [x] Horario de atención por sede + feriados. 🆕 R15 `branch_hours` (tramos por día, sin cruces), feriados nacionales calculados en `PeruHolidays` (incluye Jueves y Viernes Santo) y días no laborables propios de la clínica o de una sede; `BranchCalendar::day()` / `isOpenAt()` para la agenda.
 - [ ] Planes/ediciones: `organization_features` + middleware `feature:` + flags en `/me`. 🆕 R5
 - [ ] Separación configuración global (SaaS) vs por organización.
 - [ ] Onboarding: comando `php artisan vms:onboard` ✔ (organización + primera sede + admin + roles base, en una transacción; la contraseña no va por argumento). Falta la pantalla SaaS.
