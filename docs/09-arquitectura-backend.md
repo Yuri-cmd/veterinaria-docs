@@ -166,3 +166,8 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - **Adendas:** un registro cerrado no se edita: `Addenda::add($registro, $texto, $autor, $motivo)`.
 - **Pruebas del Core:** usan `Tests\Support\TestDocument` (tabla que solo existe en el entorno de pruebas).
 
+
+## Tareas y alertas (R7)
+- `App\Core\Tasks\Tasks::open()` y `Alerts::raise()` son la única forma de crear trabajo para una persona o un rol (`Assignee::user()` / `Assignee::role()`). Con `dedupeKey` son idempotentes: un módulo puede llamarlos en cada evento sin duplicar.
+- Las tareas pasan por `StateMachine` (open → in_progress → done/cancelled) con `lock_version`: si dos personas del mismo rol actúan a la vez, la segunda recibe 409.
+- `Inbox` filtra por usuario, roles y sede activa (o sin sede). La API está en `/api/v1/inbox/*` con permiso `tasks.inbox.view`, que tienen todos los roles base.

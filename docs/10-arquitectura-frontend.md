@@ -139,3 +139,7 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - **Temporizador de inactividad** (`app/layout/useIdleLock.ts`): bloquea al cumplirse `security.idle_lock_minutes` sin actividad y, cuando hay actividad, avisa al servidor como mucho una vez por tercio del plazo (`pingSession`) para que no bloquee a quien escribe sin hacer peticiones. Es comodidad; la seguridad la aplica el servidor.
 - **`/seguridad`** reúne MFA, sesiones activas y PIN. Las operaciones sensibles piden la contraseña (`PasswordConfirmForm`).
 
+
+## Bandeja de trabajo (H01)
+- `features/inbox`: página `/bandeja` (alertas + tareas pendientes/cerradas) y `InboxBell`, la campana de la barra superior, que consulta `/inbox/summary` cada minuto.
+- Cada acción envía el `lock_version` visto; ante un 409 se avisa y se recarga la lista. Cancelar exige motivo.

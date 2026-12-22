@@ -14,7 +14,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] Servicio de adendas polimórfico (`addenda`). `App\Core\Records`: `Addenda::add()` con motivo de catálogo, autor y hora del servidor; solo inserción (modelo y triggers de MySQL); en la bitácora del registro queda el motivo, no el texto. Trait `HasAddenda`.
 - [x] Bloqueo optimista (`lock_version`) reutilizable. 🆕 R2 `App\Core\Concurrency\HasLockVersion` + `$table->lockVersion()`: `saveWithVersion($vista)` bloquea la fila, compara y responde 409 `stale_record` con la versión vigente y los campos en conflicto (tuyo vs actual).
 - [x] Servicio de correlativos `sequences` con `FOR UPDATE`. 🆕 R8 `App\Core\Sequences`: por organización, sede opcional, tipo y año (o serie continua); se pide dentro de la transacción del documento, así un fallo no deja huecos; formato `RX-2026-000123`.
-- [ ] Núcleo `tasks` + `alerts` (polimórficos, asignación a usuario/rol, vencimiento). 🆕 R7
+- [x] Núcleo `tasks` + `alerts` (polimórficos, asignación a usuario/rol, vencimiento). 🆕 R7
 - [x] Catálogo de motivos (cancelación, anulación, override) en lugar de texto libre. 🆕 R15 `reason_codes` con motivos del sistema (migración) para cancelación de cita, anulación, autorización excepcional, registro tardío y adenda; cada organización agrega los suyos o desactiva uno del sistema. `ReasonCodes::resolve()` exige el detalle cuando el motivo es "Otro"; regla `ValidReasonCode`. Falta la pantalla (va con Administración).
 
 ### Organización y administración (§29)
@@ -59,7 +59,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] Menú lateral filtrado por permisos (`app/modules.ts` es la fuente única de menú y guardas de ruta) y página 403.
 - [x] Dashboard según el diseño de Stitch, con datos de demostración marcados y bloques por permiso. Se reemplaza por datos reales en H02+.
 - Usuarios de desarrollo (`APP_ENV=local`, clave `secreto-123`): `dev@vms.test` (admin), `vet@vms.test`, `recepcion@vms.test`, `laboratorio@vms.test`, `auditor@vms.test`.
-- [ ] Bandeja de tareas/alertas (vacía pero funcional).
+- [x] Bandeja de tareas/alertas (`/bandeja`, campana con contador en la barra superior).
 
 ## Criterios de aceptación
 - [ ] C01 `TenantIsolationTest` cubre todos los endpoints de H01 (hoy cubre `branches` y `/me`; crece con cada endpoint).
