@@ -187,3 +187,9 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - `areas` y `resources` cuelgan de una sede con FK compuesta `(organization_id, branch_id)`. La agenda (H02) reserva contra `resources`; si `is_exclusive`, una reserva a la vez.
 - `BranchCalendar` responde si una sede abre un día y en qué tramos (hora local de la clínica), restando feriados nacionales (`PeruHolidays`, calculados por año) y días no laborables propios (`holidays`). Un feriado extraordinario se registra como día propio.
 - Datos de ejemplo en local: `DemoFacilitiesSeeder` (4 áreas, 7 recursos y horario lunes a sábado por sede).
+
+## Planes y módulos contratados (R5, C18)
+- Todo módulo contratable protege sus rutas con `feature:<clave>` después de `tenant` (claves en `App\Core\Features\FeatureCatalog::FEATURES`). Sin contrato: 403 `feature_not_contracted`. Desactivado: solo GET (403 `feature_read_only` al escribir). Los datos nunca se borran.
+- El núcleo (agenda básica, clientes, pacientes, historia, bandeja, catálogos, personal, auditoría) no lleva `feature:`.
+- Antes de crear sedes o usuarios: `app(PlanLimits::class)->assertCanAdd('branches'|'users', $organizationId)`.
+- El frontend oculta lo que no está en `features` y muestra en solo lectura lo de `features_read_only`; la API lo impone igual.

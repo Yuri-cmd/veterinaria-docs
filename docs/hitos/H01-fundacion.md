@@ -21,7 +21,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] `organizations` (razón social, RUC validado con dígito verificador, zona horaria, moneda, idioma). Falta: logo.
 - [x] `branches` ✔ (con `UNIQUE (organization_id, id)` para FKs compuestas), `areas` (tipo de área) y `resources` (consultorio, quirófano, cama, canil, jaula, equipo…; capacidad, exclusivo sí/no, área opcional). Los consultorios son recursos de tipo `consulting_room`: no hay tabla `rooms` aparte. FKs compuestas con la organización; `lock_version`; API por sede.
 - [x] Horario de atención por sede + feriados. 🆕 R15 `branch_hours` (tramos por día, sin cruces), feriados nacionales calculados en `PeruHolidays` (incluye Jueves y Viernes Santo) y días no laborables propios de la clínica o de una sede; `BranchCalendar::day()` / `isOpenAt()` para la agenda.
-- [ ] Planes/ediciones: `organization_features` + middleware `feature:` + flags en `/me`. 🆕 R5
+- [x] Planes/ediciones: `organization_features` + middleware `feature:` + flags en `/me`. 🆕 R5 Ediciones Esencial, Profesional e Integral (`FeatureCatalog`, propuesta a validar por el área comercial) con límites de sedes, usuarios y almacenamiento (`PlanLimits`). Un módulo desactivado queda en solo lectura (`features_read_only` en `/me`). Las clínicas existentes pasaron a Integral. API de plataforma `platform.plans.manage`.
 - [ ] Separación configuración global (SaaS) vs por organización.
 - [ ] Onboarding: comando `php artisan vms:onboard` ✔ (organización + primera sede + admin + roles base, en una transacción; la contraseña no va por argumento). Falta la pantalla SaaS.
 
@@ -63,7 +63,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 
 ## Criterios de aceptación
 - [ ] C01 `TenantIsolationTest` cubre todos los endpoints de H01 (hoy cubre `branches` y `/me`; crece con cada endpoint).
-- [ ] C12, C17, C18, C22 en verde (C12 ✔ `StaffOffboardingTest`, C17 ✔, C22 ✔; falta C18).
+- [x] C12, C17, C18, C22 en verde (C12 ✔ `StaffOffboardingTest`, C17 ✔, C18 ✔ `PlansTest`, C22 ✔).
 - [x] Usuario con rol en sede A no ve datos de sede B salvo permiso explícito (`admin.branches.all_access`).
 - [x] Cambiar un permiso queda auditado y surte efecto sin reiniciar sesión (probado).
 - [x] Ningún catálogo referenciado puede eliminarse (solo desactivarse).
