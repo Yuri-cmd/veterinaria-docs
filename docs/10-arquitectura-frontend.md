@@ -148,3 +148,4 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - `features/admin`: `AdminPage` muestra solo las pestañas que el usuario puede ver (Catálogos, Sedes y áreas, Personal); cada panel es un componente propio y las llamadas a la API viven en `api.ts` (TanStack Query).
 - Catálogos: las ediciones envían `lock_version`; un 409 se muestra como "otra persona cambió este elemento" y la lista se recarga. Los elementos del sistema no se eliminan y los catálogos no ampliables no ofrecen "Agregar".
 - El frontend solo refleja permisos; la API valida cada operación.
+- Formularios de sedes: `FacilityForms` (área y recurso) y `HoursEditor` (horario semanal). Los errores 422 se muestran bajo el campo (`errors.ts`), y quien administra pide también los registros inactivos (`include_inactive=1`) para poder reactivarlos.
