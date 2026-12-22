@@ -132,3 +132,10 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - El QR se genera en el navegador (`qrcode`, SVG): el secreto no sale a ningún servicio externo.
 - `AppShell` redirige a `/seguridad` cuando `mfa.enrollment_required` es verdadero (solo ocurre con `AUTH_MFA_ENFORCED=true` en el backend).
 - Pruebas: `src/test/server.ts` simula la API por ruta (`mockRoutes`). Los E2E de `e2e/account.spec.ts` usan Mailpit (:8025) y generan códigos TOTP reales; terminan con las cuentas de desarrollo como estaban.
+
+## Sesiones activas, PIN y bloqueo de pantalla (H01)
+- **El bloqueo vive en el servidor** y viaja en `/auth/me` (`security.locked`). La interfaz lo guarda en la misma consulta de la sesión (`shared/auth/lock.ts`), no en otro estado, para que las pantallas ya suscritas reaccionen.
+- **423 `session_locked`:** el cliente HTTP (`shared/api/client.ts`) lo detecta y avisa por `sessionLockSignal`; `AppShell` cubre toda la aplicación con `LockScreen` y no renderiza nada detrás.
+- **Temporizador de inactividad** (`app/layout/useIdleLock.ts`): bloquea al cumplirse `security.idle_lock_minutes` sin actividad y, cuando hay actividad, avisa al servidor como mucho una vez por tercio del plazo (`pingSession`) para que no bloquee a quien escribe sin hacer peticiones. Es comodidad; la seguridad la aplica el servidor.
+- **`/seguridad`** reúne MFA, sesiones activas y PIN. Las operaciones sensibles piden la contraseña (`PasswordConfirmForm`).
+
