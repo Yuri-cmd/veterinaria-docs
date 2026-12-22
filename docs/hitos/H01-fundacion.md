@@ -48,8 +48,8 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] Consulta de auditoría: API (`GET /api/v1/audit/logs` y `/audit/security-events`, filtros y paginación por cursor, permiso `audit.log.view`) y pantalla `/auditoria` con filtro por usuario.
 
 ### Catálogos (§29)
-- [ ] Mecanismo genérico de catálogo versionado con estado (activo/inactivo) y "no borrar si referenciado".
-- [ ] Semillas: especies, razas, tipos de documento PE, ubigeo INEI, unidades, vías de administración, sexos/estado reproductivo. 🆕 R15
+- [x] Mecanismo genérico de catálogo versionado con estado (activo/inactivo) y "no borrar si referenciado". `App\Core\Catalogs`: `catalog_items` del sistema + propios de cada clínica (el propio manda), `lock_version`, auditoría, `CatalogReferences` y regla `InCatalog`.
+- [x] Semillas: especies, razas, tipos de documento PE, ubigeo INEI, unidades, vías de administración, sexos/estado reproductivo. 🆕 R15 (ubigeo: 25 departamentos; provincias y distritos con `vms:ubigeo:import` desde el CSV oficial del INEI; razas: lista inicial a validar por dirección médica)
 
 ### Frontend
 - [x] Pantalla de auditoría (`/auditoria`): pestañas Cambios y Seguridad, filtros por fechas, acción/tipo y severidad, paginación por cursor, horas en la zona de la organización y nombre del usuario. Solo lectura. Incluye filtro por usuario (`GET /audit/actors`) y roles y estados en español. Los códigos de permisos se muestran tal cual (son técnicos).
@@ -66,4 +66,4 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [ ] C12, C17, C18, C22 en verde (C17 ✔, C22 ✔; faltan C12 y C18).
 - [x] Usuario con rol en sede A no ve datos de sede B salvo permiso explícito (`admin.branches.all_access`).
 - [x] Cambiar un permiso queda auditado y surte efecto sin reiniciar sesión (probado).
-- [ ] Ningún catálogo referenciado puede eliminarse (solo desactivarse).
+- [x] Ningún catálogo referenciado puede eliminarse (solo desactivarse).

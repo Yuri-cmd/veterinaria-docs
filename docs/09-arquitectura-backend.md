@@ -171,3 +171,9 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - `App\Core\Tasks\Tasks::open()` y `Alerts::raise()` son la única forma de crear trabajo para una persona o un rol (`Assignee::user()` / `Assignee::role()`). Con `dedupeKey` son idempotentes: un módulo puede llamarlos en cada evento sin duplicar.
 - Las tareas pasan por `StateMachine` (open → in_progress → done/cancelled) con `lock_version`: si dos personas del mismo rol actúan a la vez, la segunda recibe 409.
 - `Inbox` filtra por usuario, roles y sede activa (o sin sede). La API está en `/api/v1/inbox/*` con permiso `tasks.inbox.view`, que tienen todos los roles base.
+
+## Catálogos (§29, R15)
+- `catalog_items`: sin organización = del sistema (migraciones); una clínica agrega los suyos (solo en especies y razas) o renombra/desactiva uno del sistema, lo que crea su propia fila con el mismo código.
+- Los registros guardan el **código**, nunca el id. Al crear un módulo que usa un catálogo, registra la columna: `app(CatalogReferences::class)->register('species', 'patients', 'species_code')`. Así nadie puede borrar un elemento en uso (409 `catalog_item_in_use`).
+- Validación en Form Requests con `new InCatalog('breed', $speciesCode)`. Conversión de unidades con `Units::convert()`: nunca texto libre en dosis.
+- API: `GET /api/v1/catalogs`, `GET /catalogs/{catalog}?parent=`, `GET /ubigeo?parent=` (todos los roles); alta, edición, activar/desactivar y borrado con `admin.catalogs.manage`.
