@@ -36,9 +36,9 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] Endpoint `/api/v1/auth/me` (usuario, organización, sedes, sede activa, roles, permisos, features). `features` queda vacío hasta `organization_features` (R5).
 
 ### Personal base (§27)
-- [ ] `staff`, `credentials` (colegiatura CMVP, estado, fecha de verificación, vencimiento), `specialties`.
-- [ ] Baja de colaborador: revoca sesiones/tokens, conserva autoría. (C12)
-- [ ] Alerta de credencial por vencer (usa `alerts`).
+- [x] `staff`, `credentials` (colegiatura CMVP, estado, fecha de verificación, vencimiento), `specialties`. Módulo `Staff`: ficha con documento validado por catálogo, usuario opcional, especialidades del catálogo `specialty`; la colegiatura solo vale verificada por otra persona (`staff.credential.verify`) y no vencida (`Staff::hasValidProfessionalCredential()`).
+- [x] Baja de colaborador: revoca sesiones/tokens, conserva autoría. (C12) `OffboardStaff` suspende el usuario, cierra sus sesiones y tokens, exige motivo y no borra nada; `ResolveTenant` rechaza con 401 a una cuenta suspendida aunque conserve sesión.
+- [x] Alerta de credencial por vencer (usa `alerts`). `vms:credentials:check` diario: a 30 días avisa (advertencia) y vencida (crítica) a la administración y al titular, sin duplicar.
 
 ### Auditoría y seguridad (§31)
 - [x] `audit_logs` automático (trait `Auditable` en Organization, Branch y User) con antes/después, motivo, IP, UA, sede y request id. La contraseña y tokens nunca se guardan; un cambio que solo toca la contraseña no genera registro.
@@ -63,7 +63,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 
 ## Criterios de aceptación
 - [ ] C01 `TenantIsolationTest` cubre todos los endpoints de H01 (hoy cubre `branches` y `/me`; crece con cada endpoint).
-- [ ] C12, C17, C18, C22 en verde (C17 ✔, C22 ✔; faltan C12 y C18).
+- [ ] C12, C17, C18, C22 en verde (C12 ✔ `StaffOffboardingTest`, C17 ✔, C22 ✔; falta C18).
 - [x] Usuario con rol en sede A no ve datos de sede B salvo permiso explícito (`admin.branches.all_access`).
 - [x] Cambiar un permiso queda auditado y surte efecto sin reiniciar sesión (probado).
 - [x] Ningún catálogo referenciado puede eliminarse (solo desactivarse).

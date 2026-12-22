@@ -177,3 +177,8 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - Los registros guardan el **código**, nunca el id. Al crear un módulo que usa un catálogo, registra la columna: `app(CatalogReferences::class)->register('species', 'patients', 'species_code')`. Así nadie puede borrar un elemento en uso (409 `catalog_item_in_use`).
 - Validación en Form Requests con `new InCatalog('breed', $speciesCode)`. Conversión de unidades con `Units::convert()`: nunca texto libre en dosis.
 - API: `GET /api/v1/catalogs`, `GET /catalogs/{catalog}?parent=`, `GET /ubigeo?parent=` (todos los roles); alta, edición, activar/desactivar y borrado con `admin.catalogs.manage`.
+
+## Personal y credenciales (§27, C12)
+- `App\Modules\Staff`: `staff` (ficha), `staff_specialties` (códigos del catálogo `specialty`) y `credentials` (CMVP).
+- Atribución profesional ≠ rol: los módulos clínicos deben exigir `Staff::hasValidProfessionalCredential()` además del permiso para prescribir, diagnosticar o firmar.
+- Rutas con `{id}`: se resuelven en el controlador (`Staff::query()->whereKey($id)->firstOrFail()`), no con el enlace automático de rutas, que corre antes de que `tenant` fije la clínica y daría 404 siempre.
