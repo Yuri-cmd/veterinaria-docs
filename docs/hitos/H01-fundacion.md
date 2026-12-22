@@ -10,12 +10,12 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] Middleware `ResolveTenant` (alias `tenant`): organización siempre desde el usuario, nunca del cliente; `X-Branch-Id` validado contra `user_branch_scopes`; misma respuesta 403 para sede ajena, inexistente o sin permiso.
 - [x] Test de arquitectura: todo modelo en `Modules/*/Models` usa el trait o está en lista blanca justificada; toda ruta de la API exige `auth:sanctum`, `tenant` y `can:` salvo lista justificada.
 - [x] ULID como PK base (`HasUlids`).
-- [ ] Servicio de estados (enum + transiciones permitidas + evento + auditoría).
-- [ ] Servicio de adendas/versiones polimórfico (`addenda`).
-- [ ] Bloqueo optimista (`lock_version`) reutilizable. 🆕 R2
-- [ ] Servicio de correlativos `sequences` con `FOR UPDATE`. 🆕 R8
+- [x] Servicio de estados (enum + transiciones permitidas + evento + auditoría). `App\Core\States`: el enum implementa `State` (transiciones y nombre en español); `StateMachine::transition()` valida (409 `invalid_transition` con las permitidas), guarda, deja **una** entrada `status.changed` con el motivo y emite `StateChanged`; acepta la versión vista para el bloqueo optimista.
+- [x] Servicio de adendas polimórfico (`addenda`). `App\Core\Records`: `Addenda::add()` con motivo de catálogo, autor y hora del servidor; solo inserción (modelo y triggers de MySQL); en la bitácora del registro queda el motivo, no el texto. Trait `HasAddenda`.
+- [x] Bloqueo optimista (`lock_version`) reutilizable. 🆕 R2 `App\Core\Concurrency\HasLockVersion` + `$table->lockVersion()`: `saveWithVersion($vista)` bloquea la fila, compara y responde 409 `stale_record` con la versión vigente y los campos en conflicto (tuyo vs actual).
+- [x] Servicio de correlativos `sequences` con `FOR UPDATE`. 🆕 R8 `App\Core\Sequences`: por organización, sede opcional, tipo y año (o serie continua); se pide dentro de la transacción del documento, así un fallo no deja huecos; formato `RX-2026-000123`.
 - [ ] Núcleo `tasks` + `alerts` (polimórficos, asignación a usuario/rol, vencimiento). 🆕 R7
-- [ ] Catálogo de motivos (cancelación, anulación, override) en lugar de texto libre. 🆕 R15
+- [x] Catálogo de motivos (cancelación, anulación, override) en lugar de texto libre. 🆕 R15 `reason_codes` con motivos del sistema (migración) para cancelación de cita, anulación, autorización excepcional, registro tardío y adenda; cada organización agrega los suyos o desactiva uno del sistema. `ReasonCodes::resolve()` exige el detalle cuando el motivo es "Otro"; regla `ValidReasonCode`. Falta la pantalla (va con Administración).
 
 ### Organización y administración (§29)
 - [x] `organizations` (razón social, RUC validado con dígito verificador, zona horaria, moneda, idioma). Falta: logo.
@@ -44,8 +44,8 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] `audit_logs` automático (trait `Auditable` en Organization, Branch y User) con antes/después, motivo, IP, UA, sede y request id. La contraseña y tokens nunca se guardan; un cambio que solo toca la contraseña no genera registro.
 - [x] Append-only + cadena de hash + job de verificación. 🆕 R6 (C17). Triggers de MySQL rechazan UPDATE/DELETE en `audit_logs`, `security_events` y `access_logs`; una cadena por organización (+ `platform`) con cabeza en `audit_chain_heads` que detecta recortes; `vms:audit:verify` programado cada hora y evento crítico si se rompe. Pendiente en producción: usuario de BD de la app sin UPDATE/DELETE/TRUNCATE y particionado mensual.
 - [x] `access_logs` (servicio `AccessLogger` listo; lo invocan los módulos clínicos al exponer datos sensibles, desde H02/H03).
-- [ ] `security_events` ✔ (login correcto/fallido/bloqueado, cierre de sesión, cambios de roles y permisos, cadena rota; el correo se guarda como huella). Incluye los eventos de MFA y de recuperación de contraseña (sin secretos ni códigos).
-- [ ] Consulta de auditoría: API ✔ (`GET /api/v1/audit/logs` y `/audit/security-events`, filtros y paginación por cursor, permiso `audit.log.view`). Falta la pantalla.
+- [x] `security_events` ✔ (login correcto/fallido/bloqueado, cierre de sesión, cambios de roles y permisos, cadena rota; el correo se guarda como huella). Incluye los eventos de MFA y de recuperación de contraseña (sin secretos ni códigos).
+- [x] Consulta de auditoría: API (`GET /api/v1/audit/logs` y `/audit/security-events`, filtros y paginación por cursor, permiso `audit.log.view`) y pantalla `/auditoria` con filtro por usuario.
 
 ### Catálogos (§29)
 - [ ] Mecanismo genérico de catálogo versionado con estado (activo/inactivo) y "no borrar si referenciado".

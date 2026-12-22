@@ -19,9 +19,12 @@ backend/app/
 │   ├── Tenancy/                  # BelongsToOrganization, ResolveTenant, TenantContext
 │   ├── Auth/                     # Gates base, break-glass, feature flags (R5)
 │   ├── Audit/                    # Auditable, AuditLogger, cadena de hash (R6)
-│   ├── States/                   # StateMachine, Transition, InvalidTransition
-│   ├── Clinical/                 # Addenda, LateEntry, LockVersion (R2/R3)
-│   ├── Sequences/                # Correlativos (R8)
+│   ├── States/                   # State (enum), StateMachine, StateChanged
+│   ├── Concurrency/              # HasLockVersion, StaleRecord (R2)
+│   ├── Records/                  # Addenda, Addendum, HasAddenda
+│   ├── Reasons/                  # ReasonCode, ReasonCodes, ValidReasonCode (R15)
+│   ├── Clinical/                 # LateEntry (R3, H03)
+│   ├── Sequences/                # Sequences, SequenceNumber (R8)
 │   ├── Tasks/                    # tasks + alerts (R7)
 │   ├── ValueObjects/             # Quantity(value,unit), Weight, PeDocument, Phone(E.164), DateRange
 │   ├── Http/                     # ProblemDetails, ApiController base, paginación
@@ -154,3 +157,12 @@ DB::transaction(function () use ($slot, $resourceIds) {
   `orderBy('id')` en el bloqueo evita deadlocks cuando dos transacciones toman varios recursos.
 - Búsqueda: columna `search_text` normalizada + índice FULLTEXT `WITH PARSER ngram`.
 - Migraciones pequeñas (MySQL no revierte DDL dentro de transacciones).
+
+## Piezas base del Core (H01)
+- **Correlativos:** `app(Sequences::class)->next('RX', $branchId)` **dentro** de la transacción del documento. Nunca se calcula un número con `max()+1`.
+- **Bloqueo optimista:** la tabla lleva `$table->lockVersion()`, el modelo `HasLockVersion`, el cliente envía `lock_version` y la Action llama `saveWithVersion($request->integer('lock_version'), $request->validated())`. El 409 `stale_record` trae `current_version` y `conflicts`.
+- **Estados:** el enum implementa `State`; el estado solo cambia con `StateMachine::transition()` (nunca asignando el atributo en un controlador).
+- **Motivos:** todo flujo que pida un motivo usa `ValidReasonCode(ReasonCategory::...)` y `ReasonCodes::resolve()`; nada de texto libre como único motivo.
+- **Adendas:** un registro cerrado no se edita: `Addenda::add($registro, $texto, $autor, $motivo)`.
+- **Pruebas del Core:** usan `Tests\Support\TestDocument` (tabla que solo existe en el entorno de pruebas).
+
