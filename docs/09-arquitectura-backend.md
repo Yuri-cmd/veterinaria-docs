@@ -193,3 +193,11 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - El núcleo (agenda básica, clientes, pacientes, historia, bandeja, catálogos, personal, auditoría) no lleva `feature:`.
 - Antes de crear sedes o usuarios: `app(PlanLimits::class)->assertCanAdd('branches'|'users', $organizationId)`.
 - El frontend oculta lo que no está en `features` y muestra en solo lectura lo de `features_read_only`; la API lo impone igual.
+
+## Acceso de emergencia de soporte (R6)
+- `Core/Support/SupportAccess`: solo el personal de plataforma (`is_platform_admin`) con permiso `platform.support.break_glass` abre un acceso a **una clínica**, con motivo (≥15 caracteres) y vigencia limitada (60 min por defecto, máx. 120). No se acumulan dos vigentes del mismo soporte (409 `support_access_active`).
+- Abrir y revocar deja entrada en `audit_logs` (`support_access.granted|revoked`, con el motivo), un evento de seguridad crítico y una **alerta crítica** a `clinic_admin` en la bandeja.
+- Mientras está vigente, `ResolveTenant` fija la clínica del acceso. Los permisos `.view` se conceden en solo lectura; el resto sigue denegado. Cada petición queda en `access_logs` (`support_request`) con el motivo.
+- Al vencer o revocarse, el soporte vuelve a quedar sin acceso. `/me` expone `support_access` (`organization_id`, `expires_at`) para mostrar un aviso.
+- La administración de la clínica ve los accesos (`GET /support-access`) y puede revocarlos (`POST /support-access/{grant}/revoke`, `admin.organization.manage`).
+- Pendiente: aviso visible en el frontend y lista en la pantalla de Seguridad.
