@@ -143,3 +143,8 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 ## Bandeja de trabajo (H01)
 - `features/inbox`: página `/bandeja` (alertas + tareas pendientes/cerradas) y `InboxBell`, la campana de la barra superior, que consulta `/inbox/summary` cada minuto.
 - Cada acción envía el `lock_version` visto; ante un 409 se avisa y se recarga la lista. Cancelar exige motivo.
+
+## Administración (H01)
+- `features/admin`: `AdminPage` muestra solo las pestañas que el usuario puede ver (Catálogos, Sedes y áreas, Personal); cada panel es un componente propio y las llamadas a la API viven en `api.ts` (TanStack Query).
+- Catálogos: las ediciones envían `lock_version`; un 409 se muestra como "otra persona cambió este elemento" y la lista se recarga. Los elementos del sistema no se eliminan y los catálogos no ampliables no ofrecen "Agregar".
+- El frontend solo refleja permisos; la API valida cada operación.
