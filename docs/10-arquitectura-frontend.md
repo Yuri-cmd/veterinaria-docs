@@ -124,3 +124,11 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - Teclado: flechas, Inicio/Fin, Enter o Espacio para elegir, Escape para cerrar y letras para saltar a una opción. Se cierra al hacer clic fuera o con Tab.
 - Variante `tone="on-primary"` para fondos de marca (barra lateral). Lo usan `BranchSelect` y los filtros de Auditoría.
 - En pruebas se opera con `getByRole('combobox', { name })` y luego `getByRole('option', { name })`; `selectOptions` ya no aplica. `QuantityInput` conserva un `<select>` nativo para la unidad.
+
+## Acceso, recuperación y MFA
+- `features/auth`: login en dos pasos (`LoginPage` alterna entre `LoginForm` y `MfaChallengeForm` cuando el servidor responde 202 `mfa_required`), `ForgotPasswordPage` y `ResetPasswordPage`. Las cuatro comparten `AuthCard` (panel de marca + tarjeta).
+- `postLogin` devuelve `{ status: 'authenticated' | 'mfa_required' }`: la sesión solo se guarda al autenticarse; el segundo paso (`postMfaChallenge`) la deja iniciada.
+- `features/security` (`/seguridad`, sin permiso especial: es la cuenta propia): alta en tres pasos (contraseña, QR con clave manual, código), desactivar y regenerar códigos pidiendo contraseña y código. Los códigos de recuperación viven solo en el estado de la página: no se avanza sin confirmar que se guardaron.
+- El QR se genera en el navegador (`qrcode`, SVG): el secreto no sale a ningún servicio externo.
+- `AppShell` redirige a `/seguridad` cuando `mfa.enrollment_required` es verdadero (solo ocurre con `AUTH_MFA_ENFORCED=true` en el backend).
+- Pruebas: `src/test/server.ts` simula la API por ruta (`mockRoutes`). Los E2E de `e2e/account.spec.ts` usan Mailpit (:8025) y generan códigos TOTP reales; terminan con las cuentas de desarrollo como estaban.
