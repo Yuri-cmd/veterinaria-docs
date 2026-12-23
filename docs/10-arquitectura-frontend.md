@@ -150,3 +150,4 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - El frontend solo refleja permisos; la API valida cada operación.
 - Formularios de sedes: `FacilityForms` (área y recurso) y `HoursEditor` (horario semanal). Los errores 422 se muestran bajo el campo (`errors.ts`), y quien administra pide también los registros inactivos (`include_inactive=1`) para poder reactivarlos.
 - Personal: `StaffPanel` (listado Activos/Dados de baja), `StaffForm`, y `StaffDetail` (colegiatura con verificación y baja con motivo). Feriados: `HolidaysPanel` con selector de año; los nacionales no se pueden quitar.
+- Usuarios y roles: `UsersPanel`/`UserForm` (quien se edita a sí mismo solo cambia su nombre) y `RolesPanel` (permisos agrupados por módulo con `permissionLabels.ts`; el rol de administración es de solo lectura).

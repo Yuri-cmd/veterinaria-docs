@@ -201,3 +201,9 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - Al vencer o revocarse, el soporte vuelve a quedar sin acceso. `/me` expone `support_access` (`organization_id`, `expires_at`) para mostrar un aviso.
 - La administración de la clínica ve los accesos (`GET /support-access`) y puede revocarlos (`POST /support-access/{grant}/revoke`, `admin.organization.manage`).
 - Pendiente: aviso visible en el frontend y lista en la pantalla de Seguridad.
+
+## Usuarios y roles (H01)
+- Módulo `Access`: `GET/POST /users`, `PUT /users/{user}`, `POST /users/{user}/suspend|activate`, `GET /users/options` (`admin.users.manage`) y `GET /roles`, `PUT /roles/{role}` (`admin.roles.manage`).
+- El alta no define contraseña: se crea con una aleatoria inutilizable y se envía el enlace para crear la propia (`RequestPasswordReset`).
+- Reglas en `AccessRules`: nadie cambia sus propios roles/sedes/estado (403 `self_change`); la clínica conserva un administrador activo (409 `last_admin`); sin sede asignada solo si algún rol ve todas las sedes. Suspender exige motivo, cierra las sesiones y borra los tokens.
+- Roles: `clinic_admin` es de solo lectura (403 `role_locked`); los permisos válidos son los del catálogo, nunca los de plataforma. Los cambios los audita el listener de Spatie (`role_changed`/`permissions_changed`).
