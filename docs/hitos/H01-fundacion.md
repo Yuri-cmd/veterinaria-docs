@@ -62,7 +62,7 @@ Es el hito más importante: aquí se fija multi-tenancy, permisos y auditoría. 
 - [x] Bandeja de tareas/alertas (`/bandeja`, campana con contador en la barra superior).
 
 ## Criterios de aceptación
-- [ ] C01 `TenantIsolationTest` cubre todos los endpoints de H01 (hoy cubre `branches` y `/me`; crece con cada endpoint).
+- [x] C01 aislamiento entre clínicas en todos los endpoints de H01: `tests/Feature/Tenancy/EndpointIsolationTest.php` (identificadores de otra clínica → 404/422/403, listados sin datos ajenos, escrituras propias que no tocan filas ajenas, acceso de soporte acotado a su clínica y en solo lectura). Incluye un **guardián**: cada ruta de `/api/v1` debe estar en alguna tabla de la prueba o declarada exenta con su razón, así que un endpoint nuevo sin cobertura hace fallar el CI.
 - [x] C12, C17, C18, C22 en verde (C12 ✔ `StaffOffboardingTest`, C17 ✔, C18 ✔ `PlansTest`, C22 ✔).
 - [x] Usuario con rol en sede A no ve datos de sede B salvo permiso explícito (`admin.branches.all_access`).
 - [x] Cambiar un permiso queda auditado y surte efecto sin reiniciar sesión (probado).
