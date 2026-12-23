@@ -149,3 +149,4 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - Catálogos: las ediciones envían `lock_version`; un 409 se muestra como "otra persona cambió este elemento" y la lista se recarga. Los elementos del sistema no se eliminan y los catálogos no ampliables no ofrecen "Agregar".
 - El frontend solo refleja permisos; la API valida cada operación.
 - Formularios de sedes: `FacilityForms` (área y recurso) y `HoursEditor` (horario semanal). Los errores 422 se muestran bajo el campo (`errors.ts`), y quien administra pide también los registros inactivos (`include_inactive=1`) para poder reactivarlos.
+- Personal: `StaffPanel` (listado Activos/Dados de baja), `StaffForm`, y `StaffDetail` (colegiatura con verificación y baja con motivo). Feriados: `HolidaysPanel` con selector de año; los nacionales no se pueden quitar.
