@@ -150,6 +150,7 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - El frontend solo refleja permisos; la API valida cada operación.
 - Formularios de sedes: `FacilityForms` (área y recurso) y `HoursEditor` (horario semanal). Los errores 422 se muestran bajo el campo (`errors.ts`), y quien administra pide también los registros inactivos (`include_inactive=1`) para poder reactivarlos.
 - Personal: `StaffPanel` (listado Activos/Dados de baja), `StaffForm`, y `StaffDetail` (colegiatura con verificación y baja con motivo). Feriados: `HolidaysPanel` con selector de año; los nacionales no se pueden quitar.
+- Mi clínica: `ClinicPanels` (Datos, Seguridad, Plan). El plan solo se consulta: cambiarlo es de la plataforma (`features/platform`: `PlatformPage` lista las clínicas y `ClinicPlanEditor` cambia plan y módulos pidiendo confirmación). Una feature no importa de otra, por eso las llamadas de plataforma viven en `features/platform/api.ts` y no en `features/admin`.
 - Usuarios y roles: `UsersPanel`/`UserForm` (quien se edita a sí mismo solo cambia su nombre) y `RolesPanel` (permisos agrupados por módulo con `permissionLabels.ts`; el rol de administración es de solo lectura).
 
 ## Diseño para personas no técnicas (Administración)
