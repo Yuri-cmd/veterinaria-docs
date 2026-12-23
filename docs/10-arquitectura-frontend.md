@@ -151,3 +151,12 @@ Los colores, tipografías, escala de texto, radios y espaciados se definen **una
 - Formularios de sedes: `FacilityForms` (área y recurso) y `HoursEditor` (horario semanal). Los errores 422 se muestran bajo el campo (`errors.ts`), y quien administra pide también los registros inactivos (`include_inactive=1`) para poder reactivarlos.
 - Personal: `StaffPanel` (listado Activos/Dados de baja), `StaffForm`, y `StaffDetail` (colegiatura con verificación y baja con motivo). Feriados: `HolidaysPanel` con selector de año; los nacionales no se pueden quitar.
 - Usuarios y roles: `UsersPanel`/`UserForm` (quien se edita a sí mismo solo cambia su nombre) y `RolesPanel` (permisos agrupados por módulo con `permissionLabels.ts`; el rol de administración es de solo lectura).
+
+## Diseño para personas no técnicas (Administración)
+Las pantallas de administración las usa personal de clínica sin formación técnica; si son complejas, no se usan. Reglas que se aplican en todo el frontend:
+- **Una cosa por pantalla.** Administración tiene 3 secciones (Mi clínica, Equipo, Catálogos) con subpestañas (`Tabs`, variante `pill`) que muestran una vista a la vez; el estado de cada subpestaña se recuerda al cambiar de sección. Nunca más de ~4 subpestañas.
+- **Nadie escribe códigos internos.** Los códigos de áreas, recursos y elementos de catálogo se generan del nombre (`features/admin/codes.ts`); si chocan, el error aparece bajo «Nombre» con un texto entendible.
+- **Jerarquía de botones** (`Button`): `primary` = la acción principal de la zona (una); `secondary` = alternativa con borde (Cancelar); `ghost` y `danger-ghost` (con `size="sm"`) = acciones dentro de filas y tarjetas (Editar, Suspender), solo texto y alineadas a la derecha; `danger` relleno solo para confirmar algo destructivo. En un formulario, Cancelar a la izquierda y la acción principal a la derecha.
+- **Formularios alineados:** rejilla con `items-start` (la pista de un campo no desalinea a los vecinos) y el botón de acción a la derecha; los campos cortos (horas, fechas, capacidad) no ocupan todo el ancho. `cn` no resuelve conflictos de Tailwind: para forzar un ancho sobre `Input` usa el modificador `!` al final (`w-28!`).
+- **Interruptor en lugar de «Quitar todo»:** `Switch` para abrir o cerrar un día; «Copiar el lunes a martes–viernes» ahorra el trabajo repetitivo.
+- **Lenguaje de la clínica,** no del sistema: «Verificación en 2 pasos» (no «MFA»), «Catálogos» con una frase que explica qué son, descripciones bajo cada título.
