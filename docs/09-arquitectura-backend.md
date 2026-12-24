@@ -3,6 +3,14 @@
 Monolito **modular** con capas limpias dentro de cada módulo. Objetivo: que la lógica clínica no dependa de HTTP, Eloquent "mágico" ni proveedores externos, y que cada módulo pueda probarse y razonarse solo.
 Skill de apoyo: `.claude/skills/laravel-module` (genera y revisa módulos con esta estructura).
 
+
+## Configuración: global (SaaS) y por clínica
+Dos niveles, con una sola regla de resolución: **el valor de la clínica manda; si no lo tiene, se usa el global**.
+- **Global (plataforma):** archivos `config/*.php` alimentados por `.env`. Decide la operación del SaaS: proveedor de IA (`config/ai.php`), correo, almacenamiento, límites de sesión y MFA (`config/auth.php`) y el catálogo de planes (`FeatureCatalog`). Se lee **siempre con `config()`**, nunca con `env()` (una prueba de arquitectura lo exige). Solo lo cambia quien despliega.
+- **Por clínica:** columnas de `organizations` (`timezone`, `currency`, `locale`, `idle_lock_minutes`, plan y límites) y `organization_features` (módulos contratados). La clínica cambia desde Administración lo que le corresponde; el soporte cambia el plan y los módulos desde Clínicas.
+- **Ejemplo:** el bloqueo por inactividad usa `auth.idle_lock_minutes` como valor inicial y cada clínica puede ajustarlo (`IdleLockPolicy`).
+- **Ningún dato clínico va en la configuración global.**
+
 ## Principios
 1. **Dependencias hacia adentro:** `Http → Application → Domain`. `Infrastructure` implementa interfaces del dominio. El dominio no importa nada de `Illuminate\Http`.
 2. **Un caso de uso = una Action** (`ScheduleAppointment`, `CloseEncounter`). Es el único lugar donde vive la regla de negocio.
