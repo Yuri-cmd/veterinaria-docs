@@ -179,4 +179,4 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - **Nacimiento parcial (R20):** el campo cambia según la precisión elegida (fecha exacta, mes, año o «No se sabe»); la edad la calcula el servidor en la zona de la clínica.
 - **Fallecimiento:** `DeathPanel` registra el fallecimiento (solo con `patients.patient.update`) y muestra «Revertir» únicamente con `patients.patient.reverse_death`. Un paciente fallecido no se edita ni recibe pesos.
 - **Búsqueda de clientes desde otra feature:** `shared/clients` (`useClientLookup`), porque una feature no puede importar a otra.
-
+- **Titular nuevo en el mismo flujo:** si la búsqueda no encuentra al cliente, `OwnerPicker` ofrece «Registrar al titular ahora» (`QuickClientForm`, con `useQuickClient` en `shared/clients`). Si el servidor responde 409 `possible_duplicates`, se ofrece «Usar a …» o «Es otra persona, crear de todos modos». El paciente en curso no se pierde.

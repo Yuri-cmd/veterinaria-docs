@@ -16,6 +16,7 @@
 
 ### Pacientes (§5)
 - [x] `patients` (código por organización, especie obligatoria, raza, sexo, nacimiento exacto o estimado/parcial). 🆕 R20 — código `PAC-000123` con el numerador; especie, raza y sexo validados contra catálogos; nacimiento por día, mes, año o desconocido (edad «aprox.» calculada en la zona de la clínica).
+- [x] Alta conjunta: al registrar un paciente cuyo titular aún no existe, se registra al cliente (nombre, documento, teléfono) dentro del mismo flujo sin perder lo escrito; si se parece a uno existente se ofrece usarlo.
 - [x] `patient_owners` N:M con titularidad, relación y permisos (recoger, recibir información, recibir resultados, autorizar procedimientos). Falta la pantalla de vigencia (`starts_at`/`ends_at` ya existen).
 - [ ] Identificadores: microchip con unicidad por clínica ✔ y tatuaje ✔. **Falta:** fotos múltiples (EXIF limpiado, depende de R10). 🆕 R10
 - [ ] Antecedentes con fuente y fecha de confirmación; alergias por principio activo (prepara R4).
