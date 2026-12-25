@@ -14,6 +14,9 @@
 - [ ] Historial del cliente (mascotas, citas, comunicaciones, consentimientos).
 - [ ] Solicitudes de datos personales (ARCO) registrables.
 
+- [ ] Buscador global de la barra superior (hoy deshabilitado): una sola caja que busca clientes y pacientes y lleva a la ficha. Reutiliza las búsquedas de cada módulo.
+- [ ] Alta rápida de titular **empresa** (RUC) dentro del alta del paciente; hoy solo personas, con aviso en pantalla.
+
 ### Pacientes (§5)
 - [x] `patients` (código por organización, especie obligatoria, raza, sexo, nacimiento exacto o estimado/parcial). 🆕 R20 — código `PAC-000123` con el numerador; especie, raza y sexo validados contra catálogos; nacimiento por día, mes, año o desconocido (edad «aprox.» calculada en la zona de la clínica).
 - [x] Alta conjunta: al registrar un paciente cuyo titular aún no existe, se registra al cliente (nombre, documento, teléfono) dentro del mismo flujo sin perder lo escrito; si se parece a uno existente se ofrece usarlo.
