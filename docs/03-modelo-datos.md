@@ -78,3 +78,40 @@ erDiagram
 | Columna | Tipo | Nulo | Regla / índice |
 |---|---|---|---|
 -->
+
+### clients (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| id | ulid | no | PK; único con `organization_id` (para claves foráneas compuestas) |
+| organization_id | ulid | no | Tenant; todo acceso va filtrado por clínica |
+| kind | enum(person, company) | no | CHECK; una empresa exige RUC válido |
+| full_name | string | no | Nombre o razón social |
+| trade_name | string | sí | Nombre comercial |
+| document_type / document_number | string | no | Catálogo `document_type`; **único por clínica** `(organization_id, document_type, document_number)` |
+| name_key | string | no | Nombre normalizado (sin tildes, minúsculas) para detectar duplicados por nombre |
+| search_text | text | no | Nombre, documento y contactos normalizados; **FULLTEXT ngram**. Colación `utf8mb4_0900_ai_ci` |
+| status | enum(active, inactive) | no | CHECK; un cliente no se borra, se desactiva |
+| preferred_channel / preferred_schedule | string | sí | Canal (llamada, WhatsApp, correo, SMS) y horario preferidos |
+| operational_opt_in | bool | no | Avisos de citas y resultados (por defecto sí) |
+| marketing_opt_in / marketing_opt_in_at | bool / datetime | no / sí | Promociones; **separado** del operativo; la fecha se pone al aceptar y se borra al retirar |
+| lock_version | uint | no | Bloqueo optimista (R2): 409 `stale_record` si otra persona editó antes |
+
+### client_contacts (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| id, organization_id, client_id | ulid | no | Clave foránea compuesta `(organization_id, client_id)` |
+| type | enum(phone, whatsapp, email) | no | CHECK |
+| value | string | no | Como lo escribió el usuario |
+| normalized_value | string | no | Teléfono en E.164 (+51…) o correo en minúsculas; sirve para la búsqueda y los duplicados |
+| label | string | sí | «Casa», «Trabajo»… |
+| is_primary | bool | no | Un principal por tipo |
+
+### client_addresses (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| id, organization_id, client_id | ulid | no | Clave foránea compuesta `(organization_id, client_id)` |
+| label | string | sí | «Casa», «Oficina»… |
+| line | string | no | Dirección en texto |
+| ubigeo_code | char(6) | sí | Debe existir en `ubigeos`; mientras solo estén cargados los departamentos se acepta su prefijo |
+| reference | string | sí | Referencia para ubicar el lugar |
+| is_primary | bool | no | Una principal por cliente |

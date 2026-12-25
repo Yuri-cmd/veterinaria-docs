@@ -5,10 +5,10 @@
 ## Tareas
 
 ### Clientes (§4)
-- [ ] `clients` (persona natural/jurídica, tipo y nro. de documento normalizado), contactos, direcciones con ubigeo.
-- [ ] Búsqueda unificada (documento, teléfono, correo, nombre) con `search_text` normalizado + FULLTEXT `ngram`. 🆕 R9
-- [ ] Detección de posibles duplicados al crear + fusión controlada y reversible (`merge_logs`). 🆕 R9
-- [ ] Preferencias (canal, horario, opt-in marketing separado de operativo).
+- [x] `clients` (persona natural/jurídica, tipo y nro. de documento normalizado), contactos, direcciones con ubigeo. Pantalla **Clientes** (lista, alta en 3 pasos, ficha, edición y desactivar).
+- [x] Búsqueda unificada (documento, teléfono, correo, nombre) con `search_text` normalizado + FULLTEXT `ngram`. 🆕 R9 — «jose perez» encuentra «José Pérez» (prueba en la suite `Committed`, porque FULLTEXT solo ve filas confirmadas).
+- [ ] Detección de posibles duplicados al crear ✔ (aviso mientras se escribe y 409 `possible_duplicates` con «Es otro cliente, crear de todos modos»). **Falta:** fusión controlada y reversible (`merge_logs`). 🆕 R9
+- [x] Preferencias (canal, horario, opt-in marketing separado de operativo).
 - [ ] Responsables alternos y autorizaciones con alcance, evidencia, vigencia (recoger ≠ recibir info ≠ autorizar procedimiento).
 - [ ] Registro de verificación de identidad (método, quién, cuándo). 🆕 R14
 - [ ] Historial del cliente (mascotas, citas, comunicaciones, consentimientos).
