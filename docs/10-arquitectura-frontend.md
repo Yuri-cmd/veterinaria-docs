@@ -180,3 +180,8 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - **Fallecimiento:** `DeathPanel` registra el fallecimiento (solo con `patients.patient.update`) y muestra «Revertir» únicamente con `patients.patient.reverse_death`. Un paciente fallecido no se edita ni recibe pesos.
 - **Búsqueda de clientes desde otra feature:** `shared/clients` (`useClientLookup`), porque una feature no puede importar a otra.
 - **Titular nuevo en el mismo flujo:** si la búsqueda no encuentra al cliente, `OwnerPicker` ofrece «Registrar al titular ahora» (`QuickClientForm`, con `useQuickClient` en `shared/clients`). Si el servidor responde 409 `possible_duplicates`, se ofrece «Usar a …» o «Es otra persona, crear de todos modos». El paciente en curso no se pierde.
+
+## Ventanas modales (formularios y fichas)
+- `shared/ui` → organismo `Modal`: diálogo accesible (`role="dialog"`, `aria-modal`), enfoca el primer control, mantiene el foco dentro con Tab, se cierra con Escape, bloquea el desplazamiento de la página y devuelve el foco a quien la abrió. **Pulsar fuera no la cierra**, para no perder lo escrito.
+- **Regla:** el alta y la edición de un registro y su ficha se abren en un `Modal`; la lista nunca comparte pantalla con un formulario. Clientes y Pacientes ya lo hacen; las pantallas de Administración con formularios en línea pasarán a modal cuando se toquen.
+- **Documento por tipo (Clientes):** persona y empresa conservan cada uno su documento al alternar; el tipo de documento de una empresa es siempre RUC.
