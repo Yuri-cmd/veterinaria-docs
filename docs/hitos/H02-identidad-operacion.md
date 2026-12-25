@@ -15,7 +15,7 @@
 - [ ] Solicitudes de datos personales (ARCO) registrables.
 
 - [x] Buscador global de la barra superior: una sola caja que busca clientes y pacientes activos (mínimo 2 letras, solo lo que la persona puede ver), con teclado (flechas, Enter, Escape), y lleva a la ficha abriendo `/clientes?ficha=ID` o `/pacientes?ficha=ID`. Reutiliza los listados de cada módulo. **Falta:** que también encuentre historias clínicas y citas cuando existan (H03 y agenda).
-- [ ] Alta rápida de titular **empresa** (RUC) dentro del alta del paciente; hoy solo personas, con aviso en pantalla.
+- [x] Alta rápida de titular **persona o empresa** (RUC) dentro del alta del paciente; cada tipo conserva su número al alternar y el servidor valida el RUC.
 
 ### Pacientes (§5)
 - [x] `patients` (código por organización, especie obligatoria, raza, sexo, nacimiento exacto o estimado/parcial). 🆕 R20 — código `PAC-000123` con el numerador; especie, raza y sexo validados contra catálogos; nacimiento por día, mes, año o desconocido (edad «aprox.» calculada en la zona de la clínica).
