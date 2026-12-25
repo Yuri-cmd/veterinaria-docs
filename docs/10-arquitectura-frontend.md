@@ -185,3 +185,10 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - `shared/ui` → organismo `Modal`: diálogo accesible (`role="dialog"`, `aria-modal`), enfoca el primer control, mantiene el foco dentro con Tab, se cierra con Escape, bloquea el desplazamiento de la página y devuelve el foco a quien la abrió. **Pulsar fuera no la cierra**, para no perder lo escrito.
 - **Regla:** el alta y la edición de un registro y su ficha se abren en un `Modal`; la lista nunca comparte pantalla con un formulario. Clientes y Pacientes ya lo hacen; las pantallas de Administración con formularios en línea pasarán a modal cuando se toquen.
 - **Documento por tipo (Clientes):** persona y empresa conservan cada uno su documento al alternar; el tipo de documento de una empresa es siempre RUC.
+
+## Buscador global (barra superior)
+
+- Vive en `features/search` y se monta en `Topbar`. Consulta los mismos endpoints de listado de Clientes y Pacientes (`per_page=5`), sin importar código de otras features.
+- Solo busca en lo que la persona puede ver (`clients.client.view`, `patients.patient.view`); sin ninguno de los dos permisos no aparece.
+- Cada resultado lleva a `/clientes?ficha=ID` o `/pacientes?ficha=ID`. Las páginas leen `?ficha` y abren la ficha en su modal; al cerrarla limpian el parámetro.
+- Cuando existan historias clínicas y citas se agregan como un grupo más del mismo desplegable.
