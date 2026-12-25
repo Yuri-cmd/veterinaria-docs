@@ -173,3 +173,10 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - **Duplicados:** mientras se escribe, `useDuplicateCheck` muestra «Ya hay clientes parecidos». Si el servidor responde 409 `possible_duplicates`, el aviso se muestra en el último paso con «Es otro cliente, crear de todos modos», que reenvía con `acknowledge_duplicates`.
 - **Catálogos compartidos:** `shared/catalogs` (`useCatalog`, `useUbigeoDepartments`) existe para que ninguna feature importe a otra; todo lo que usan dos features va en `shared/`.
 - **Errores:** `ApiError.extensions` conserva el cuerpo completo del problema (p. ej. `candidates`).
+
+## Pacientes (H02)
+- `features/patients`: `PatientsPage` (búsqueda por nombre, código, microchip o titular + filtro Activos/Fallecidos/Inactivos/Todos), `PatientForm` (alta en 3 pasos: paciente → nacimiento e identificación → titular; edición en una página), `OwnerPicker` (busca clientes y asigna permisos por titular), `PatientDetail` (ficha, peso y fallecimiento).
+- **Nacimiento parcial (R20):** el campo cambia según la precisión elegida (fecha exacta, mes, año o «No se sabe»); la edad la calcula el servidor en la zona de la clínica.
+- **Fallecimiento:** `DeathPanel` registra el fallecimiento (solo con `patients.patient.update`) y muestra «Revertir» únicamente con `patients.patient.reverse_death`. Un paciente fallecido no se edita ni recibe pesos.
+- **Búsqueda de clientes desde otra feature:** `shared/clients` (`useClientLookup`), porque una feature no puede importar a otra.
+

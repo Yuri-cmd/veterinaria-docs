@@ -15,15 +15,15 @@
 - [ ] Solicitudes de datos personales (ARCO) registrables.
 
 ### Pacientes (§5)
-- [ ] `patients` (código por organización, especie obligatoria, raza, sexo, nacimiento exacto o estimado/parcial). 🆕 R20
-- [ ] `patient_owners` N:M con titularidad, relación y permisos.
-- [ ] Identificadores (microchip con unicidad, tatuaje), fotos múltiples (EXIF limpiado). 🆕 R10
+- [x] `patients` (código por organización, especie obligatoria, raza, sexo, nacimiento exacto o estimado/parcial). 🆕 R20 — código `PAC-000123` con el numerador; especie, raza y sexo validados contra catálogos; nacimiento por día, mes, año o desconocido (edad «aprox.» calculada en la zona de la clínica).
+- [x] `patient_owners` N:M con titularidad, relación y permisos (recoger, recibir información, recibir resultados, autorizar procedimientos). Falta la pantalla de vigencia (`starts_at`/`ends_at` ya existen).
+- [ ] Identificadores: microchip con unicidad por clínica ✔ y tatuaje ✔. **Falta:** fotos múltiples (EXIF limpiado, depende de R10). 🆕 R10
 - [ ] Antecedentes con fuente y fecha de confirmación; alergias por principio activo (prepara R4).
 - [ ] Alertas del paciente visibles en agenda/admisión/consulta.
-- [ ] `patient_weights` como eventos fechados (no un campo).
-- [ ] Estado vital + acción `RegisterPatientDeath` con efectos (cancela citas, cierra recordatorios, bloquea nuevas citas). 🆕 R1 (C13)
+- [x] `patient_weights` como eventos fechados (no un campo): solo se agregan; un error se corrige con otro pesaje.
+- [ ] Estado vital + acción `RegisterPatientDeath` ✔ (estado «fallecido», ficha y pesos bloqueados, reversión solo de dirección médica con motivo, evento `PatientDeceased`). **Falta:** que la agenda y los recordatorios lo escuchen (cancelar citas futuras, bloquear nuevas) cuando existan — C13. 🆕 R1
 - [ ] Fusión de paciente provisional con expediente existente (necesario para emergencias).
-- [ ] Ficha del paciente + etiqueta/QR + resumen de emergencia.
+- [ ] Ficha del paciente ✔ (datos, titulares con permisos, peso, fallecimiento). **Falta:** etiqueta/QR y resumen de emergencia.
 
 ### Personal: horarios (§27)
 - [ ] `staff_schedules`, ausencias, vacaciones, guardias.

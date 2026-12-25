@@ -115,3 +115,40 @@ erDiagram
 | ubigeo_code | char(6) | sí | Debe existir en `ubigeos`; mientras solo estén cargados los departamentos se acepta su prefijo |
 | reference | string | sí | Referencia para ubicar el lugar |
 | is_primary | bool | no | Una principal por cliente |
+
+### patients (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| id, organization_id | ulid | no | PK; único con `organization_id` |
+| code | string(20) | no | `PAC-000123`, emitido por el numerador (R8); único por clínica |
+| name | string(120) | no | Colación `utf8mb4_0900_ai_ci` (búsqueda sin tildes) |
+| species | string(60) | no | Catálogo `species`, debe estar activa |
+| breed | string(60) | sí | Catálogo `breed`; debe ser hija de la especie |
+| sex / reproductive_status | string(30) | sí | Catálogos `sex` y `reproductive_status` |
+| birth_date | date | sí | Con precisión mes o año guarda el día 1 (R20) |
+| birth_precision | enum(day, month, year, unknown) | no | CHECK; la edad se muestra «aprox.» salvo `day` |
+| birth_estimated | bool | no | La fecha es aproximada |
+| color, tattoo, notes | string/text | sí | |
+| microchip | string(20) | sí | Solo dígitos (9 a 15); **único por clínica** |
+| status | enum(active, inactive, deceased) | no | CHECK |
+| deceased_at, death_type, death_cause, death_place, death_registered_by | varios | sí | Fallecimiento (R1). `death_type`: natural, euthanasia, accident, unknown |
+| lock_version | uint | no | Bloqueo optimista (R2) |
+
+### patient_owners (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| patient_id, client_id | ulid | no | Claves foráneas compuestas con `organization_id`; único `(patient_id, client_id)` |
+| is_primary | bool | no | Un titular principal por paciente (lo fija la aplicación) |
+| relationship | string(30) | no | owner, family, caretaker, breeder, other |
+| can_pick_up, can_receive_info, can_receive_results, can_authorize_procedures | bool | no | Permisos independientes; el titular principal los tiene todos |
+| starts_at, ends_at | date | sí | Vigencia del vínculo |
+
+### patient_weights (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| patient_id | ulid | no | Clave foránea compuesta; índice `(patient_id, measured_at)` |
+| weight_kg | decimal(7,3) | no | Serie de eventos: solo se agregan, no se editan ni se borran |
+| measured_at | datetime(6) | no | UTC |
+| recorded_by | ulid | sí | Usuario que lo registró |
+| note | string(200) | sí | |
+
