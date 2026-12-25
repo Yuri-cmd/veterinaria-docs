@@ -152,3 +152,30 @@ erDiagram
 | recorded_by | ulid | sí | Usuario que lo registró |
 | note | string(200) | sí | |
 
+### patient_history_items (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| patient_id | ulid | no | Clave foránea compuesta con `organization_id`; índice `(patient_id, status)` |
+| kind | string(20) | no | medical, surgical, chronic, behavior, nutrition, other |
+| title | string(200) | no | De qué se trata |
+| detail | text | sí | Texto libre clínico; **no** viaja a la bitácora de auditoría |
+| occurred_on | date | sí | Fecha aproximada; no puede ser futura |
+| source | string(20) | no | owner, previous_vet, document, own_clinic |
+| status | string(20) | no | active, resolved, entered_in_error. Nada se borra |
+| status_reason | string(200) | sí | Obligatorio (mín. 5) al marcar «entered_in_error» |
+| confirmed_at, confirmed_by | datetime(6) / ulid | sí | Quién verificó el dato y cuándo. Cambiar el contenido quita la confirmación |
+| created_by | ulid | sí | |
+| lock_version | int | no | Bloqueo optimista (R2) |
+
+### patient_allergies (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| patient_id | ulid | no | Clave foránea compuesta; índice `(patient_id, status)` |
+| category | string(20) | no | drug, food, environmental, other. Solo `drug` alimentará el bloqueo de recetas (R4) |
+| substance | string(120) | no | Principio activo o sustancia, como la escribió la persona |
+| substance_key | string(120) | no | Nombre normalizado (sin tildes, minúsculas, espacios simples); índice `(organization_id, category, substance_key)` para cruzar con el principio activo en H03/H05 |
+| severity | string(20) | no | mild, moderate, severe, life_threatening |
+| reaction | text | sí | Texto libre clínico; no viaja a la bitácora |
+| source, status, status_reason, confirmed_at, confirmed_by, created_by, lock_version | | | Igual que `patient_history_items`. No puede haber dos alergias **activas** con la misma `(category, substance_key)` por paciente (lo valida la aplicación) |
+
+Permisos: `patients.background.view` (ver), `.manage` (registrar y editar) y `.confirm` (verificar). Los reciben el personal clínico (confirmar: solo profesionales) y el auditor solo consulta; recepción y administración no ven información clínica. Cada consulta queda en `access_logs` (`patient_background`).

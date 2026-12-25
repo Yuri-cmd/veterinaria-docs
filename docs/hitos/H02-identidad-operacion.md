@@ -22,7 +22,7 @@
 - [x] Alta conjunta: al registrar un paciente cuyo titular aún no existe, se registra al cliente (nombre, documento, teléfono) dentro del mismo flujo sin perder lo escrito; si se parece a uno existente se ofrece usarlo.
 - [x] `patient_owners` N:M con titularidad, relación y permisos (recoger, recibir información, recibir resultados, autorizar procedimientos). Falta la pantalla de vigencia (`starts_at`/`ends_at` ya existen).
 - [ ] Identificadores: microchip con unicidad por clínica ✔ y tatuaje ✔. **Falta:** fotos múltiples (EXIF limpiado, depende de R10). 🆕 R10
-- [ ] Antecedentes con fuente y fecha de confirmación; alergias por principio activo (prepara R4).
+- [x] Antecedentes con fuente y fecha de confirmación; alergias por principio activo (prepara R4). Pestaña «Antecedentes y alergias» en la ficha, con permisos propios, confirmación por un profesional, corrección por error con motivo (nada se borra) y aviso de alergias vigentes en el resumen. **Falta:** cruzar `substance_key` con el principio activo de las recetas y el bloqueo con *override* (R4, H03/H05).
 - [ ] Alertas del paciente visibles en agenda/admisión/consulta.
 - [x] `patient_weights` como eventos fechados (no un campo): solo se agregan; un error se corrige con otro pesaje.
 - [ ] Estado vital + acción `RegisterPatientDeath` ✔ (estado «fallecido», ficha y pesos bloqueados, reversión solo de dirección médica con motivo, evento `PatientDeceased`). **Falta:** que la agenda y los recordatorios lo escuchen (cancelar citas futuras, bloquear nuevas) cuando existan — C13. 🆕 R1

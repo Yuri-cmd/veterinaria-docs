@@ -192,3 +192,11 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - Solo busca en lo que la persona puede ver (`clients.client.view`, `patients.patient.view`); sin ninguno de los dos permisos no aparece.
 - Cada resultado lleva a `/clientes?ficha=ID` o `/pacientes?ficha=ID`. Las páginas leen `?ficha` y abren la ficha en su modal; al cerrarla limpian el parámetro.
 - Cuando existan historias clínicas y citas se agregan como un grupo más del mismo desplegable.
+
+## Antecedentes y alergias (Pacientes)
+
+- Son información clínica: la pestaña «Antecedentes y alergias» de la ficha solo existe con `patients.background.view`; registrar exige `.manage` y confirmar `.confirm`. Las acciones y el interruptor «Ya lo verifiqué» se muestran solo a quien puede usarlos.
+- Las alergias van primero. Las vigentes se avisan también en el **Resumen** de la ficha (Alert de error) para que no se pasen por alto.
+- Nada se borra: «Marcar resuelto», «Reactivar» y «Fue un error» (con motivo). Lo resuelto y lo corregido se oculta hasta pedirlo («Ver resueltos y corregidos»).
+- El formulario va dentro de la propia sección (no abre otra ventana encima de la ficha).
+- Átomo nuevo `Textarea` para textos largos.
