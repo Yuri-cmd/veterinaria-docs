@@ -7,7 +7,7 @@
 ### Clientes (§4)
 - [x] `clients` (persona natural/jurídica, tipo y nro. de documento normalizado), contactos, direcciones con ubigeo. Pantalla **Clientes** (lista, alta en 3 pasos, ficha, edición y desactivar).
 - [x] Búsqueda unificada (documento, teléfono, correo, nombre) con `search_text` normalizado + FULLTEXT `ngram`. 🆕 R9 — «jose perez» encuentra «José Pérez» (prueba en la suite `Committed`, porque FULLTEXT solo ve filas confirmadas).
-- [ ] Detección de posibles duplicados al crear ✔ (aviso mientras se escribe y 409 `possible_duplicates` con «Es otro cliente, crear de todos modos»). **Falta:** fusión controlada y reversible (`merge_logs`). 🆕 R9
+- [x] Detección de posibles duplicados al crear (aviso mientras se escribe y 409 `possible_duplicates` con «Es otro cliente, crear de todos modos») y **fusión controlada y reversible** (`merge_logs`): el cliente fusionado queda en estado `merged` (no se borra), sus pacientes, citas, admisiones, contactos y direcciones pasan al que se conserva, y «Deshacer» devuelve todo. Permiso `clients.client.merge`. 🆕 R9
 - [x] Preferencias (canal, horario, opt-in marketing separado de operativo).
 - [ ] Responsables alternos y autorizaciones con alcance, evidencia, vigencia (recoger ≠ recibir info ≠ autorizar procedimiento).
 - [ ] Registro de verificación de identidad (método, quién, cuándo). 🆕 R14
@@ -26,7 +26,7 @@
 - [x] Alertas del paciente: manuales (riesgo de manejo, restricción) y derivadas de alergias y condiciones crónicas vigentes, con importancia (aviso, atención, importante), pestaña «Alertas» y banner en el resumen de la ficha, marca en el listado y componente compartido `PatientAlertList` / `usePatientAlerts`. **Falta:** montarlo en agenda, admisión, consulta y hospitalización cuando esas pantallas existan (cada una lo trae en su propia tarea) y la alerta de medicación activa (H03/H05).
 - [x] `patient_weights` como eventos fechados (no un campo): solo se agregan; un error se corrige con otro pesaje.
 - [ ] Estado vital + acción `RegisterPatientDeath` ✔ (estado «fallecido», ficha y pesos bloqueados, reversión solo de dirección médica con motivo, evento `PatientDeceased`). **Falta:** que la agenda y los recordatorios lo escuchen (cancelar citas futuras, bloquear nuevas) cuando existan — C13. 🆕 R1
-- [ ] Fusión de paciente provisional con expediente existente (necesario para emergencias).
+- [x] Paciente provisional para emergencias (`POST /patients/provisional`: solo especie, color y notas, sin titular) que se admite ya como emergencia (**Emergencia sin dueño** en la llegada) y se **fusiona** después con su expediente real (`patients.patient.merge`, reversible, con motivo). No se fusionan pacientes fallecidos ni dos con admisión abierta.
 - [ ] Ficha del paciente ✔ (datos, titulares con permisos, peso, fallecimiento). **Falta:** etiqueta/QR y resumen de emergencia.
 
 ### Personal: horarios (§27)

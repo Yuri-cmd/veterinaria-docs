@@ -223,3 +223,10 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - El tiempo real es un complemento: si Reverb no responde, la operación **no falla** (el error se reporta) y las pantallas siguen refrescándose por sondeo. `client_options` limita la espera a 2 s.
 - Escalas del triaje: catálogos del sistema `triage_*` (`TriageScales` conserva los códigos y nombres por defecto); `TriageRequest` valida con `InCatalog`, así que una opción desactivada por la clínica se rechaza.
 - `GET|POST broadcasting/auth` figura como ruta exenta en `EndpointIsolationTest`.
+
+## Fusión de duplicados (`app/Modules/Merging`)
+- `MergeRecords::mergeClients|mergePatients|undo` bloquea ambos registros **ordenados por id** (sin interbloqueos) y registra todo en `merge_logs` mediante `MergeRecorder` (qué filas se movieron y cuáles se descartaron por duplicadas), de modo que deshacer es exacto.
+- Reglas: mismo tipo de cliente; misma especie salvo que el origen sea provisional; nunca pacientes fallecidos; 409 `both_admitted` si los dos tienen una admisión abierta; 409 `already_merged`, `survivor_merged` y `merge_already_undone`.
+- El registro fusionado cambia a `merged` (no se borra) y las búsquedas lo ignoran; el cliente que sobrevive recalcula su `search_text`.
+- `POST /patients/provisional` crea el paciente de emergencia; `AdmissionFlow::arrive` permite `client_id` nulo solo en ese caso.
+- Las rutas están en `EndpointIsolationTest` (fusionar, deshacer, listar, provisional) y `merge_logs` en `huellaDe()`.

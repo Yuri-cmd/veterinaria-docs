@@ -231,3 +231,13 @@ Las alertas de **alergia** y de **condición crónica** no se guardan aquí: se 
 | Permiso | `staff.schedule.manage` (administración y dirección médica); consultar exige `staff.staff.view`. Una persona dada de baja no admite cambios (409) |
 
 Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Permisos: `scheduling.appointment.view/manage`, `scheduling.service.manage`.
+
+### merge_logs y campos de fusión (H02, R9)
+
+| Campo | Regla |
+|---|---|
+| `merge_logs` | Una fila por fusión: `entity` (client o patient), `survivor_id`, `merged_id`, `reason` (5–300), `moved_json` (filas movidas por tabla), `removed_json` (duplicados descartados, con su contenido), `merged_snapshot_json`, quién la hizo y, si se deshizo, `undone_at` y `undone_by`. Es lo que permite **deshacer** sin perder nada |
+| `clients.merged_into_id` / `patients.merged_into_id` | A qué registro se fusionó. El estado pasa a `merged` y deja de aparecer en listas y búsquedas; no se borra |
+| `patients.is_provisional` | Paciente de emergencia sin titular. Se nombra «Provisional PAC-…» y se fusiona con su expediente real |
+| `admissions.client_id` | Ahora admite nulo, solo para un paciente provisional sin titular. Al fusionarlo toma el titular principal del paciente que sobrevive |
+| Permisos | `clients.client.merge` (administración, dirección médica) y `patients.patient.merge` (también veterinarios y especialistas) |
