@@ -214,4 +214,5 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - Nadie escribe una hora a mano: se elige una de las **horas libres** que calcula el servidor (`/scheduling/availability`). Si otra persona ocupa ese turno mientras tanto, el servidor responde 409 con la explicación y la pantalla vuelve a pedir las horas libres.
 - Cancelar, marcar inasistencia y reprogramar piden siempre su **motivo de lista** (`useReasons`); «Otro motivo» exige el detalle.
 - Los botones de estado salen de `allowed_next` que envía el servidor: el frontend no conoce las reglas de transición.
+- El horario del personal (`StaffSchedulePanel`, dentro del detalle de la persona) reutiliza `HoursEditor` por sede; ausencias y guardias son listas con su formulario, y cancelar no borra. La disponibilidad la calcula el servidor: la agenda no cruza horarios en el navegador.
 - La búsqueda de pacientes para otras pantallas es `usePatientLookup` en `shared/patients` (una feature no importa a otra).

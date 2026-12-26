@@ -30,11 +30,11 @@
 - [ ] Ficha del paciente ✔ (datos, titulares con permisos, peso, fallecimiento). **Falta:** etiqueta/QR y resumen de emergencia.
 
 ### Personal: horarios (§27)
-- [ ] `staff_schedules`, ausencias, vacaciones, guardias.
+- [x] `staff_schedules`, ausencias, vacaciones, guardias. Horario semanal por sede (sin horario propio en una sede, la persona sigue el de la sede), ausencias por días o por horas (vacaciones, licencia, descanso médico, permiso, capacitación) y guardias que suman horas ese día. Una ausencia **no cancela** citas: abre una tarea en la bandeja para reasignarlas. Pantalla en Administración → Equipo → Personal → Detalle. Permiso `staff.schedule.manage`.
 
 ### Agenda (§6)
 - [x] Servicios agendables con duración, tiempo de preparación (buffer) y tipo de recurso requerido; la clínica los ajusta (permiso `scheduling.service.manage`) y arranca con 7 servicios iniciales. **Falta:** pantalla para administrarlos (hoy solo API).
-- [ ] Disponibilidad calculada (horario sede ∩ horario profesional − bloqueos − citas). **Hecho:** horario de la sede sin feriados menos las citas que ocupan al profesional o recurso elegidos, con tramos de 15 min (`GET /scheduling/availability`). **Falta:** cruzar con el horario del profesional, ausencias y guardias (`staff_schedules`).
+- [x] Disponibilidad calculada (horario sede ∩ horario profesional − bloqueos − citas). **Hecho:** horario de la sede sin feriados menos las citas que ocupan al profesional o recurso elegidos, con tramos de 15 min (`GET /scheduling/availability`). El horario del profesional, sus ausencias y guardias también se cruzan, al ofrecer horas y al reservar (422 en `staff_id`). **Falta:** bloqueos de recurso (mantenimiento) y la vista Mes.
 - [x] Citas con estados de §2 (solicitada, por confirmar, confirmada, en espera, en atención, atendida, cancelada, reprogramada, inasistencia) y transiciones controladas; motivo de lista obligatorio para cancelar, reprogramar o marcar inasistencia (R15). Reprogramar crea la cita nueva y deja la anterior como «Reprogramada».
 - [x] La agenda muestra la alerta del paciente en cada cita (marca de importancia) y todas sus alertas al abrir el detalle.
 - [x] Anti-solapamiento: la reserva bloquea (`FOR UPDATE`) al paciente, al profesional y al recurso antes de revisar el cruce de rangos (incluye el tiempo de preparación) y también impide dos citas simultáneas del mismo paciente; prueba de concurrencia en `tests/Committed` (C06). 🆕 R2

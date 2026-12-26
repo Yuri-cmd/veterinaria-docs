@@ -205,4 +205,15 @@ Las alertas de **alergia** y de **condición crónica** no se guardan aquí: se 
 | `appointments.code` | `CIT-AAAA-000001`, correlativo por sede y año |
 | Auditoría | No guarda `visit_reason` ni `notes` (texto libre) |
 
+### staff_schedule_blocks, staff_absences y staff_on_call (H02, horarios del personal)
+
+| Campo | Regla |
+|---|---|
+| `staff_schedule_blocks` | Tramos semanales `(staff_id, branch_id, weekday 1-7, starts_at, ends_at)`. **Sin tramos en una sede = sin restricción propia**: rige el horario de la sede. Guardar reemplaza todos los tramos de esa persona en esa sede |
+| `staff_absences` | `kind` (vacation, leave, sick, permission, training, other), `starts_on`/`ends_on`; solo `permission` lleva `starts_time`/`ends_time` y es de un solo día. `status` active/cancelled con motivo. No se borran |
+| `staff_on_call` | Guardia: sede, día y tramo que se **suma** al horario semanal ese día (sin solaparse con otra guardia activa de la misma persona). `status` active/cancelled |
+| Efecto en la agenda | `StaffAvailability` filtra las horas libres y `BookAppointment` rechaza (422 en `staff_id`) lo que cae fuera de jornada o en una ausencia |
+| Evento | Registrar una ausencia emite `StaffAbsenceRegistered`; `FlagAppointmentsOfAbsentStaff` abre la tarea `scheduling.reassign` (alta prioridad, rol administración, sin repetirse) si hay citas vigentes en el período. Nunca cancela citas |
+| Permiso | `staff.schedule.manage` (administración y dirección médica); consultar exige `staff.staff.view`. Una persona dada de baja no admite cambios (409) |
+
 Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Permisos: `scheduling.appointment.view/manage`, `scheduling.service.manage`.
