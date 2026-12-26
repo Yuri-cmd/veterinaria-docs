@@ -208,6 +208,13 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - Las manuales se administran en la pestaña «Alertas» de la ficha («Avisos del equipo»); las de alergia y condición crónica se muestran como «Alertas automáticas» y se cambian en «Antecedentes y alergias».
 - Toda mutación que cambia alergias, antecedentes crónicos o avisos invalida la caché de alertas y del listado, para que la marca no quede desactualizada.
 
+## Admisión y triaje
+
+- La cola (`/admision`) son cuatro columnas (en espera, en triaje, en atención, finalizadas) con tarjetas ordenadas por el servidor; se refresca sola cada 15 s hasta que llegue Reverb (los eventos invalidarán la misma consulta).
+- Recepción registra la llegada con un clic desde las citas de hoy o buscando al paciente; el frontend no decide quién puede qué: los botones salen de `allowed_next` y de los permisos `admission.admission.manage` / `admission.triage.perform`.
+- Lo clínico (signos vitales, hoja de triaje, banderas) solo llega del servidor a quien hace triaje; la pantalla nunca lo pide aparte.
+- Una vista que cambia el `lock_version` tras guardar no debe remontarse con él en la `key`: se pierden los `onSuccess` de la mutación (la hoja de triaje se quedaba abierta). La `key` es solo el id.
+
 ## Agenda
 
 - La agenda trabaja en **hora local de la clínica** con fechas `YYYY-MM-DD` y horas `HH:mm` como texto (`features/scheduling/dates.ts`): nunca se convierte entre zonas en el navegador; el servidor guarda UTC.

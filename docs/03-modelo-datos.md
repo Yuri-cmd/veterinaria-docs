@@ -205,6 +205,20 @@ Las alertas de **alergia** y de **condición crónica** no se guardan aquí: se 
 | `appointments.code` | `CIT-AAAA-000001`, correlativo por sede y año |
 | Auditoría | No guarda `visit_reason` ni `notes` (texto libre) |
 
+### admissions, vital_signs, triage_assessments y admission_priority_changes (H02, admisión y triaje)
+
+| Campo | Regla |
+|---|---|
+| `admissions.code` | `ADM-AAAA-000001`, correlativo por sede y año. `appointment_id` es único: una cita se recibe una sola vez |
+| `admissions.status` | waiting, in_triage, waiting_care, in_care, done, cancelled (`AdmissionStatus`). Se cambia solo con `StateMachine`; cancelar exige motivo de lista (`admission_cancellation`) |
+| `admissions.priority` | critical, emergency, urgent, priority, scheduled. Cada cambio deja una fila en `admission_priority_changes` (de, a, nota, quién, cuándo) |
+| `admissions.destination*` | Destino (wait, consult, emergency, hospitalization, referral) con quién lo decidió y cuándo. Hospitalización y derivación permiten finalizar sin atender |
+| `vital_signs` | Unidades fijas: kg, °C, lpm, rpm, mmHg, %. Hora y autor. Con peso, también crea un `patient_weights`. Reutilizable por la consulta y la hospitalización |
+| `triage_assessments` | Escalas (conciencia, hidratación, mucosas, llenado capilar, movilidad, respiración), dolor 0–10, banderas y observación; quién evaluó y cuándo. No diagnostica |
+| Efecto en la cita | Llegada → «en espera»; iniciar atención → «en atención»; finalizar → «atendida» |
+| Privacidad | Signos vitales, triaje y banderas solo con `admission.triage.perform`. La auditoría no guarda `visit_reason` ni `destination_note` |
+| Permisos | `admission.admission.view` (cola), `.manage` (llegada y cancelar), `admission.triage.perform` (triaje, destino, atención). Cada consulta de una admisión queda en el registro de accesos |
+
 ### staff_schedule_blocks, staff_absences y staff_on_call (H02, horarios del personal)
 
 | Campo | Regla |

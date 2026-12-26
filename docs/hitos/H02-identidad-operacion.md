@@ -44,16 +44,16 @@
 - [x] Bloqueo de citas para paciente fallecido o inactivo; al fallecer se cancelan sus citas futuras con el motivo «Fallecimiento del paciente» (C13, parte de agenda; faltan los recordatorios). 🆕 R1
 
 ### Admisión y triaje (§7)
-- [ ] Admisión desde cita o sin cita; paciente provisional permitido.
-- [ ] La admisión y el triaje muestran las alertas del paciente de forma visible (`PatientAlertList` en variante `banner`).
-- [ ] Signos vitales con unidad, hora y autor (`vital_signs` reutilizable en H03).
-- [ ] Triaje con escalas configurables, banderas clínicas, prioridad con historial de cambios.
-- [ ] Destino (espera, consulta, emergencia, hospitalización, derivación) con quién/cuándo.
+- [x] Admisión desde cita de hoy o sin cita (`admissions`, `ADM-AAAA-000001`); un paciente no puede tener dos admisiones abiertas; al recibir una cita esta pasa a «en espera», al iniciar la atención a «en atención» y al finalizar a «atendida». **Falta:** paciente provisional para emergencias (llega con la fusión de pacientes).
+- [x] La admisión y el triaje muestran las alertas del paciente de forma visible (`PatientAlertList` en variante `banner` en el detalle y la marca en cada tarjeta de la cola).
+- [x] Signos vitales con unidad, hora y autor (`vital_signs` reutilizable en H03). Unidades fijas (kg, °C, lpm, rpm, mmHg, %) con rangos que descartan errores de digitación; el peso entra también a la curva del paciente.
+- [x] Triaje con escalas, banderas clínicas y prioridad (crítico, emergencia, urgente, prioritario, programado) con historial de cambios (`triage_assessments`, `admission_priority_changes`). Las escalas viven en `TriageScales`; **falta** que cada clínica las configure.
+- [x] Destino (espera, consulta, emergencia, hospitalización, derivación) con quién y cuándo; hospitalización y derivación permiten finalizar sin pasar por la consulta de la sede. Cancelar exige un motivo de lista (`admission_cancellation`).
 - [ ] Ticket de admisión imprimible (térmica 80 mm). 🆕 R19
 
 ### Panel de cola (§3 parcial)
-- [ ] Panel en tiempo real (Reverb): en espera, en triaje, en consulta, finalizados; por sede.
-- [ ] No mostrar datos clínicos a roles sin permiso.
+- [x] Panel de cola por sede: en espera, en triaje, en atención y finalizadas, ordenado por prioridad y llegada (pantalla **Admisión**). Se refresca cada 15 s. **Falta** el tiempo real con Reverb.
+- [x] No mostrar datos clínicos a roles sin permiso: signos vitales, hoja de triaje y banderas solo con `admission.triage.perform`; la cola y el detalle sin eso muestran solo quién espera y su prioridad.
 
 ## Criterios de aceptación
 - [ ] Flujo §35.A pasos 1–5 de punta a punta en E2E (Playwright).
