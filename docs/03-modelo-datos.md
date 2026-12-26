@@ -179,3 +179,16 @@ erDiagram
 | source, status, status_reason, confirmed_at, confirmed_by, created_by, lock_version | | | Igual que `patient_history_items`. No puede haber dos alergias **activas** con la misma `(category, substance_key)` por paciente (lo valida la aplicación) |
 
 Permisos: `patients.background.view` (ver), `.manage` (registrar y editar) y `.confirm` (verificar). Los reciben el personal clínico (confirmar: solo profesionales) y el auditor solo consulta; recepción y administración no ven información clínica. Cada consulta queda en `access_logs` (`patient_background`).
+
+### patient_alerts (H02)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| patient_id | ulid | no | Clave foránea compuesta con `organization_id`; índice `(patient_id, status)` |
+| kind | string(20) | no | handling_risk (riesgo de manejo), restriction (restricción) |
+| severity | string(10) | no | info, warning, critical |
+| title | string(120) | no | En pocas palabras: «muerde al manipular», «no entregar sin autorización» |
+| detail | string(500) | sí | |
+| status, status_reason | string | no / sí | active, resolved, entered_in_error (motivo obligatorio). Nada se borra |
+| created_by, lock_version | | | Autor y bloqueo optimista (R2) |
+
+Las alertas de **alergia** y de **condición crónica** no se guardan aquí: se derivan de `patient_allergies` y `patient_history_items` vigentes (así no pueden quedar desactualizadas). `GET /patients/{id}/alerts` las une y las ordena por importancia; lo derivado solo se incluye si quien consulta tiene `patients.background.view`. Permisos: ver las manuales exige ver al paciente; `patients.alert.manage` las administra (clínicos, recepción, peluquería y hospedaje). El listado de pacientes trae `alert_level` (la más alta, según lo que cada quien puede ver). La alerta de medicación activa llega con recetas (H03/H05).

@@ -200,3 +200,10 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - Nada se borra: «Marcar resuelto», «Reactivar» y «Fue un error» (con motivo). Lo resuelto y lo corregido se oculta hasta pedirlo («Ver resueltos y corregidos»).
 - El formulario va dentro de la propia sección (no abre otra ventana encima de la ficha).
 - Átomo nuevo `Textarea` para textos largos.
+
+## Alertas del paciente
+
+- El componente es **compartido** (`shared/patients`: `PatientAlertList`, `AlertLevelBadge`, `usePatientAlerts`) para que agenda, admisión, consulta y hospitalización lo usen sin importar la feature de Pacientes. `banner` para fichas y admisión; `chips` para agenda y listas.
+- El servidor ya filtra lo clínico según el permiso: el frontend solo pinta lo que recibe y no decide qué ve cada rol.
+- Las manuales se administran en la pestaña «Alertas» de la ficha («Avisos del equipo»); las de alergia y condición crónica se muestran como «Alertas automáticas» y se cambian en «Antecedentes y alergias».
+- Toda mutación que cambia alergias, antecedentes crónicos o avisos invalida la caché de alertas y del listado, para que la marca no quede desactualizada.

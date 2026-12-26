@@ -23,7 +23,7 @@
 - [x] `patient_owners` N:M con titularidad, relación y permisos (recoger, recibir información, recibir resultados, autorizar procedimientos). Falta la pantalla de vigencia (`starts_at`/`ends_at` ya existen).
 - [ ] Identificadores: microchip con unicidad por clínica ✔ y tatuaje ✔. **Falta:** fotos múltiples (EXIF limpiado, depende de R10). 🆕 R10
 - [x] Antecedentes con fuente y fecha de confirmación; alergias por principio activo (prepara R4). Pestaña «Antecedentes y alergias» en la ficha, con permisos propios, confirmación por un profesional, corrección por error con motivo (nada se borra) y aviso de alergias vigentes en el resumen. **Falta:** cruzar `substance_key` con el principio activo de las recetas y el bloqueo con *override* (R4, H03/H05).
-- [ ] Alertas del paciente visibles en agenda/admisión/consulta.
+- [x] Alertas del paciente: manuales (riesgo de manejo, restricción) y derivadas de alergias y condiciones crónicas vigentes, con importancia (aviso, atención, importante), pestaña «Alertas» y banner en el resumen de la ficha, marca en el listado y componente compartido `PatientAlertList` / `usePatientAlerts`. **Falta:** montarlo en agenda, admisión, consulta y hospitalización cuando esas pantallas existan (cada una lo trae en su propia tarea) y la alerta de medicación activa (H03/H05).
 - [x] `patient_weights` como eventos fechados (no un campo): solo se agregan; un error se corrige con otro pesaje.
 - [ ] Estado vital + acción `RegisterPatientDeath` ✔ (estado «fallecido», ficha y pesos bloqueados, reversión solo de dirección médica con motivo, evento `PatientDeceased`). **Falta:** que la agenda y los recordatorios lo escuchen (cancelar citas futuras, bloquear nuevas) cuando existan — C13. 🆕 R1
 - [ ] Fusión de paciente provisional con expediente existente (necesario para emergencias).
@@ -36,6 +36,7 @@
 - [ ] Servicios con duración, buffer y recursos requeridos.
 - [ ] Disponibilidad calculada (horario sede ∩ horario profesional − bloqueos − citas).
 - [ ] Citas con estados de §2 y transiciones controladas; motivo obligatorio para cancelar/inasistencia.
+- [ ] La agenda muestra las alertas del paciente en cada cita (`PatientAlertList` en variante `chips`; ya existe en `shared/patients`).
 - [ ] Anti-solapamiento con bloqueo de fila del recurso (`FOR UPDATE`) + verificación de rango + test concurrente. 🆕 R2 (C06)
 - [ ] Recurrencia simple (controles periódicos).
 - [ ] Lista de espera.
@@ -44,6 +45,7 @@
 
 ### Admisión y triaje (§7)
 - [ ] Admisión desde cita o sin cita; paciente provisional permitido.
+- [ ] La admisión y el triaje muestran las alertas del paciente de forma visible (`PatientAlertList` en variante `banner`).
 - [ ] Signos vitales con unidad, hora y autor (`vital_signs` reutilizable en H03).
 - [ ] Triaje con escalas configurables, banderas clínicas, prioridad con historial de cambios.
 - [ ] Destino (espera, consulta, emergencia, hospitalización, derivación) con quién/cuándo.
