@@ -215,3 +215,11 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - El alta no define contraseña: se crea con una aleatoria inutilizable y se envía el enlace para crear la propia (`RequestPasswordReset`).
 - Reglas en `AccessRules`: nadie cambia sus propios roles/sedes/estado (403 `self_change`); la clínica conserva un administrador activo (409 `last_admin`); sin sede asignada solo si algún rol ve todas las sedes. Suspender exige motivo, cierra las sesiones y borra los tokens.
 - Roles: `clinic_admin` es de solo lectura (403 `role_locked`); los permisos válidos son los del catálogo, nunca los de plataforma. Los cambios los audita el listener de Spatie (`role_changed`/`permissions_changed`).
+
+## Tiempo real (Laravel Reverb)
+- `laravel/reverb` con broadcaster `reverb`; las pruebas usan `BROADCAST_CONNECTION=null`. Local: `php artisan reverb:start --host=127.0.0.1 --port=8080` (variables `REVERB_*` en `.env`; `.env.example` trae solo los nombres). Si el servidor se levantó con `artisan serve`, **reinícialo** tras cambiar `.env`: hereda las variables del arranque.
+- Los canales privados autorizan en `/api/v1/broadcasting/auth` con la misma sesión de la SPA (`withBroadcasting` con `auth:sanctum`). Cada canal valida clínica, sede y permiso como la API (`AdmissionQueueChannel`); no pasa por `tenant`.
+- Un evento viaja **sin datos personales** (solo ids): la pantalla vuelve a pedir la consulta a la API, que sí valida permisos. Se emite después del commit y una sola vez por admisión y transacción (`AdmissionQueueChanged::notify`).
+- El tiempo real es un complemento: si Reverb no responde, la operación **no falla** (el error se reporta) y las pantallas siguen refrescándose por sondeo. `client_options` limita la espera a 2 s.
+- Escalas del triaje: catálogos del sistema `triage_*` (`TriageScales` conserva los códigos y nombres por defecto); `TriageRequest` valida con `InCatalog`, así que una opción desactivada por la clínica se rechaza.
+- `GET|POST broadcasting/auth` figura como ruta exenta en `EndpointIsolationTest`.

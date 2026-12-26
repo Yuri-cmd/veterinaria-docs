@@ -210,9 +210,11 @@ Las pantallas de administración las usa personal de clínica sin formación té
 
 ## Admisión y triaje
 
-- La cola (`/admision`) son cuatro columnas (en espera, en triaje, en atención, finalizadas) con tarjetas ordenadas por el servidor; se refresca sola cada 15 s hasta que llegue Reverb (los eventos invalidarán la misma consulta).
+- La cola (`/admision`) son cuatro columnas (en espera, en triaje, en atención, finalizadas) con tarjetas ordenadas por el servidor; se refresca por **Reverb** (`shared/realtime`: `useRealtimeEvent` escucha el canal privado de la sede y solo invalida la consulta; nunca edita la caché) y, como respaldo, por sondeo cada 15 s (60 s con la conexión viva). La conexión es opcional: sin `VITE_REVERB_APP_KEY` (ver `.env.example`) no se abre y todo sigue funcionando. La sede activa sale de `useActiveBranch()`, no de `session.active_branch_id`.
 - Recepción registra la llegada con un clic desde las citas de hoy o buscando al paciente; el frontend no decide quién puede qué: los botones salen de `allowed_next` y de los permisos `admission.admission.manage` / `admission.triage.perform`.
 - Lo clínico (signos vitales, hoja de triaje, banderas) solo llega del servidor a quien hace triaje; la pantalla nunca lo pide aparte.
+- El ticket térmico (`features/admission/ticket.ts`) es HTML propio con texto escapado y `@page 80mm`; no incluye prioridad ni datos clínicos.
+- Las opciones y nombres del triaje vienen de `/admission/scales` (catálogos de la clínica); un código ya desactivado se muestra con `labels`, no como código crudo.
 - Una vista que cambia el `lock_version` tras guardar no debe remontarse con él en la `key`: se pierden los `onSuccess` de la mutación (la hoja de triaje se quedaba abierta). La `key` es solo el id.
 
 ## Agenda
