@@ -192,3 +192,17 @@ Permisos: `patients.background.view` (ver), `.manage` (registrar y editar) y `.c
 | created_by, lock_version | | | Autor y bloqueo optimista (R2) |
 
 Las alertas de **alergia** y de **condición crónica** no se guardan aquí: se derivan de `patient_allergies` y `patient_history_items` vigentes (así no pueden quedar desactualizadas). `GET /patients/{id}/alerts` las une y las ordena por importancia; lo derivado solo se incluye si quien consulta tiene `patients.background.view`. Permisos: ver las manuales exige ver al paciente; `patients.alert.manage` las administra (clínicos, recepción, peluquería y hospedaje). El listado de pacientes trae `alert_level` (la más alta, según lo que cada quien puede ver). La alerta de medicación activa llega con recetas (H03/H05).
+
+### appointment_services y appointments (H02, agenda)
+| Tabla / columna | Regla |
+|---|---|
+| `appointment_services` | `name` único por clínica; `duration_minutes` 5–480; `buffer_minutes` 0–120 (limpieza o preparación después de cada cita); `resource_type` opcional (si lo tiene, solo se reservan recursos de ese tipo). Se desactiva, no se borra |
+| `appointments.starts_at / ends_at` | UTC. La clínica escribe y ve hora local (`organizations.timezone`) |
+| `appointments.blocks_until` | `ends_at` + buffer del servicio al reservar: hasta ahí quedan ocupados el profesional y el recurso. Índices por `(staff_id, starts_at)` y `(resource_id, starts_at)` |
+| `appointments.status` | requested, pending, confirmed, waiting, in_service, done, cancelled, rescheduled, no_show (`AppointmentStatus`). Solo cuentan para el calendario los estados que bloquean (`requested`…`in_service`) |
+| `appointments.status_reason` | Motivo (lista, R15) de cancelar, reprogramar o inasistencia, con el detalle si lo exige |
+| `appointments.rescheduled_from_id` | La cita nueva apunta a la que reemplaza |
+| `appointments.code` | `CIT-AAAA-000001`, correlativo por sede y año |
+| Auditoría | No guarda `visit_reason` ni `notes` (texto libre) |
+
+Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Permisos: `scheduling.appointment.view/manage`, `scheduling.service.manage`.

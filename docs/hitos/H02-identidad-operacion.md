@@ -33,15 +33,15 @@
 - [ ] `staff_schedules`, ausencias, vacaciones, guardias.
 
 ### Agenda (§6)
-- [ ] Servicios con duración, buffer y recursos requeridos.
-- [ ] Disponibilidad calculada (horario sede ∩ horario profesional − bloqueos − citas).
-- [ ] Citas con estados de §2 y transiciones controladas; motivo obligatorio para cancelar/inasistencia.
-- [ ] La agenda muestra las alertas del paciente en cada cita (`PatientAlertList` en variante `chips`; ya existe en `shared/patients`).
-- [ ] Anti-solapamiento con bloqueo de fila del recurso (`FOR UPDATE`) + verificación de rango + test concurrente. 🆕 R2 (C06)
+- [x] Servicios agendables con duración, tiempo de preparación (buffer) y tipo de recurso requerido; la clínica los ajusta (permiso `scheduling.service.manage`) y arranca con 7 servicios iniciales. **Falta:** pantalla para administrarlos (hoy solo API).
+- [ ] Disponibilidad calculada (horario sede ∩ horario profesional − bloqueos − citas). **Hecho:** horario de la sede sin feriados menos las citas que ocupan al profesional o recurso elegidos, con tramos de 15 min (`GET /scheduling/availability`). **Falta:** cruzar con el horario del profesional, ausencias y guardias (`staff_schedules`).
+- [x] Citas con estados de §2 (solicitada, por confirmar, confirmada, en espera, en atención, atendida, cancelada, reprogramada, inasistencia) y transiciones controladas; motivo de lista obligatorio para cancelar, reprogramar o marcar inasistencia (R15). Reprogramar crea la cita nueva y deja la anterior como «Reprogramada».
+- [x] La agenda muestra la alerta del paciente en cada cita (marca de importancia) y todas sus alertas al abrir el detalle.
+- [x] Anti-solapamiento: la reserva bloquea (`FOR UPDATE`) al paciente, al profesional y al recurso antes de revisar el cruce de rangos (incluye el tiempo de preparación) y también impide dos citas simultáneas del mismo paciente; prueba de concurrencia en `tests/Committed` (C06). 🆕 R2
 - [ ] Recurrencia simple (controles periódicos).
 - [ ] Lista de espera.
-- [ ] Calendario día/semana/mes por profesional, sala y sede (frontend).
-- [ ] Bloqueo de citas para paciente fallecido/inactivo. 🆕 R1
+- [ ] Calendario día/semana/mes por profesional, sala y sede (frontend). **Hecho:** vistas Día y Semana con filtros por profesional y consultorio, nueva cita con horas libres, confirmar, cancelar, inasistencia y reprogramar. **Falta:** vista Mes y arrastrar para reprogramar.
+- [x] Bloqueo de citas para paciente fallecido o inactivo; al fallecer se cancelan sus citas futuras con el motivo «Fallecimiento del paciente» (C13, parte de agenda; faltan los recordatorios). 🆕 R1
 
 ### Admisión y triaje (§7)
 - [ ] Admisión desde cita o sin cita; paciente provisional permitido.

@@ -207,3 +207,11 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - El servidor ya filtra lo clínico según el permiso: el frontend solo pinta lo que recibe y no decide qué ve cada rol.
 - Las manuales se administran en la pestaña «Alertas» de la ficha («Avisos del equipo»); las de alergia y condición crónica se muestran como «Alertas automáticas» y se cambian en «Antecedentes y alergias».
 - Toda mutación que cambia alergias, antecedentes crónicos o avisos invalida la caché de alertas y del listado, para que la marca no quede desactualizada.
+
+## Agenda
+
+- La agenda trabaja en **hora local de la clínica** con fechas `YYYY-MM-DD` y horas `HH:mm` como texto (`features/scheduling/dates.ts`): nunca se convierte entre zonas en el navegador; el servidor guarda UTC.
+- Nadie escribe una hora a mano: se elige una de las **horas libres** que calcula el servidor (`/scheduling/availability`). Si otra persona ocupa ese turno mientras tanto, el servidor responde 409 con la explicación y la pantalla vuelve a pedir las horas libres.
+- Cancelar, marcar inasistencia y reprogramar piden siempre su **motivo de lista** (`useReasons`); «Otro motivo» exige el detalle.
+- Los botones de estado salen de `allowed_next` que envía el servidor: el frontend no conoce las reglas de transición.
+- La búsqueda de pacientes para otras pantallas es `usePatientLookup` en `shared/patients` (una feature no importa a otra).
