@@ -244,3 +244,8 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - **Quién compone:** el módulo dueño del hecho. `AppointmentReminders` (Scheduling) decide a quién, cuándo y con qué texto; el texto no lleva servicio ni motivo (R14).
 - **Planificación:** `vms:reminders:run` cada 5 minutos, `withoutOverlapping` y `onOneServer`. Se apaga con `REMINDERS_ENABLED=false`.
 - **Privacidad:** el destinatario se enmascara al mostrarlo (`j***@correo.com`); el cuerpo no se devuelve por la API.
+
+## Bloqueos de recursos (`Scheduling\ResourceBlock`)
+- **Quién los respeta:** `Availability` los resta de las horas libres del recurso elegido y `BookAppointment::assertFree` rechaza la reserva con 409 `resource_blocked` y el motivo. Reprogramar y las series pasan por la misma regla.
+- **Sin cancelar citas:** `SaveResourceBlock::create` emite `ResourceBlocked`; `FlagAppointmentsOfBlockedResource` cuenta las citas vivas del recurso en ese tramo y, si hay, abre una tarea `scheduling.reassign` («Reubicar N citas de …») sin repetirla (`dedupeKey` por bloqueo). Es el mismo patrón que las ausencias del personal.
+- **Quitar, no borrar:** pasa a `cancelled` con `saveWithVersion` (409 `stale_record`); quitar uno ya quitado responde 409 `invalid_state`.

@@ -15,7 +15,7 @@ Guía inicial (§33). El diccionario detallado (columnas, tipos, índices) se co
 | Personal | staff, veterinarians, credentials, specialties, staff_schedules, staff_absences | H01/H02 |
 | Clientes | clients, client_addresses, client_contacts, client_authorizations, client_preferences | H02 |
 | Pacientes | patients, patient_owners, patient_identifications, patient_photos, patient_alerts, patient_history_items, patient_weights | H02 |
-| Agenda | appointments, appointment_services, schedules, availability_blocks, waiting_list_entries | H02 |
+| Agenda | appointments, appointment_services, schedules, resource_blocks, waiting_list_entries | H02 |
 | Mensajería | outbound_messages | H02 (núcleo) / H06 |
 | Admisión | admissions, triage_assessments, triage_measurements | H02 |
 | Clínica | clinical_records, clinical_encounters, anamneses, physical_examinations, vital_signs, clinical_notes, addenda | H03 |
@@ -205,6 +205,7 @@ Las alertas de **alergia** y de **condición crónica** no se guardan aquí: se 
 | `appointments.rescheduled_from_id` | La cita nueva apunta a la que reemplaza |
 | `appointments.code` | `CIT-AAAA-000001`, correlativo por sede y año |
 | `appointments.series_id / series_position / series_total` | Recurrencia simple: las citas de una serie (controles periódicos) comparten `series_id` y guardan su lugar («cita 2 de 6»). Cada una es una cita normal e independiente: se confirma, cancela o reprograma sola. `series_total` es lo planeado, aunque alguna fecha se haya saltado |
+| `resource_blocks` | Tramo en que un recurso de la sede no se puede reservar: `resource_id`, `starts_at` / `ends_at` (UTC; se capturan en hora de la sede), `reason` (hasta 160 caracteres, lo ve quien intenta agendar), `status` (`active` \| `cancelled`) y `cancelled_at`. Máximo 90 días y no puede terminar en el pasado. No se borra: se quita. Índices por recurso y por sede para la disponibilidad |
 | `outbound_messages` | Bandeja de salida de mensajes al tutor, por canal (hoy `email`). `template` + `idempotency_key` (única por organización: nunca dos veces el mismo aviso), destinatario, asunto y texto ya compuestos, `status` (`MessageStatus`: queued → sent \| failed \| cancelled; o suppressed si nunca se intentó), `attempts`, `next_attempt_at` (espera de 5, 30 y 120 min), `last_error`, `suppression_reason` (paciente fallecido o inactivo, tutor de baja o sin aceptar avisos, sin correo, sin proveedor), `is_manual` y a qué cita corresponde (`subject_type` + `subject_id`). Nunca se borra |
 | `waiting_list_entries` | Lista de espera por sede: paciente, titular (el principal al agregar), servicio, profesional opcional, `preferred_from` / `preferred_to` (rango de fechas que le sirve), `time_of_day` (any, morning, afternoon), `priority` (normal, urgent), nota y `status` (`WaitingListStatus`: waiting → booked \| cancelled, por `StateMachine`). Al agendar guarda `appointment_id`. Un paciente no repite el mismo servicio mientras espera (409 `already_waiting`). No se borra: se agenda o se retira con una nota |
 | Auditoría | No guarda `visit_reason` ni `notes` (texto libre) |
@@ -234,7 +235,7 @@ Las alertas de **alergia** y de **condición crónica** no se guardan aquí: se 
 | Evento | Registrar una ausencia emite `StaffAbsenceRegistered`; `FlagAppointmentsOfAbsentStaff` abre la tarea `scheduling.reassign` (alta prioridad, rol administración, sin repetirse) si hay citas vigentes en el período. Nunca cancela citas |
 | Permiso | `staff.schedule.manage` (administración y dirección médica); consultar exige `staff.staff.view`. Una persona dada de baja no admite cambios (409) |
 
-Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Permisos: `scheduling.appointment.view/manage`, `scheduling.service.manage`.
+Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Permisos: `scheduling.appointment.view/manage`, `scheduling.service.manage`, `scheduling.resource_block.manage`.
 
 ### merge_logs y campos de fusión (H02, R9)
 
