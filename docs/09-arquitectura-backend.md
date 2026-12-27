@@ -230,3 +230,9 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - El registro fusionado cambia a `merged` (no se borra) y las búsquedas lo ignoran; el cliente que sobrevive recalcula su `search_text`.
 - `POST /patients/provisional` crea el paciente de emergencia; `AdmissionFlow::arrive` permite `client_id` nulo solo en ese caso.
 - Las rutas están en `EndpointIsolationTest` (fusionar, deshacer, listar, provisional) y `merge_logs` en `huellaDe()`.
+
+## Resumen de emergencia (`GET /patients/{patient}/emergency-summary`)
+- `PatientEmergencySummary` arma una sola respuesta: identidad, último peso, titular principal vigente con su teléfono, alertas (`PatientAlerts`), alergias y condiciones crónicas vigentes.
+- **Permisos por parte:** exige `patients.patient.view`; lo clínico (`allergies`, `conditions` y las alertas derivadas) solo se incluye con `patients.background.view`, y el teléfono con `clients.client.view`. `clinical_included` le dice a la pantalla qué faltó, para explicarlo.
+- **Solo resumen:** el texto libre de la reacción o del detalle nunca se incluye (hay prueba).
+- Cada consulta se anota en `access_logs` como `patient_emergency_summary`. La ruta está en `EndpointIsolationTest`.
