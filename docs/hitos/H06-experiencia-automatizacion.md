@@ -5,13 +5,13 @@
 ## Tareas
 
 ### Comunicaciones (§25)
-- [ ] Interfaz `MessagingProvider` intercambiable (WhatsApp Cloud API, correo, SMS). (D06)
+- [ ] Interfaz `MessagingProvider` intercambiable (WhatsApp Cloud API, correo, SMS). (D06) **Hecho en H02:** la interfaz, el gestor por canal y el proveedor de correo. **Falta:** WhatsApp y SMS.
 - [ ] Plantillas versionadas con estado de aprobación del proveedor.
-- [ ] Outbox + cola con `idempotency_key`; reintentos con backoff y cola de fallidos. (C09)
+- [ ] Outbox + cola con `idempotency_key`; reintentos con backoff y cola de fallidos. (C09) **Hecho en H02:** tabla `outbound_messages`, clave única por organización, 3 intentos con espera de 5, 30 y 120 minutos, estado «No se pudo enviar». **Falta:** pantalla de mensajes fallidos para reintentar.
 - [ ] Webhooks firmados de estado (enviado/entregado/leído/fallido).
-- [ ] Disparadores: confirmación de cita, recordatorio, vacuna, resultado liberado, alta, seguimiento.
-- [ ] Horario permitido de envío y respeto de opt-in/opt-out; marketing separado.
-- [ ] Supresión automática para pacientes fallecidos/inactivos. 🆕 R1 (C13)
+- [ ] Disparadores: confirmación de cita, recordatorio (**hecho en H02**, por correo), vacuna, resultado liberado, alta, seguimiento.
+- [ ] Horario permitido de envío y respeto de opt-in/opt-out; marketing separado. **Hecho en H02:** horario 08:00–20:00 de la sede y respeto de «no aceptar avisos». **Falta:** marketing separado.
+- [x] Supresión automática para pacientes fallecidos/inactivos. 🆕 R1 (C13) — hecha en H02 para los recordatorios de citas.
 - [ ] Bandeja de entrada con asignación a agente y vínculo a cliente/paciente.
 - [ ] Aviso si número entrante no coincide con cliente registrado; nunca enviar info clínica sin verificación. 🆕 R14
 - [ ] Proveedor caído no bloquea registro clínico. (C10)

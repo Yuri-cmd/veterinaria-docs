@@ -236,3 +236,11 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - **Permisos por parte:** exige `patients.patient.view`; lo clínico (`allergies`, `conditions` y las alertas derivadas) solo se incluye con `patients.background.view`, y el teléfono con `clients.client.view`. `clinical_included` le dice a la pantalla qué faltó, para explicarlo.
 - **Solo resumen:** el texto libre de la reacción o del detalle nunca se incluye (hay prueba).
 - Cada consulta se anota en `access_logs` como `patient_emergency_summary`. La ruta está en `EndpointIsolationTest`.
+
+## Mensajería saliente (`app/Core/Messaging`, H02 → H06)
+- **Interfaz por canal:** `MessagingProvider` (hoy `MailProvider`, por el `Mailer` de Laravel); `MessagingManager` elige el proveedor del canal desde `config/messaging.php`. Cambiar a WhatsApp o SMS es agregar un proveedor, sin tocar a quien envía.
+- **Bandeja de salida (`Outbox`):** nadie envía directo. Quien quiere avisar compone el mensaje y lo `queue()`; la clave de idempotencia evita duplicados aunque el comando corra dos veces o se reintente. `dispatchDue()` toma lo vencido con `lockForUpdate`, aplica el horario permitido (`SendWindow`, en la zona de la sede), llama al proveedor y reintenta con espera creciente hasta 3 veces.
+- **Guardas antes de enviar:** cada plantilla registra una guarda (`Outbox::guard`) que se vuelve a evaluar en el momento del envío. Si la cita cambió de hora o de estado, o el paciente ya falleció, el mensaje pasa a «Cancelado» con su motivo. Así lo que se encoló ayer no sale si hoy dejó de ser cierto.
+- **Quién compone:** el módulo dueño del hecho. `AppointmentReminders` (Scheduling) decide a quién, cuándo y con qué texto; el texto no lleva servicio ni motivo (R14).
+- **Planificación:** `vms:reminders:run` cada 5 minutos, `withoutOverlapping` y `onOneServer`. Se apaga con `REMINDERS_ENABLED=false`.
+- **Privacidad:** el destinatario se enmascara al mostrarlo (`j***@correo.com`); el cuerpo no se devuelve por la API.
