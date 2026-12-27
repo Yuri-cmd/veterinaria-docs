@@ -40,7 +40,7 @@
 - [x] Anti-solapamiento: la reserva bloquea (`FOR UPDATE`) al paciente, al profesional y al recurso antes de revisar el cruce de rangos (incluye el tiempo de preparación) y también impide dos citas simultáneas del mismo paciente; prueba de concurrencia en `tests/Committed` (C06). 🆕 R2
 - [ ] Recurrencia simple (controles periódicos).
 - [ ] Lista de espera.
-- [ ] Calendario día/semana/mes por profesional, sala y sede (frontend). **Hecho:** vistas Día y Semana con filtros por profesional y consultorio, nueva cita con horas libres, confirmar, cancelar, inasistencia y reprogramar. **Falta:** vista Mes y arrastrar para reprogramar.
+- [ ] Calendario día/semana/mes por profesional, sala y sede (frontend). **Hecho:** vistas Día, Semana y Mes con filtros por profesional y consultorio; el Mes dibuja 6 semanas (lunes a domingo) con hasta 3 citas por día y «+N más», y pulsar un día abre su vista; nueva cita con horas libres, confirmar, cancelar, inasistencia y reprogramar. El botón «Nueva cita» de la barra superior lleva a `/agenda?nueva=1` y abre el formulario (solo con permiso de agendar). **Falta:** arrastrar para reprogramar.
 - [x] Bloqueo de citas para paciente fallecido o inactivo; al fallecer se cancelan sus citas futuras con el motivo «Fallecimiento del paciente» (C13, parte de agenda; faltan los recordatorios). 🆕 R1
 
 ### Admisión y triaje (§7)
