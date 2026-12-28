@@ -1,22 +1,22 @@
 # H03 — Núcleo clínico
 
-**Spec:** §8 Consultas, §9 Historia clínica, §10 Diagnósticos, §11 Recetas y tratamientos, §24 Documentos. **Edición:** Practice. **Depende de:** H02. **Estado:** ⬜
+**Spec:** §8 Consultas, §9 Historia clínica, §10 Diagnósticos, §11 Recetas y tratamientos, §24 Documentos. **Edición:** Practice. **Depende de:** H02. **Estado:** 🟨 en curso (consulta: núcleo hecho)
 
 ## Tareas
 
 ### Consulta (§8)
-- [ ] `clinical_encounters` vinculada a paciente, cliente, admisión/cita, sede, profesional, tipo.
-- [ ] Anamnesis estructurada; marca dato reportado vs observado.
-- [ ] Examen general y por sistemas con valores `normal / anormal / no_evaluado` (nunca default "normal"). 
+- [x] `clinical_encounters` vinculada a paciente, cliente, admisión/cita, sede, profesional, tipo.
+- [x] Anamnesis estructurada; marca dato reportado vs observado.
+- [x] Examen general y por sistemas con valores `normal / anormal / no_evaluado` (nunca default "normal"). 
 - [ ] Formularios configurables por especie/especialidad/tipo (definición JSON validada; datos en columnas/tablas).
 - [ ] Evaluación: diagnósticos presuntivo/diferencial/confirmado, gravedad, pronóstico.
 - [ ] Plan vinculado a órdenes (recetas, procedimientos, futuros lab/imágenes).
-- [ ] Cierre con reglas de completitud; cerrado = inmutable; correcciones por adenda. (C02)
-- [ ] Bloqueo optimista en edición concurrente. 🆕 R2 (C15)
-- [ ] `occurred_at` vs `recorded_at` + marca de registro tardío. 🆕 R3 (C19)
-- [ ] Autoguardado de borrador en servidor. 🆕 R3
-- [ ] Plantillas/macros por motivo, "copiar desde última consulta", "todo normal" explícito. 🆕 R18
-- [ ] Notas restringidas (`restricted`).
+- [x] Cierre con reglas de completitud; cerrado = inmutable; correcciones por adenda. (C02)
+- [x] Bloqueo optimista en edición concurrente. 🆕 R2 (C15)
+- [x] `occurred_at` vs `recorded_at` + marca de registro tardío. 🆕 R3 (C19)
+- [x] Autoguardado de borrador en servidor. 🆕 R3
+- [ ] Plantillas/macros por motivo y "copiar desde última consulta". 🆕 R18 (el «todo normal» explícito ya está: botón «Marcar lo no evaluado como normal»)
+- [x] Notas restringidas (`restricted`).
 
 ### Historia clínica (§9)
 - [ ] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica).
@@ -56,3 +56,13 @@
 - [ ] C02, C03, C04, C14, C15, C16, C19, C21 en verde.
 - [ ] Una receta impresa contiene los campos exigidos por Ley 31151 (validado por asesoría).
 - [ ] Un veterinario del piloto registra una consulta típica en tiempo ≤ al papel (medido).
+
+## Hecho en la consulta (primera parte)
+- **Abrir:** desde Admisión («Atender en consulta»), desde la ficha del paciente («Iniciar consulta») o como atención no programada. Abrir dos veces la misma admisión devuelve la misma consulta. Al abrirla, la admisión pasa a «En atención».
+- **Quién atiende:** solo un usuario vinculado a una ficha de personal activa (Administración → Equipo → Personal). Sin vínculo se explica qué hacer; así cada registro clínico tiene un autor identificable.
+- **Pantalla:** cuatro pestañas (motivo y anamnesis, examen físico, evaluación y plan, cierre), con las alertas del paciente arriba. Se guarda sola a los 1,5 s de dejar de escribir; el borrador vive en el servidor.
+- **Examen:** 18 ítems (7 generales y 11 por sistemas), todos «no evaluado» al abrir. «Anormal» exige describir el hallazgo para poder cerrar.
+- **Cierre:** exige motivo, un dato de anamnesis, un ítem examinado, la evaluación y un resumen. Cerrada, no se edita; se corrige con adendas (motivo, texto, autor y fecha).
+- **Concurrencia:** si otra persona guardó antes, la segunda recibe un aviso y no pisa lo guardado.
+- **Registro tardío:** si pasan más de 60 minutos entre cuándo ocurrió y cuándo se registra, queda marcado y exige un motivo (`CLINICAL_LATE_AFTER_MINUTES`).
+- **Pendiente de la consulta:** diagnósticos estructurados, órdenes del plan (recetas, procedimientos), signos vitales dentro de la consulta, plantillas y «copiar desde la última consulta», formularios por especie, y la línea de tiempo del paciente.

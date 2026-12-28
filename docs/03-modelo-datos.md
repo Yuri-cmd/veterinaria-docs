@@ -278,3 +278,18 @@ Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Perm
 | `patients.is_provisional` | Paciente de emergencia sin titular. Se nombra «Provisional PAC-…» y se fusiona con su expediente real |
 | `admissions.client_id` | Ahora admite nulo, solo para un paciente provisional sin titular. Al fusionarlo toma el titular principal del paciente que sobrevive |
 | Permisos | `clients.client.merge` (administración, dirección médica) y `patients.patient.merge` (también veterinarios y especialistas) |
+
+### clinical_encounters, encounter_exam_items y encounter_addenda (H03, consulta)
+| Campo | Regla |
+|---|---|
+| `clinical_encounters.code` | `CON-AAAA-000001`, correlativo por sede y año. `admission_id` es único: una admisión tiene una sola consulta |
+| `clinical_encounters.status` | draft (en curso) o closed (`EncounterStatus`). Cerrada es inmutable; se cambia solo con `StateMachine` |
+| `staff_id` | Quien atiende: ficha de personal vinculada al usuario. Obligatorio; sin ella no se abre la consulta |
+| `occurred_at` / `recorded_at` | Cuándo ocurrió y cuándo se registró (reloj del servidor). `is_late` + `late_reason` si pasan de `clinical.late_after_minutes` (R3, C19) |
+| `an_*` | Anamnesis: texto de lo que cuenta quien trae al paciente (inicio, evolución, síntomas, alimentación, agua, eliminación, comportamiento, exposición, medicamentos previos) |
+| `restricted_note` | Solo la ve y la escribe quien tiene `clinical.note.view_restricted` |
+| `lock_version` | Bloqueo optimista: el segundo en guardar recibe 409 (R2, C15) |
+| `encounter_exam_items` | Una fila por ítem (`section` general/system, `item`). `status`: normal, abnormal o not_evaluated; nunca nace «normal». `source`: reported u observed |
+| `encounter_addenda` | La única forma de corregir una consulta cerrada: motivo, texto, autor y fecha. No se edita ni se borra |
+| Bitácora | El texto clínico libre (motivo, anamnesis, evaluación, plan, notas, hallazgos, adendas) se excluye de `audit_logs`; quién y cuándo sí se registran. Cada consulta consultada deja una fila en `access_logs` |
+

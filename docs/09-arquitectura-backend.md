@@ -271,3 +271,12 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - **Quién los respeta:** `Availability` los resta de las horas libres del recurso elegido y `BookAppointment::assertFree` rechaza la reserva con 409 `resource_blocked` y el motivo. Reprogramar y las series pasan por la misma regla.
 - **Sin cancelar citas:** `SaveResourceBlock::create` emite `ResourceBlocked`; `FlagAppointmentsOfBlockedResource` cuenta las citas vivas del recurso en ese tramo y, si hay, abre una tarea `scheduling.reassign` («Reubicar N citas de …») sin repetirla (`dedupeKey` por bloqueo). Es el mismo patrón que las ausencias del personal.
 - **Quitar, no borrar:** pasa a `cancelled` con `saveWithVersion` (409 `stale_record`); quitar uno ya quitado responde 409 `invalid_state`.
+
+## Consulta clínica (`app/Modules/Clinical`)
+- **Estructura:** `Domain` (`EncounterStatus`, `EncounterKind`, `EncounterForm` con los ítems del examen), `Models`, `Application` (`EncounterFlow`, `ClosingRules`), `Http` (controlador, solicitudes, `EncounterResource`).
+- **`EncounterFlow`** concentra los casos de uso: `open` (desde admisión o paciente; idempotente por admisión; mueve la admisión a «En atención»), `save` (borrador con `saveWithVersion`; también el autoguardado), `markAllNormal` (gesto explícito), `close` y `addAddendum`.
+- **`ClosingRules::missing()`** devuelve frases listas para mostrar. Las reglas viven en código y se amplían ahí; la pantalla las muestra tal cual.
+- **Autor:** `currentStaff()` exige una ficha de personal activa vinculada al usuario (422 `staff_required`).
+- **Formulario descrito por la API:** `GET /clinical/encounter-form` entrega los ítems y sus textos; la pantalla no los repite.
+- **Prueba de aislamiento:** el administrador no tiene acceso clínico (siempre 403), así que `EndpointIsolationTest` solo lista las rutas; el aislamiento real se prueba con veterinarios de dos clínicas en `tests/Feature/Clinical/EncountersTest.php`.
+

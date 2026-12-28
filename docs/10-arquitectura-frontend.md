@@ -254,3 +254,13 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - **Acciones repetibles dentro de una ficha** (por ejemplo el peso): un botón «Agregar …» abre un formulario pequeño con **Guardar** y **Cancelar**, y al guardar se cierra. No se dejan campos sueltos permanentemente visibles.
 - **Arrastrar citas en el calendario:** `drag.ts` define el tipo de dato `application/x-vms-appointment` y `dragProps` (solo da `draggable` si se puede reprogramar); `DayDropZone` es el día que recibe y se resalta. Soltar no reprograma por su cuenta: `AgendaPage` abre el detalle con `rescheduleTo`, que arranca en el paso «Reprogramar» con el día elegido. Así se conservan la validación de horas libres, el motivo obligatorio y los errores de la API. Un arrastre que no lleva ese tipo (un archivo, un texto) no activa ningún día.
 - **Bloqueos en el calendario:** `useCalendarBlocks` pide `GET /scheduling/resource-blocks?from&to` (solo vigentes que tocan el rango) y `blocksByDay` los reparte por día con la parte que le toca a cada uno; `BlockNotice` los dibuja.
+
+## Consulta clínica (`features/clinical`)
+- **Módulo:** «Historias clínicas» (`/historias`). La lista muestra las consultas en curso, cerradas o todas. `?consulta=ID` abre el editor; `?admision=ID` y `?paciente=ID` abren (o retoman) la consulta y redirigen. Las otras features solo enlazan a esas direcciones, sin importar nada de `clinical`.
+- **Editor** (`ConsultationEditor`): cuatro pestañas, alertas del paciente arriba y estado de guardado visible («Todo guardado», «Guardando…», «Cambios sin guardar»).
+- **Autoguardado:** los cambios se acumulan en un parche (`fields` + `exam`) y se envían a los 1,5 s con la `lock_version` vista; lo ya guardado se descuenta del parche (`subtract`). Nada clínico se guarda en el navegador.
+- **Conflicto (409):** el editor se bloquea y ofrece «Recargar la consulta»; lo escrito después del último guardado no se conserva, para no pisar el trabajo de otra persona.
+- **Cerrada:** los campos quedan deshabilitados y la pestaña «Cierre» muestra el resumen y las adendas, con «Agregar una adenda» para quien tiene `clinical.addendum.create`.
+- **`SegmentedControl`** gana el tono `danger` (para «Anormal»).
+- **Entradas:** «Atender en consulta» en el detalle de la admisión (`clinical.encounter.edit`) e «Iniciar consulta» en la ficha del paciente (la página pasa `onConsult`, para que la ficha siga sin depender del enrutador).
+
