@@ -208,6 +208,11 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - Las manuales se administran en la pestaña «Alertas» de la ficha («Avisos del equipo»); las de alergia y condición crónica se muestran como «Alertas automáticas» y se cambian en «Antecedentes y alergias».
 - Toda mutación que cambia alergias, antecedentes crónicos o avisos invalida la caché de alertas y del listado, para que la marca no quede desactualizada.
 
+## Series y horario liberado (Agenda)
+- **Alcance del cambio:** `SeriesScope` (molécula local) muestra «Solo esta cita» / «Esta y las N siguientes» en Cancelar y Reprogramar solo si hay citas después en la serie (`followingCount` en `series.ts`). La mutación depende del alcance (`cancelSeries`/`rescheduleSeries`), y el botón cambia a «Cancelar la serie» / «Reprogramar la serie».
+- **Cierre del detalle:** igual que el resto, con `closeAfter(mutateAsync(...))`: el detalle se vuelve a montar al refrescarse la cita y un `onSuccess` por llamada se perdería.
+- **Horario liberado:** `FreedSlotPanel` se abre con `?horario=ID` (se limpia el enlace; sin `scheduling.appointment.manage` no se abre). La bandeja solo enlaza (`/agenda?horario=ID`), sin importar la feature de agenda.
+
 ## Admisión y triaje
 
 - La cola (`/admision`) son cuatro columnas (en espera, en triaje, en atención, finalizadas) con tarjetas ordenadas por el servidor; se refresca por **Reverb** (`shared/realtime`: `useRealtimeEvent` escucha el canal privado de la sede y solo invalida la consulta; nunca edita la caché) y, como respaldo, por sondeo cada 15 s (60 s con la conexión viva). La conexión es opcional: sin `VITE_REVERB_APP_KEY` (ver `.env.example`) no se abre y todo sigue funcionando. La sede activa sale de `useActiveBranch()`, no de `session.active_branch_id`.

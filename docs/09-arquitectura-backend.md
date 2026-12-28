@@ -245,6 +245,13 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - **Planificación:** `vms:reminders:run` cada 5 minutos, `withoutOverlapping` y `onOneServer`. Se apaga con `REMINDERS_ENABLED=false`.
 - **Privacidad:** el destinatario se enmascara al mostrarlo (`j***@correo.com`); el cuerpo no se devuelve por la API.
 
+## Series y horario liberado (`Scheduling`)
+- **`ChangeAppointmentSeries`:** `cancelFollowing` y `rescheduleFollowing` operan sobre «esta y las siguientes» de un `series_id` (citas con `starts_at >=` la elegida, con `lockForUpdate`), dentro de una sola transacción: todo o nada. Reutilizan `TransitionAppointment` y `BookAppointment::reschedule`, así que aplican las mismas reglas (horario, feriados, solapes, bloqueos) y la cita nueva hereda `series_id`, posición y total de la anterior.
+- **Orden al mover:** si las fechas se adelantan se procesan las primeras primero; si se atrasan, las últimas, para que la fecha nueva de una cita nunca choque con la vieja de otra. Un fallo se traduce a 409 `series_conflict` con la fecha y la razón.
+- **Las que no se tocan:** solo se cambian las citas cuyo estado permite la transición (cancelar o reprogramar); el resto se cuenta en `untouched`. Si la cita elegida ya no se puede cambiar, 409 `invalid_transition`; si no es de una serie, 409 `not_in_series`.
+- **`WaitingListMatcher`:** una sola definición de «a quién le sirve este horario» (sede, servicio, profesional, rango de fechas y franja), usada por la tarea `scheduling.waitlist` y por `GET /scheduling/appointments/{id}/freed-slot`.
+- **Resolver la tarea:** `BookFromWaitingList` acepta `freed_from` (la cita cancelada); al agendar resuelve la tarea con `dedupeKey` `waitlist:{id}`. El `subject` de la tarea es la cita cancelada.
+
 ## Bloqueos de recursos (`Scheduling\ResourceBlock`)
 - **Quién los respeta:** `Availability` los resta de las horas libres del recurso elegido y `BookAppointment::assertFree` rechaza la reserva con 409 `resource_blocked` y el motivo. Reprogramar y las series pasan por la misma regla.
 - **Sin cancelar citas:** `SaveResourceBlock::create` emite `ResourceBlocked`; `FlagAppointmentsOfBlockedResource` cuenta las citas vivas del recurso en ese tramo y, si hay, abre una tarea `scheduling.reassign` («Reubicar N citas de …») sin repetirla (`dedupeKey` por bloqueo). Es el mismo patrón que las ausencias del personal.
