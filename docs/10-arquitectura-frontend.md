@@ -201,6 +201,10 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - El formulario va dentro de la propia sección (no abre otra ventana encima de la ficha).
 - Átomo nuevo `Textarea` para textos largos.
 
+## Historial del cliente
+
+- La ficha del cliente tiene las pestañas «Datos» e «Historial». `ClientHistoryPanel` pinta lo que llega del servidor; un bloque `null` no se muestra. Las mascotas enlazan a `/pacientes?ficha=ID` con `Link`, sin importar la feature de Pacientes.
+
 ## Responsables y verificación de identidad
 
 - La pestaña «Responsables» de la ficha tiene dos paneles: `GuardiansPanel` (alta, edición, término y renovación) y `VerificationPanel` (comprobar y registrar). Los dos viven en `features/patients`; el servidor decide si alguien está autorizado y el frontend solo muestra el resultado, con un aviso aparte cuando el teléfono no coincide.
