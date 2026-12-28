@@ -20,9 +20,9 @@
 
 ### Historia clínica (§9)
 - [x] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica). Hoy: consultas y sus diagnósticos; se suman recetas, laboratorio y documentos cuando existan.
-- [x] Filtros por tipo, estado, fecha y diagnóstico (nombre o sinónimo). Falta el filtro por profesional.
+- [x] Filtros por tipo, estado, fecha y diagnóstico (nombre o sinónimo). Incluye el filtro por profesional.
 - [x] Resumen: alertas (con alergias y condiciones crónicas), problemas activos, últimos signos vitales y gráfico de peso. La medicación activa llega con las recetas.
-- [ ] Exportación PDF completa o parcial con motivo + `access_logs`.
+- [x] Exportación completa de las consultas cerradas con motivo + `access_logs` (`export`), por el diálogo de impresión («Guardar como PDF»). El PDF generado en el servidor con hash llega con los documentos (D02).
 
 ### Diagnósticos (§10)
 - [x] Catálogo con sinónimos, clasificación, aplicabilidad por especie, riesgo/zoonosis.
@@ -81,4 +81,6 @@
 - **Resumen:** alertas del paciente, problemas activos, últimos signos vitales y curva de peso (SVG propio, sin dependencias).
 - **Línea de tiempo:** las consultas del paciente, la más reciente primero (hasta 100), con tipo, profesional, motivo y diagnósticos. Cada una abre su consulta.
 - **Filtros:** tipo, estado, fecha desde y hasta (hora de la clínica) y diagnóstico por nombre o sinónimo.
-- **Pendiente:** exportación a PDF con motivo y acceso registrado, filtro por profesional y los demás eventos (recetas, laboratorio, documentos).
+- **Profesional:** el filtro ofrece solo a quienes atendieron al paciente.
+- **Exportar:** «Exportar historia» (permiso `records.record.export`) pide un motivo, lo deja en `access_logs` y abre la impresión con las consultas cerradas (motivo, anamnesis, signos vitales, examen, evaluación, diagnósticos, plan, cierre y adendas). Nunca incluye notas restringidas; el pie dice que no es un documento emitido ni firmado.
+- **Pendiente:** PDF generado en el servidor con hash y numeración (D02, junto a los documentos) y los demás eventos (recetas, laboratorio, documentos).

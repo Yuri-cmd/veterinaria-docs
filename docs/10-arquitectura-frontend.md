@@ -270,3 +270,4 @@ Las pantallas de administración las usa personal de clínica sin formación té
 
 ### Historia clínica del paciente
 - `PatientHistoryView` (`/historias?historia=ID`) junta alertas (`shared/patients`), problemas activos, últimos signos vitales, `WeightChart` (SVG) y una línea de tiempo con filtros. Otras pantallas llegan por URL (`?historia=`), sin importar la feature.
+- `ExportHistoryForm` pide el motivo y `historyPrint.ts` arma el documento HTML (escapa todo el texto libre) que se imprime con `shared/print`; el PDF lo produce el diálogo de impresión del navegador mientras no exista el generador del servidor (D02).

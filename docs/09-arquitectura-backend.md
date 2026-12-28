@@ -288,3 +288,4 @@ DB::transaction(function () use ($slot, $resourceIds) {
 
 ### Historia clínica del paciente
 - `PatientHistoryController` (`GET /api/v1/clinical/patients/{id}/history`) devuelve resumen (paciente, últimos signos vitales, 30 pesajes) y la línea de tiempo de consultas con filtros `kind`, `status`, `from`, `to` y `diagnosis`. Las fechas se interpretan con la hora de la clínica (`ClinicTime`). Registra la consulta en `access_logs` como `patient_history`.
+- `POST /api/v1/clinical/patients/{id}/history/export` (`records.record.export`) exige `reason`, devuelve las consultas cerradas con todo su detalle (sin notas restringidas) y registra `access_logs` con `action=export` y el motivo. Sin consultas cerradas responde 422 `nothing_to_export` y no deja constancia. La respuesta incluye `staff_options` para el filtro por profesional (`staff_id`).
