@@ -252,6 +252,11 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - **`WaitingListMatcher`:** una sola definición de «a quién le sirve este horario» (sede, servicio, profesional, rango de fechas y franja), usada por la tarea `scheduling.waitlist` y por `GET /scheduling/appointments/{id}/freed-slot`.
 - **Resolver la tarea:** `BookFromWaitingList` acepta `freed_from` (la cita cancelada); al agendar resuelve la tarea con `dedupeKey` `waitlist:{id}`. El `subject` de la tarea es la cita cancelada.
 
+## Solicitudes de datos personales (`Privacy`)
+- **`SavePrivacyRequest`:** `create` da el código por `Sequences`, calcula `due_on` con `BusinessDays` (lunes a viernes sin feriados de `PeruHolidays`) según el plazo del tipo en `config/privacy.php`, abre la tarea `privacy.request` para el rol `privacy.task_role` con `dedupeKey` `privacy:{id}` y deja `privacy.request_created` en la bitácora. `transition` usa `StateMachine`; atender o rechazar exige una resolución de al menos 10 letras y cierra la tarea.
+- **Qué NO hace:** registrar o atender una solicitud no cambia, exporta ni elimina datos del cliente. Eso es R11 (H07); aquí queda la constancia y el plazo.
+- **Privacidad de la privacidad:** el modelo excluye de la bitácora `detail`, `resolution` y `requester_name`; el listado y la ficha exigen `privacy.request.view` y cada ficha abierta queda en el registro de accesos.
+
 ## Historial del cliente (`Clients\ClientHistory`)
 - Una lectura corta por bloque (mascotas, citas, avisos, consentimientos) en vez de un solo modelo: cada dato sigue viviendo en su módulo y aquí solo se reúne. Las citas respetan la sede de quien consulta (`BelongsToBranch`) y los avisos no devuelven el cuerpo del mensaje.
 - El controlador decide qué bloques entrega según el permiso de cada módulo (`patients.patient.view`, `scheduling.appointment.view`); lo no permitido sale como `null`.

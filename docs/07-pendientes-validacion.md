@@ -32,6 +32,7 @@ Lista viva. Cada ítem tiene dueño y hito que bloquea. Al resolver, registrar l
 - [ ] Lista de enfermedades zoonóticas / de notificación (SENASA) (§28).
 
 ## Validaciones legales (Perú)
+- [ ] Plazos ARCO en `config/privacy.php` (20 días hábiles para acceso y 10 para rectificación, cancelación y oposición): confirmar contra el reglamento vigente, si corresponde prórroga y qué debe contener la respuesta. Hoy no hay prórroga.
 - [ ] Ley 29733 y su reglamento vigente: banco de datos, encargados, transferencias internacionales (hosting fuera de Perú), aviso de privacidad, ARCO.
 - [ ] Ley 31151: campos obligatorios de receta veterinaria; medicamentos controlados.
 - [ ] Código Deontológico CMVP: historia clínica, consentimiento, eutanasia.

@@ -161,6 +161,21 @@ erDiagram
 | note | string | sí | Texto libre; no va a la bitácora |
 | verified_by | ulid | no | Quién comprobó. **Solo se agregan filas**: nunca se editan ni se borran |
 
+### privacy_requests (H02, derechos ARCO)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| client_id | ulid | no | Clave foránea compuesta con `organization_id`; índice `(client_id, received_on)` |
+| code | string(20) | no | `SOL-AAAA-NNNNNN`, único por organización |
+| type | string | no | access, rectification, cancellation, opposition |
+| channel | string | no | in_person, email, letter, web, other |
+| received_on, due_on | date | no | `due_on` son los días hábiles del tipo desde `received_on`; se calcula al registrar y no cambia si cambia la configuración |
+| requester_name | string(200) | sí | Quién la presenta si no es el propio cliente (no va a la bitácora) |
+| detail | text | no | Lo que pide (no va a la bitácora) |
+| identity_check | string | no | document_seen, callback, other: cómo se comprobó quién es |
+| status | string | no | received → in_review → fulfilled \| rejected \| withdrawn, por `StateMachine`; índice `(organization_id, status, due_on)` |
+| resolution, resolved_at, resolved_by | text / datetime(6) / ulid | sí | Obligatoria al atender o rechazar (no va a la bitácora) |
+| lock_version | int | no | Bloqueo optimista |
+
 ### patient_weights (H02)
 | Columna | Tipo | Nulo | Regla / índice |
 |---|---|---|---|

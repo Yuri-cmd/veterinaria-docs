@@ -201,6 +201,11 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - El formulario va dentro de la propia sección (no abre otra ventana encima de la ficha).
 - Átomo nuevo `Textarea` para textos largos.
 
+## Solicitudes de datos personales
+
+- Feature `privacy`, ruta `/privacidad` (menú «Datos personales», permiso `privacy.request.view`). La lista se filtra por abiertas, cerradas o todas; `?cliente=ID` muestra solo las de un cliente y `?solicitud=ID` abre una directamente (lo usa la tarea de la bandeja y el historial del cliente).
+- `deadline()` traduce `days_left` a texto y tono (quedan N días hábiles, vence hoy, vencida hace N). El servidor calcula los días hábiles; el frontend no los recalcula.
+
 ## Historial del cliente
 
 - La ficha del cliente tiene las pestañas «Datos» e «Historial». `ClientHistoryPanel` pinta lo que llega del servidor; un bloque `null` no se muestra. Las mascotas enlazan a `/pacientes?ficha=ID` con `Link`, sin importar la feature de Pacientes.
