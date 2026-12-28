@@ -183,7 +183,7 @@ Las pantallas de administración las usa personal de clínica sin formación té
 
 ## Ventanas modales (formularios y fichas)
 - `shared/ui` → organismo `Modal`: diálogo accesible (`role="dialog"`, `aria-modal`), enfoca el primer control, mantiene el foco dentro con Tab, se cierra con Escape, bloquea el desplazamiento de la página y devuelve el foco a quien la abrió. **Pulsar fuera no la cierra**, para no perder lo escrito.
-- **Regla:** el alta y la edición de un registro y su ficha se abren en un `Modal`; la lista nunca comparte pantalla con un formulario. Clientes y Pacientes ya lo hacen; las pantallas de Administración con formularios en línea pasarán a modal cuando se toquen.
+- **Regla:** el alta y la edición de un registro y su ficha se abren en un `Modal`; la lista nunca comparte pantalla con un formulario. Clientes, Pacientes y Administración (personal, usuarios, sedes, áreas y recursos, servicios, bloqueos, feriados y perfiles) ya lo hacen. Se quedan en línea, a propósito, los formularios de una sola fila dentro de una ficha (agregar un ítem a un catálogo, horarios y ausencias del personal), porque abrir una ventana para un campo es más molesto que útil.
 - **Documento por tipo (Clientes):** persona y empresa conservan cada uno su documento al alternar; el tipo de documento de una empresa es siempre RUC.
 
 ## Buscador global (barra superior)
