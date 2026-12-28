@@ -293,6 +293,16 @@ Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Perm
 | `encounter_addenda` | La única forma de corregir una consulta cerrada: motivo, texto, autor y fecha. No se edita ni se borra |
 | Bitácora | El texto clínico libre (motivo, anamnesis, evaluación, plan, notas, hallazgos, adendas) se excluye de `audit_logs`; quién y cuándo sí se registran. Cada consulta consultada deja una fila en `access_logs` |
 
+### medications, prescriptions, prescription_items y allergy_overrides (H03, recetas)
+| Campo | Regla |
+|---|---|
+| `medications` | Catálogo por clínica: `name`, `active_ingredient` y su forma normalizada `active_ingredient_key` (la que se cruza con las alergias), `form`, `concentration`, `presentation`, `is_controlled`, `is_active`. Único por nombre, forma y concentración |
+| `prescriptions` | `code` (REC-AAAA-000001) se asigna al emitir y es nulo en el borrador; `version` y `replaces_id` encadenan las modificaciones; `status` draft, issued, superseded o void; `weight_kg`, `weight_measured_at` y `weight_source` guardan el peso usado; `staff_id` es quien prescribe. Único por clínica, código y versión. `lock_version` |
+| `prescription_items` | Una línea por medicamento: `dose_amount` y `dose_unit` (lista cerrada), `route` (catálogo), `frequency_hours`, `duration_days`, `quantity`, `instructions` y `calculation` (peso, dosis por toma y unidad) |
+| `allergy_overrides` | Quien prescribió pese a una alergia: receta, alergia, medicamento, motivo y usuario. Solo se agregan |
+| Permisos | `pharmacy.prescription.issue`, `.modify`, `.void` y `pharmacy.medication.manage` (dirección médica) |
+| Bitácora | `instructions` y `void_reason` de la receta, `instructions` de la línea y `reason` del override se excluyen de `audit_logs` |
+
 ### diagnoses, encounter_diagnoses y patient_diagnoses (H03, diagnósticos)
 | Campo | Regla |
 |---|---|

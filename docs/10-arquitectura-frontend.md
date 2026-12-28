@@ -268,6 +268,11 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - `DiagnosisPanel` (pestaña «Evaluación y plan») muestra los diagnósticos con su certeza, zoonosis y riesgo, y un «+ Agregar diagnóstico» que abre un `Modal` con buscador por nombre o sinónimo; «Confirmado» solo se ofrece con `clinical.diagnosis.validate`. Debajo, los problemas activos del paciente con «Marcar resuelto».
 - `VitalsPanel` (pestaña «Examen físico») lista las tomas del triaje y de la consulta y abre un `Modal` con los siete signos; el formulario envía solo lo medido.
 
+### Recetas
+- `PrescriptionPanel` (pestaña «Evaluación y plan», dentro de `features/clinical` porque una feature no importa otra) lista las recetas de la consulta con sus acciones según estado y permiso. `PrescriptionForm` es el modal del borrador: buscador de medicamentos, dosis, unidad y vía con el `Select` propio.
+- Emitir con alergia: la respuesta `allergy_block` se lee con `allergyConflicts(error)` y abre un diálogo que pide un motivo por medicamento; al confirmar se reenvía con `overrides`.
+- `prescriptionsApi.ts` tiene los hooks (`usePrescriptions`, `useMedicationSearch`, `usePrescriptionMutations`) y las etiquetas de unidades. `prescriptionPrint.ts` arma el HTML A5 (escapa todo el texto libre) que se imprime con `shared/print`.
+
 ### Historia clínica del paciente
 - `PatientHistoryView` (`/historias?historia=ID`) junta alertas (`shared/patients`), problemas activos, últimos signos vitales, `WeightChart` (SVG) y una línea de tiempo con filtros. Otras pantallas llegan por URL (`?historia=`), sin importar la feature.
 - `ExportHistoryForm` pide el motivo y `historyPrint.ts` arma el documento HTML (escapa todo el texto libre) que se imprime con `shared/print`; el PDF lo produce el diálogo de impresión del navegador mientras no exista el generador del servidor (D02).

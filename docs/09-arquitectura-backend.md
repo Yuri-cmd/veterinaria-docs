@@ -286,6 +286,13 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - `DefaultDiagnoses` siembra el catálogo (`OnboardOrganization` y una migración para las clínicas existentes).
 - Rutas bajo `/api/v1/clinical`: `diagnoses` (lista, alta, edición), `diagnosis-options`, `encounters/{id}/diagnoses`, `encounters/{id}/vitals`, `patients/{id}/problems` y `problems/{id}/resolve|reopen`.
 
+### Recetas (módulo `Pharmacy`)
+- `PrescriptionFlow` concentra las reglas: `createDraft`/`updateDraft`/`discardDraft`, `issue`, `revise`, `void` y `warnings`. Emitir corre en una transacción con la receta bloqueada: valida la credencial del profesional (`Credential::isValid`), retoma el peso, recalcula las dosis por kilo con `Dosage`, cruza con las alergias y asigna el correlativo con `Sequences` solo si es una receta nueva (una versión conserva el número).
+- El cruce usa `active_ingredient_key` contra `patient_allergies.substance_key` (solo categoría medicamento y estado activo): coincidencia exacta o parcial desde 4 caracteres. El choque devuelve `ApiProblem` 422 `allergy_block` con `extensions.conflicts`.
+- `Dosage` define las unidades permitidas (por kilo y absolutas) con los códigos del catálogo `unit`; las vías son las de `administration_route`. `DefaultMedications` siembra el catálogo (`OnboardOrganization` y una migración para las clínicas existentes).
+- Rutas bajo `/api/v1/pharmacy`: `medications`, `dosage-options`, `prescriptions` (lista por paciente, detalle, alta, edición, descarte) y `prescriptions/{id}/issue|revise|void`. Las lecturas exigen `clinical.encounter.view`.
+- `config/pharmacy.php`: `stale_weight_days` (30).
+
 ### Historia clínica del paciente
 - `PatientHistoryController` (`GET /api/v1/clinical/patients/{id}/history`) devuelve resumen (paciente, últimos signos vitales, 30 pesajes) y la línea de tiempo de consultas con filtros `kind`, `status`, `from`, `to` y `diagnosis`. Las fechas se interpretan con la hora de la clínica (`ClinicTime`). Registra la consulta en `access_logs` como `patient_history`.
 - `POST /api/v1/clinical/patients/{id}/history/export` (`records.record.export`) exige `reason`, devuelve las consultas cerradas con todo su detalle (sin notas restringidas) y registra `access_logs` con `action=export` y el motivo. Sin consultas cerradas responde 422 `nothing_to_export` y no deja constancia. La respuesta incluye `staff_options` para el filtro por profesional (`staff_id`).
