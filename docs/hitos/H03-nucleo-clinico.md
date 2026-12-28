@@ -9,7 +9,7 @@
 - [x] Anamnesis estructurada; marca dato reportado vs observado.
 - [x] Examen general y por sistemas con valores `normal / anormal / no_evaluado` (nunca default "normal"). 
 - [ ] Formularios configurables por especie/especialidad/tipo (definición JSON validada; datos en columnas/tablas).
-- [ ] Evaluación: diagnósticos presuntivo/diferencial/confirmado, gravedad, pronóstico.
+- [x] Evaluación: diagnósticos presuntivo/diferencial/confirmado, gravedad, pronóstico.
 - [ ] Plan vinculado a órdenes (recetas, procedimientos, futuros lab/imágenes).
 - [x] Cierre con reglas de completitud; cerrado = inmutable; correcciones por adenda. (C02)
 - [x] Bloqueo optimista en edición concurrente. 🆕 R2 (C15)
@@ -25,10 +25,10 @@
 - [ ] Exportación PDF completa o parcial con motivo + `access_logs`.
 
 ### Diagnósticos (§10)
-- [ ] Catálogo con sinónimos, clasificación, aplicabilidad por especie, riesgo/zoonosis.
-- [ ] `encounter_diagnoses` y `patient_diagnoses` (problemas activos/resueltos) con estado y fecha.
-- [ ] Desactivar/sustituir, nunca borrar si fue usado.
-- [ ] Seleccionar diagnóstico nunca genera receta automáticamente.
+- [x] Catálogo con sinónimos, clasificación, aplicabilidad por especie, riesgo/zoonosis.
+- [x] `encounter_diagnoses` y `patient_diagnoses` (problemas activos/resueltos) con estado y fecha.
+- [x] Desactivar/sustituir, nunca borrar si fue usado.
+- [x] Seleccionar diagnóstico nunca genera receta automáticamente.
 
 ### Recetas y tratamientos (§11)
 - [ ] Catálogo de medicamentos (principio activo, forma, concentración, presentación, controlado sí/no). (D09)
@@ -65,4 +65,13 @@
 - **Cierre:** exige motivo, un dato de anamnesis, un ítem examinado, la evaluación y un resumen. Cerrada, no se edita; se corrige con adendas (motivo, texto, autor y fecha).
 - **Concurrencia:** si otra persona guardó antes, la segunda recibe un aviso y no pisa lo guardado.
 - **Registro tardío:** si pasan más de 60 minutos entre cuándo ocurrió y cuándo se registra, queda marcado y exige un motivo (`CLINICAL_LATE_AFTER_MINUTES`).
-- **Pendiente de la consulta:** diagnósticos estructurados, órdenes del plan (recetas, procedimientos), signos vitales dentro de la consulta, plantillas y «copiar desde la última consulta», formularios por especie, y la línea de tiempo del paciente.
+- **Pendiente de la consulta:** órdenes del plan (recetas, procedimientos), plantillas y «copiar desde la última consulta», formularios por especie, y la línea de tiempo del paciente.
+
+## Hecho en diagnósticos y signos vitales
+- **Catálogo por clínica:** 40 diagnósticos frecuentes con sinónimos, clasificación, especies a las que aplican, zoonosis y riesgo. Cada clínica agrega los suyos (permiso `clinical.diagnosis.manage`, dirección médica); se desactivan o se sustituyen por otro, nunca se borran. Las clínicas nuevas y las existentes reciben la semilla.
+- **En la consulta:** pestaña «Evaluación y plan» con «+ Agregar diagnóstico», buscador por nombre o sinónimo (solo los que aplican a la especie del paciente) y certeza presuntivo, diferencial o confirmado. Un diagnóstico principal. Anotar un diagnóstico no genera receta ni orden.
+- **Confirmar es una validación profesional:** exige `clinical.diagnosis.validate` (veterinaria, especialistas); enfermería anota presuntivos y diferenciales. Un confirmado abre un problema activo del paciente; quitarlo del borrador cierra el problema que esa consulta abrió.
+- **Problemas del paciente:** lista de activos y resueltos con fecha; se marcan resueltos o se reabren (sin duplicar el activo).
+- **Signos vitales en la consulta:** pestaña «Examen físico» con «+ Registrar signos vitales», mismos rangos y unidades que el triaje; el peso también entra a la curva de peso. Se ven junto a los del triaje de la misma admisión.
+- **Privacidad:** la nota de un diagnóstico no llega a la bitácora de auditoría.
+- **Pendiente:** clasificación estándar (CIE-vet/VeNom) y la edición del catálogo desde pantalla; hoy se administra por API.

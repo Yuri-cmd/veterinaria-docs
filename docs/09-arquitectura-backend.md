@@ -280,3 +280,8 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - **Formulario descrito por la API:** `GET /clinical/encounter-form` entrega los ítems y sus textos; la pantalla no los repite.
 - **Prueba de aislamiento:** el administrador no tiene acceso clínico (siempre 403), así que `EndpointIsolationTest` solo lista las rutas; el aislamiento real se prueba con veterinarios de dos clínicas en `tests/Feature/Clinical/EncountersTest.php`.
 
+### Diagnósticos y signos vitales de la consulta
+- `DiagnosisFlow` agrega, cambia y quita diagnósticos del borrador, valida que el diagnóstico esté activo y aplique a la especie, y abre o cierra los problemas del paciente. Confirmar exige `clinical.diagnosis.validate` (403 `diagnosis_validation_required`).
+- `EncounterFlow::recordVitals` guarda los signos vitales con `encounter_id` y, si hay peso, también en `patient_weights`. `EncounterResource` devuelve `diagnoses` y `vitals` (los de la consulta más los del triaje de su admisión).
+- `DefaultDiagnoses` siembra el catálogo (`OnboardOrganization` y una migración para las clínicas existentes).
+- Rutas bajo `/api/v1/clinical`: `diagnoses` (lista, alta, edición), `diagnosis-options`, `encounters/{id}/diagnoses`, `encounters/{id}/vitals`, `patients/{id}/problems` y `problems/{id}/resolve|reopen`.

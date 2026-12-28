@@ -293,3 +293,12 @@ Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Perm
 | `encounter_addenda` | La única forma de corregir una consulta cerrada: motivo, texto, autor y fecha. No se edita ni se borra |
 | Bitácora | El texto clínico libre (motivo, anamnesis, evaluación, plan, notas, hallazgos, adendas) se excluye de `audit_logs`; quién y cuándo sí se registran. Cada consulta consultada deja una fila en `access_logs` |
 
+### diagnoses, encounter_diagnoses y patient_diagnoses (H03, diagnósticos)
+| Campo | Regla |
+|---|---|
+| `diagnoses` | Catálogo por clínica: nombre único (sin distinguir mayúsculas), `synonyms`, `classification`, `species` (vacío = todas), `is_zoonotic`, `risk`. `is_active` y `replaced_by`: se desactiva o sustituye, nunca se borra |
+| `encounter_diagnoses` | Diagnóstico anotado en una consulta: `type` presumptive, differential o confirmed; `is_primary` (uno por consulta); `note`. Único por consulta y diagnóstico. Solo se cambia con la consulta en borrador |
+| `patient_diagnoses` | Problema del paciente: `status` active o resolved, `onset_date`, `resolved_on`, `source_encounter_id`. Solo un activo por diagnóstico y paciente |
+| `vital_signs.encounter_id` | Signos vitales tomados en la consulta (los del triaje usan `admission_id`) |
+| Permisos | Confirmar y resolver: `clinical.diagnosis.validate`. Administrar el catálogo: `clinical.diagnosis.manage` |
+| Bitácora | `encounter_diagnoses.note` se excluye de `audit_logs` |

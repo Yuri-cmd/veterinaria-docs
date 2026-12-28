@@ -264,3 +264,6 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - **`SegmentedControl`** gana el tono `danger` (para «Anormal»).
 - **Entradas:** «Atender en consulta» en el detalle de la admisión (`clinical.encounter.edit`) e «Iniciar consulta» en la ficha del paciente (la página pasa `onConsult`, para que la ficha siga sin depender del enrutador).
 
+### Diagnósticos y signos vitales
+- `DiagnosisPanel` (pestaña «Evaluación y plan») muestra los diagnósticos con su certeza, zoonosis y riesgo, y un «+ Agregar diagnóstico» que abre un `Modal` con buscador por nombre o sinónimo; «Confirmado» solo se ofrece con `clinical.diagnosis.validate`. Debajo, los problemas activos del paciente con «Marcar resuelto».
+- `VitalsPanel` (pestaña «Examen físico») lista las tomas del triaje y de la consulta y abre un `Modal` con los siete signos; el formulario envía solo lo medido.
