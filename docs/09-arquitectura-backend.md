@@ -285,3 +285,6 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - `EncounterFlow::recordVitals` guarda los signos vitales con `encounter_id` y, si hay peso, también en `patient_weights`. `EncounterResource` devuelve `diagnoses` y `vitals` (los de la consulta más los del triaje de su admisión).
 - `DefaultDiagnoses` siembra el catálogo (`OnboardOrganization` y una migración para las clínicas existentes).
 - Rutas bajo `/api/v1/clinical`: `diagnoses` (lista, alta, edición), `diagnosis-options`, `encounters/{id}/diagnoses`, `encounters/{id}/vitals`, `patients/{id}/problems` y `problems/{id}/resolve|reopen`.
+
+### Historia clínica del paciente
+- `PatientHistoryController` (`GET /api/v1/clinical/patients/{id}/history`) devuelve resumen (paciente, últimos signos vitales, 30 pesajes) y la línea de tiempo de consultas con filtros `kind`, `status`, `from`, `to` y `diagnosis`. Las fechas se interpretan con la hora de la clínica (`ClinicTime`). Registra la consulta en `access_logs` como `patient_history`.

@@ -267,3 +267,6 @@ Las pantallas de administración las usa personal de clínica sin formación té
 ### Diagnósticos y signos vitales
 - `DiagnosisPanel` (pestaña «Evaluación y plan») muestra los diagnósticos con su certeza, zoonosis y riesgo, y un «+ Agregar diagnóstico» que abre un `Modal` con buscador por nombre o sinónimo; «Confirmado» solo se ofrece con `clinical.diagnosis.validate`. Debajo, los problemas activos del paciente con «Marcar resuelto».
 - `VitalsPanel` (pestaña «Examen físico») lista las tomas del triaje y de la consulta y abre un `Modal` con los siete signos; el formulario envía solo lo medido.
+
+### Historia clínica del paciente
+- `PatientHistoryView` (`/historias?historia=ID`) junta alertas (`shared/patients`), problemas activos, últimos signos vitales, `WeightChart` (SVG) y una línea de tiempo con filtros. Otras pantallas llegan por URL (`?historia=`), sin importar la feature.

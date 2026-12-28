@@ -19,9 +19,9 @@
 - [x] Notas restringidas (`restricted`).
 
 ### Historia clínica (§9)
-- [ ] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica).
-- [ ] Filtros por tipo, fecha, profesional, diagnóstico.
-- [ ] Resumen: alertas, alergias, medicación activa, últimas mediciones, gráfico de peso.
+- [x] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica). Hoy: consultas y sus diagnósticos; se suman recetas, laboratorio y documentos cuando existan.
+- [x] Filtros por tipo, estado, fecha y diagnóstico (nombre o sinónimo). Falta el filtro por profesional.
+- [x] Resumen: alertas (con alergias y condiciones crónicas), problemas activos, últimos signos vitales y gráfico de peso. La medicación activa llega con las recetas.
 - [ ] Exportación PDF completa o parcial con motivo + `access_logs`.
 
 ### Diagnósticos (§10)
@@ -75,3 +75,10 @@
 - **Signos vitales en la consulta:** pestaña «Examen físico» con «+ Registrar signos vitales», mismos rangos y unidades que el triaje; el peso también entra a la curva de peso. Se ven junto a los del triaje de la misma admisión.
 - **Privacidad:** la nota de un diagnóstico no llega a la bitácora de auditoría.
 - **Pendiente:** clasificación estándar (CIE-vet/VeNom) y la edición del catálogo desde pantalla; hoy se administra por API.
+
+## Hecho en la historia clínica del paciente
+- **Dónde:** `/historias?historia=ID`, desde «Ver historia clínica» en la ficha del paciente y «Ver historia del paciente» dentro de una consulta. Exige `clinical.encounter.view`; cada consulta queda en `access_logs` (`patient_history`).
+- **Resumen:** alertas del paciente, problemas activos, últimos signos vitales y curva de peso (SVG propio, sin dependencias).
+- **Línea de tiempo:** las consultas del paciente, la más reciente primero (hasta 100), con tipo, profesional, motivo y diagnósticos. Cada una abre su consulta.
+- **Filtros:** tipo, estado, fecha desde y hasta (hora de la clínica) y diagnóstico por nombre o sinónimo.
+- **Pendiente:** exportación a PDF con motivo y acceso registrado, filtro por profesional y los demás eventos (recetas, laboratorio, documentos).
