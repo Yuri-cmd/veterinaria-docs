@@ -252,6 +252,11 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - **`WaitingListMatcher`:** una sola definición de «a quién le sirve este horario» (sede, servicio, profesional, rango de fechas y franja), usada por la tarea `scheduling.waitlist` y por `GET /scheduling/appointments/{id}/freed-slot`.
 - **Resolver la tarea:** `BookFromWaitingList` acepta `freed_from` (la cita cancelada); al agendar resuelve la tarea con `dedupeKey` `waitlist:{id}`. El `subject` de la tarea es la cita cancelada.
 
+## Responsables y verificación de identidad (`Patients`)
+- **`GuardianAccess::allows(paciente, cliente, alcance, día?)`:** la única regla de «¿puede esta persona hacer esto con este paciente hoy?». El titular principal puede todo; un responsable alterno solo lo que se le autorizó y mientras vige (`starts_at`/`ends_at` inclusive, comparados por fecha en la zona de la clínica, y sin `ended_at`). Quien necesite esa decisión (portal, resultados, admisión) la pide aquí y no la reimplementa.
+- **`SaveGuardian` (`add`, `update`, `end`):** exige respaldo y al menos un alcance, rechaza clientes inactivos, pacientes fallecidos y al titular principal, y «terminar» corta de inmediato. La bitácora guarda cliente, alcances y fechas, **no** el texto del respaldo.
+- **`RecordIdentityVerification`:** decide con `GuardianAccess`, normaliza el teléfono, calcula `phone_matches` y guarda la fila (append-only) con la negativa y su motivo. Registrar una verificación y consultar el historial tienen permisos distintos.
+
 ## Bloqueos de recursos (`Scheduling\ResourceBlock`)
 - **Quién los respeta:** `Availability` los resta de las horas libres del recurso elegido y `BookAppointment::assertFree` rechaza la reserva con 409 `resource_blocked` y el motivo. Reprogramar y las series pasan por la misma regla.
 - **Sin cancelar citas:** `SaveResourceBlock::create` emite `ResourceBlocked`; `FlagAppointmentsOfBlockedResource` cuenta las citas vivas del recurso en ese tramo y, si hay, abre una tarea `scheduling.reassign` («Reubicar N citas de …») sin repetirla (`dedupeKey` por bloqueo). Es el mismo patrón que las ausencias del personal.

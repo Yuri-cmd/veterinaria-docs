@@ -142,7 +142,24 @@ erDiagram
 | is_primary | bool | no | Un titular principal por paciente (lo fija la aplicación) |
 | relationship | string(30) | no | owner, family, caretaker, breeder, other |
 | can_pick_up, can_receive_info, can_receive_results, can_authorize_procedures | bool | no | Permisos independientes; el titular principal los tiene todos |
-| starts_at, ends_at | date | sí | Vigencia del vínculo |
+| starts_at, ends_at | date | sí | Vigencia del vínculo (`ends_at` inclusive: rige todo ese día) |
+| evidence | string(200) | sí | Con qué se respalda la autorización (formato firmado, confirmación del titular…). Obligatorio al agregar un responsable; no se copia a la bitácora |
+| granted_by | ulid | sí | Usuario que concedió la autorización |
+| ended_at | datetime(6) | sí | Término anticipado: corta la autorización de inmediato y se conserva en el historial; «renovar» lo limpia |
+
+### identity_verifications (H02, R14)
+| Columna | Tipo | Nulo | Regla / índice |
+|---|---|---|---|
+| patient_id | ulid | no | Clave foránea compuesta con `organization_id` |
+| client_id | ulid | sí | Quién pidió; nulo si no figura como cliente de la clínica |
+| scope | string | no | pick_up, receive_info, receive_results, authorize_procedures |
+| channel | string | no | phone, whatsapp, in_person, email |
+| method | string | no | document_and_pet, callback, in_person_id, other |
+| caller_phone | string(20) | sí | E.164; se muestra enmascarado |
+| phone_matches | bool | sí | Si el número coincide con un teléfono o WhatsApp registrado de esa persona |
+| outcome, reason | string | no / sí | `verified` o `denied`, con el motivo de la negativa |
+| note | string | sí | Texto libre; no va a la bitácora |
+| verified_by | ulid | no | Quién comprobó. **Solo se agregan filas**: nunca se editan ni se borran |
 
 ### patient_weights (H02)
 | Columna | Tipo | Nulo | Regla / índice |

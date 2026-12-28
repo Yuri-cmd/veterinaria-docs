@@ -201,6 +201,11 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - El formulario va dentro de la propia sección (no abre otra ventana encima de la ficha).
 - Átomo nuevo `Textarea` para textos largos.
 
+## Responsables y verificación de identidad
+
+- La pestaña «Responsables» de la ficha tiene dos paneles: `GuardiansPanel` (alta, edición, término y renovación) y `VerificationPanel` (comprobar y registrar). Los dos viven en `features/patients`; el servidor decide si alguien está autorizado y el frontend solo muestra el resultado, con un aviso aparte cuando el teléfono no coincide.
+- Quien necesita elegir a una persona usa `useClientLookup` de `shared/clients`, sin importar la feature de Clientes.
+
 ## Alertas del paciente
 
 - El componente es **compartido** (`shared/patients`: `PatientAlertList`, `AlertLevelBadge`, `usePatientAlerts`) para que agenda, admisión, consulta y hospitalización lo usen sin importar la feature de Pacientes. `banner` para fichas y admisión; `chips` para agenda y listas.

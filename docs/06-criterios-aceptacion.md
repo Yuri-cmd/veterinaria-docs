@@ -31,7 +31,7 @@ Un módulo está terminado cuando cumple todos:
 | C05 | No se asigna cama/consultorio ocupado de capacidad exclusiva | H02/H05 | `ResourceCapacityTest` |
 | C06 | No hay citas simultáneas para recurso incompatible (incl. concurrencia) | H02 | `AppointmentOverlapTest` |
 | C07 | Resultados de laboratorio vinculados a paciente, orden y muestra correctos | H04 | `LabTraceabilityTest` |
-| C08 | Responsable alterno no accede a info sin autorización | H02/H06 | `GuardianScopeTest` |
+| C08 | Responsable alterno no accede a info sin autorización | H02/H06 | `GuardiansTest` y `IdentityVerificationTest` (alcance, vigencia y término inmediato; falta la parte de portal del H06) |
 | C09 | Notificaciones fallidas se reintentan sin duplicar | H06 | `NotificationIdempotencyTest` |
 | C10 | Caída de proveedor externo no bloquea registro clínico | H06/H07 | `ProviderOutageTest` |
 | C11 | Restauración de backup recupera BD y archivos | H07 | Simulacro documentado |
