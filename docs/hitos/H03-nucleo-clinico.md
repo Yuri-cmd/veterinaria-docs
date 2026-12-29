@@ -15,7 +15,7 @@
 - [x] Bloqueo optimista en edición concurrente. 🆕 R2 (C15)
 - [x] `occurred_at` vs `recorded_at` + marca de registro tardío. 🆕 R3 (C19)
 - [x] Autoguardado de borrador en servidor. 🆕 R3
-- [ ] Plantillas/macros por motivo y "copiar desde última consulta". 🆕 R18 (el «todo normal» explícito ya está: botón «Marcar lo no evaluado como normal»)
+- [x] Plantillas/macros por motivo y "copiar desde última consulta". 🆕 R18 (el «todo normal» explícito ya está: botón «Marcar lo no evaluado como normal»)
 - [x] Notas restringidas (`restricted`).
 
 ### Historia clínica (§9)
@@ -65,7 +65,7 @@
 - **Cierre:** exige motivo, un dato de anamnesis, un ítem examinado, la evaluación y un resumen. Cerrada, no se edita; se corrige con adendas (motivo, texto, autor y fecha).
 - **Concurrencia:** si otra persona guardó antes, la segunda recibe un aviso y no pisa lo guardado.
 - **Registro tardío:** si pasan más de 60 minutos entre cuándo ocurrió y cuándo se registra, queda marcado y exige un motivo (`CLINICAL_LATE_AFTER_MINUTES`).
-- **Pendiente de la consulta:** órdenes del plan (recetas, procedimientos), plantillas y «copiar desde la última consulta», formularios por especie.
+- **Pendiente de la consulta:** órdenes del plan (recetas, procedimientos), formularios por especie.
 
 ## Hecho en diagnósticos y signos vitales
 - **Catálogo por clínica:** 40 diagnósticos frecuentes con sinónimos, clasificación, especies a las que aplican, zoonosis y riesgo. Cada clínica agrega los suyos (permiso `clinical.diagnosis.manage`, dirección médica); se desactivan o se sustituyen por otro, nunca se borran. Las clínicas nuevas y las existentes reciben la semilla.
@@ -120,4 +120,9 @@
 - **Antivirus:** `FILES_SCANNER=clamav` en producción. El modo `basic` de desarrollo solo reconoce EICAR y PDF con código, y en producción deja todo «En revisión».
 - **Acceso:** disco privado; se descarga con sesión y permiso clínico, con constancia. No se borran: se anulan con motivo. No se usan URL firmadas: la sesión es más estricta.
 - **Al desplegar:** instalar ClamAV, poner `FILES_SCAN_CONNECTION=redis` con worker, ajustar `upload_max_filesize`/`post_max_size`/`client_max_body_size` a 55 MB o más e incluir `storage/app/private` en las copias de seguridad.
+
+## Hecho en plantillas de consulta y «copiar»
+- **Plantillas:** las crea el personal clínico desde una consulta (motivo, anamnesis, evaluación y plan; nunca examen ni diagnósticos) y las comparte la clínica. Solo llenan campos vacíos. Las quita quien la creó o la dirección médica.
+- **Copiar de la última consulta cerrada:** anamnesis, evaluación y plan a los campos vacíos. Lo copiado queda señalado hasta que se cambie, también después de cerrar. No copia examen, diagnósticos, signos ni nota restringida.
+- **Pendiente:** atajos de teclado, dictado y medir el tiempo de registro en el piloto.
 
