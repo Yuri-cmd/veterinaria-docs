@@ -25,9 +25,9 @@ Un módulo está terminado cuando cumple todos:
 | # | Prueba | Hito donde se implementa | Test |
 |---|---|---|---|
 | C01 | No se accede a datos de otra organización manipulando IDs/API | H01 (base) + cada hito | `TenantIsolationTest` |
-| C02 | Consulta cerrada no se edita sin adenda visible y auditable | H03 | `EncounterImmutabilityTest` |
-| C03 | Rol no autorizado no emite receta | H03 | `PrescriptionAuthorizationTest` |
-| C04 | Medicación prescrita no se marca administrada automáticamente | H03/H05 | `AdministrationSeparationTest` |
+| C02 | Consulta cerrada no se edita sin adenda visible y auditable | H03 | `Clinical/EncountersTest` |
+| C03 | Rol no autorizado no emite receta | H03 | `Pharmacy/PrescriptionsTest` |
+| C04 | Medicación prescrita no se marca administrada automáticamente | H03/H05 | `Pharmacy/TreatmentTest` (parte de H03; hospitalización en H05) |
 | C05 | No se asigna cama/consultorio ocupado de capacidad exclusiva | H02/H05 | `ResourceCapacityTest` |
 | C06 | No hay citas simultáneas para recurso incompatible (incl. concurrencia) | H02 | `AppointmentOverlapTest` |
 | C07 | Resultados de laboratorio vinculados a paciente, orden y muestra correctos | H04 | `LabTraceabilityTest` |
@@ -51,6 +51,8 @@ Un módulo está terminado cuando cumple todos:
 | C20 | Exportación completa de datos de una organización (portabilidad) es íntegra | H07 |
 | C21 | Archivos subidos con tipo falso/malware son rechazados | H03 |
 | C22 | Login: bloqueo progresivo y sin enumeración de usuarios (staff y portal) | H01/H06 |
+
+Pruebas de los adicionales del H03: C14 en `Pharmacy/PrescriptionsTest`, C15 y C19 en `Clinical/EncountersTest`, C16 en `Committed/SequenceConcurrencyTest` (dos conexiones reales) y C21 en `Documents/AttachmentsTest`.
 
 ## Checklist de salida a producción (go-live por clínica)
 - [ ] Todas las pruebas C01–C22 verdes en CI.

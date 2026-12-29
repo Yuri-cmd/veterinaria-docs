@@ -52,8 +52,8 @@
 - [x] Formularios de contingencia imprimibles (consulta, triaje). 🆕 R3 Hojas en blanco desde Historias clínicas y Admisión, para imprimirlas por adelantado. Las de medicación (MAR) y hospitalización llegan con H04.
 
 ## Criterios de aceptación
-- [ ] Flujo §35.A completo (1–10) en E2E.
-- [ ] C02, C03, C04, C14, C15, C16, C19, C21 en verde.
+- [x] Flujo §35.A completo (1–10) en E2E. `frontend/e2e/flow-general-consultation.spec.ts`. En el paso 8 cubre la receta; las órdenes y los procedimientos llegan con H04/H05 y se suman a la prueba entonces.
+- [x] C02, C03, C04, C14, C15, C16, C19, C21 en verde (ver las pruebas en `06-criterios-aceptacion.md`). C21 se probó con el antivirus de desarrollo; falta repetirlo con ClamAV en el servidor.
 - [ ] Una receta impresa contiene los campos exigidos por Ley 31151 (validado por asesoría).
 - [ ] Un veterinario del piloto registra una consulta típica en tiempo ≤ al papel (medido).
 
