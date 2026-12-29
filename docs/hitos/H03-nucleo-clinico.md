@@ -31,12 +31,12 @@
 - [x] Seleccionar diagnóstico nunca genera receta automáticamente.
 
 ### Recetas y tratamientos (§11)
-- [x] Catálogo de medicamentos (principio activo, forma, concentración, presentación, controlado sí/no). (D09) Sembrado con 25 frecuentes; falta la pantalla para administrarlo (hoy por API).
+- [x] Catálogo de medicamentos (principio activo, forma, concentración, presentación, controlado sí/no). (D09) Sembrado con 25 frecuentes; se administra en Administración → Farmacia (solo dirección médica).
 - [x] Receta con peso usado + fecha, profesional con credencial vigente. (C03)
 - [x] Posología estructurada con unidades estandarizadas y conversiones centralizadas. 🆕 R4
 - [ ] Calculadora de dosis como ayuda; guarda cálculo, peso, concentración usados.
 - [x] Bloqueo por alergia/contraindicación con override motivado y auditado. 🆕 R4 (C14) Cruza el principio activo con las alergias a medicamentos; las contraindicaciones por condición crónica quedan pendientes.
-- [ ] Alertas de límite de dosis por especie y de peso desactualizado. 🆕 R4 (el aviso de peso desactualizado y el de medicamento controlado ya existen; faltan los límites de dosis por especie)
+- [x] Alertas de límite de dosis por especie y de peso desactualizado. 🆕 R4 El máximo por toma y por día lo define la clínica por medicamento y especie (no viene sembrado: es criterio médico); la receta avisa, no bloquea.
 - [ ] Planes terapéuticos; estados de tratamiento de §2.
 - [x] Modificar = nueva versión; anular con motivo; correlativo legal. 🆕 R8 (C16)
 - [x] Separación prescrito / dispensado / administrado (tablas distintas). (C04) Falta la parte de inventario de la dispensación (H05).
@@ -95,7 +95,7 @@
 - **Avisos que no bloquean:** peso con más de 30 días (`PHARMACY_STALE_WEIGHT_DAYS`), sin peso para una dosis por kilo, y medicamento controlado.
 - **Impresión:** documento A5 con el diálogo de impresión del navegador (sin PDF en servidor; D02 sigue abierto). Una receta anulada se imprime con la marca «RECETA ANULADA».
 - **Privacidad:** las indicaciones, el motivo de alergia y el de anulación no llegan a la bitácora de auditoría.
-- **Pendiente:** planes terapéuticos, reacciones adversas, límites de dosis por especie, calculadora de dosis en vivo con concentración, pantalla del catálogo y validación de la receta impresa con asesoría (Ley 31151).
+- **Pendiente:** planes terapéuticos, reacciones adversas, calculadora de dosis en vivo con concentración y validación de la receta impresa con asesoría (Ley 31151).
 
 ## Hecho en entregas y tomas (C04)
 - **Tres hechos, tres registros:** lo recetado (receta), lo entregado (`medication_dispensations`) y lo efectivamente administrado (`medication_administrations`) se guardan en tablas distintas. Emitir una receta no crea ninguno de los otros dos, y entregar un medicamento no lo marca como administrado (hay prueba).
