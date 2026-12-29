@@ -43,7 +43,7 @@
 - [x] Registro de reacciones adversas. Desde la receta emitida; avisa en las recetas siguientes del mismo principio activo (sin bloquear) y puede registrarse además como alergia (bloquea sin motivo). No se borran: se anulan.
 
 ### Documentos (§24)
-- [x] Plantillas versionadas por organización (no se sobrescriben si fueron usadas). Falta la variante por sede.
+- [x] Plantillas versionadas por organización (no se sobrescriben si fueron usadas), con texto propio por sede.
 - [ ] Generación PDF (D02) con numeración, metadatos, hash SHA-256; copia exacta inmutable.
 - [x] Estados borrador/emitido/firmado/anulado/sustituido.
 - [x] Firma simple en pantalla con evidencia (fecha, IP, dispositivo, firmante) — no rotulada como "firma digital". (D08)
@@ -115,7 +115,8 @@
 - **Documento:** borrador editable → emitido (número DOC-AAAA-000001, texto fijado y SHA-256) → firmado; se anula con motivo o se sustituye. Los campos `{{…}}` sin dato impiden emitir.
 - **Firma:** solo el titular o un responsable vigente con permiso de autorizar; guarda fecha, IP, navegador, firmante y la huella del texto firmado. No es firma digital.
 - **Impresión:** desde el navegador.
-- **Pendiente:** PDF en servidor y copia archivada (D02), y la variante de plantilla por sede.
+- **Por sede:** «Por sede» en Documentos (permiso `documents.template.manage`) da a una sede su propio texto; las demás siguen con el general. Se puede volver al general. La numeración de versiones es una sola por plantilla, así cada documento apunta a un texto exacto.
+- **Pendiente:** PDF en servidor y copia archivada (D02).
 
 ## Hecho en archivos adjuntos
 - **Dónde:** en la historia del paciente y dentro de cada consulta (solo los de esa consulta).
