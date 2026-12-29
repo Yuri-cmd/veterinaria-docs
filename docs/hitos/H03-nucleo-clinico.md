@@ -49,7 +49,7 @@
 - [x] Firma simple en pantalla con evidencia (fecha, IP, dispositivo, firmante) — no rotulada como "firma digital". (D08)
 - [x] Plantillas mínimas (la receta usa su propio módulo): consentimiento consulta, receta, informe, constancia, certificado de defunción, consentimiento de eutanasia. 🆕 R1
 - [x] Subida de archivos: MIME real, tamaño, antivirus en cola. 🆕 R10 (C21) En producción falta instalar ClamAV y un worker de cola.
-- [ ] Formularios de contingencia imprimibles (consulta, triaje). 🆕 R3
+- [x] Formularios de contingencia imprimibles (consulta, triaje). 🆕 R3 Hojas en blanco desde Historias clínicas y Admisión, para imprimirlas por adelantado. Las de medicación (MAR) y hospitalización llegan con H04.
 
 ## Criterios de aceptación
 - [ ] Flujo §35.A completo (1–10) en E2E.
@@ -113,7 +113,7 @@
 - **Documento:** borrador editable → emitido (número DOC-AAAA-000001, texto fijado y SHA-256) → firmado; se anula con motivo o se sustituye. Los campos `{{…}}` sin dato impiden emitir.
 - **Firma:** solo el titular o un responsable vigente con permiso de autorizar; guarda fecha, IP, navegador, firmante y la huella del texto firmado. No es firma digital.
 - **Impresión:** desde el navegador.
-- **Pendiente:** PDF en servidor y copia archivada (D02), formularios de contingencia, y los documentos en la línea de tiempo del paciente.
+- **Pendiente:** PDF en servidor y copia archivada (D02), y los documentos en la línea de tiempo del paciente.
 
 ## Hecho en archivos adjuntos
 - **Dónde:** en la historia del paciente y dentro de cada consulta (solo los de esa consulta).
