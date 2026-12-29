@@ -19,7 +19,7 @@
 - [x] Notas restringidas (`restricted`).
 
 ### Historia clínica (§9)
-- [x] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica). Hoy: consultas y sus diagnósticos; se suman recetas, laboratorio y documentos cuando existan.
+- [x] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica). Hoy: consultas con sus diagnósticos y recetas; se suman laboratorio y documentos cuando existan.
 - [x] Filtros por tipo, estado, fecha y diagnóstico (nombre o sinónimo). Incluye el filtro por profesional.
 - [x] Resumen: alertas (con alergias y condiciones crónicas), problemas activos, últimos signos vitales y gráfico de peso. La medicación activa sale de las recetas emitidas cuya duración no ha terminado (o sin duración), con su última toma; las anuladas y reemplazadas no cuentan.
 - [x] Exportación completa de las consultas cerradas con motivo + `access_logs` (`export`), por el diálogo de impresión («Guardar como PDF»). El PDF generado en el servidor con hash llega con los documentos (D02).
@@ -65,7 +65,7 @@
 - **Cierre:** exige motivo, un dato de anamnesis, un ítem examinado, la evaluación y un resumen. Cerrada, no se edita; se corrige con adendas (motivo, texto, autor y fecha).
 - **Concurrencia:** si otra persona guardó antes, la segunda recibe un aviso y no pisa lo guardado.
 - **Registro tardío:** si pasan más de 60 minutos entre cuándo ocurrió y cuándo se registra, queda marcado y exige un motivo (`CLINICAL_LATE_AFTER_MINUTES`).
-- **Pendiente de la consulta:** órdenes del plan (recetas, procedimientos), plantillas y «copiar desde la última consulta», formularios por especie, y la línea de tiempo del paciente.
+- **Pendiente de la consulta:** órdenes del plan (recetas, procedimientos), plantillas y «copiar desde la última consulta», formularios por especie.
 
 ## Hecho en diagnósticos y signos vitales
 - **Catálogo por clínica:** 40 diagnósticos frecuentes con sinónimos, clasificación, especies a las que aplican, zoonosis y riesgo. Cada clínica agrega los suyos (permiso `clinical.diagnosis.manage`, dirección médica); se desactivan o se sustituyen por otro, nunca se borran. Las clínicas nuevas y las existentes reciben la semilla.
@@ -83,7 +83,7 @@
 - **Filtros:** tipo, estado, fecha desde y hasta (hora de la clínica) y diagnóstico por nombre o sinónimo.
 - **Profesional:** el filtro ofrece solo a quienes atendieron al paciente.
 - **Exportar:** «Exportar historia» (permiso `records.record.export`) pide un motivo, lo deja en `access_logs` y abre la impresión con las consultas cerradas (motivo, anamnesis, signos vitales, examen, evaluación, diagnósticos, plan, cierre y adendas). Nunca incluye notas restringidas; el pie dice que no es un documento emitido ni firmado.
-- **Pendiente:** PDF generado en el servidor con hash y numeración (D02, junto a los documentos) y los demás eventos (laboratorio, documentos; las recetas aún no aparecen en la línea de tiempo).
+- **Pendiente:** PDF generado en el servidor con hash y numeración (D02, junto a los documentos) y los demás eventos (laboratorio y documentos).
 
 ## Hecho en recetas (primera parte)
 - **Dónde:** pestaña «Evaluación y plan» de la consulta, sección «Recetas» con «+ Nueva receta». Crear, editar, emitir y descartar exigen `pharmacy.prescription.issue`; modificar, `pharmacy.prescription.modify`; anular, `pharmacy.prescription.void`. Consultar, `clinical.encounter.view`.
@@ -105,4 +105,4 @@
 - **Correcciones:** los registros no se borran. Una toma equivocada se anula con motivo y queda tachada con quién y por qué. No se registran tomas a pacientes fallecidos.
 - **Quién ve qué:** recepción y administración no ven ni registran nada de esto. Cada consulta del historial de tratamiento queda en `access_logs`.
 - **Privacidad:** notas y motivos (entrega, omisión, anulación) no llegan a la bitácora de auditoría.
-- **Pendiente:** descontar del inventario al entregar (H05), anular una entrega equivocada, tomas programadas con alertas de retraso (MAR de hospitalización, H04) y las recetas como eventos de la línea de tiempo.
+- **Pendiente:** descontar del inventario al entregar (H05), anular una entrega equivocada, tomas programadas con alertas de retraso (MAR de hospitalización, H04). Las recetas emitidas y anuladas ya salen en la línea de tiempo (no en la exportación).
