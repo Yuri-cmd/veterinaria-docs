@@ -40,7 +40,7 @@
 - [ ] Planes terapéuticos; estados de tratamiento de §2.
 - [x] Modificar = nueva versión; anular con motivo; correlativo legal. 🆕 R8 (C16)
 - [x] Separación prescrito / dispensado / administrado (tablas distintas). (C04) Falta la parte de inventario de la dispensación (H05).
-- [ ] Registro de reacciones adversas.
+- [x] Registro de reacciones adversas. Desde la receta emitida; avisa en las recetas siguientes del mismo principio activo (sin bloquear) y puede registrarse además como alergia (bloquea sin motivo). No se borran: se anulan.
 
 ### Documentos (§24)
 - [x] Plantillas versionadas por organización (no se sobrescriben si fueron usadas). Falta la variante por sede.
@@ -96,7 +96,7 @@
 - **Impresión:** documento A5 con el diálogo de impresión del navegador (sin PDF en servidor; D02 sigue abierto). Una receta anulada se imprime con la marca «RECETA ANULADA».
 - **Privacidad:** las indicaciones, el motivo de alergia y el de anulación no llegan a la bitácora de auditoría.
 - **Calculadora de dosis:** al escribir la receta muestra cuánto dar por toma, su equivalencia en ml o tabletas cuando la concentración se entiende sin ambigüedad, el total del tratamiento y si pasa el máximo de la especie. Es una ayuda; el servidor recalcula al guardar.
-- **Pendiente:** planes terapéuticos, reacciones adversas, validación de la receta impresa con asesoría (Ley 31151).
+- **Pendiente:** planes terapéuticos, validación de la receta impresa con asesoría (Ley 31151).
 
 ## Hecho en entregas y tomas (C04)
 - **Tres hechos, tres registros:** lo recetado (receta), lo entregado (`medication_dispensations`) y lo efectivamente administrado (`medication_administrations`) se guardan en tablas distintas. Emitir una receta no crea ninguno de los otros dos, y entregar un medicamento no lo marca como administrado (hay prueba).
