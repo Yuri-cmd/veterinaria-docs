@@ -43,11 +43,11 @@
 - [ ] Registro de reacciones adversas.
 
 ### Documentos (§24)
-- [ ] Plantillas versionadas por organización/sede (no se sobrescriben si fueron usadas).
+- [x] Plantillas versionadas por organización (no se sobrescriben si fueron usadas). Falta la variante por sede.
 - [ ] Generación PDF (D02) con numeración, metadatos, hash SHA-256; copia exacta inmutable.
-- [ ] Estados borrador/emitido/firmado/anulado/sustituido.
-- [ ] Firma simple en pantalla con evidencia (fecha, IP, dispositivo, firmante) — no rotulada como "firma digital". (D08)
-- [ ] Plantillas mínimas: consentimiento consulta, receta, informe, constancia, certificado de defunción, consentimiento de eutanasia. 🆕 R1
+- [x] Estados borrador/emitido/firmado/anulado/sustituido.
+- [x] Firma simple en pantalla con evidencia (fecha, IP, dispositivo, firmante) — no rotulada como "firma digital". (D08)
+- [x] Plantillas mínimas (la receta usa su propio módulo): consentimiento consulta, receta, informe, constancia, certificado de defunción, consentimiento de eutanasia. 🆕 R1
 - [ ] Subida de archivos: MIME real, tamaño, antivirus en cola. 🆕 R10 (C21)
 - [ ] Formularios de contingencia imprimibles (consulta, triaje). 🆕 R3
 
@@ -106,3 +106,11 @@
 - **Quién ve qué:** recepción y administración no ven ni registran nada de esto. Cada consulta del historial de tratamiento queda en `access_logs`.
 - **Privacidad:** notas y motivos (entrega, omisión, anulación) no llegan a la bitácora de auditoría.
 - **Pendiente:** descontar del inventario al entregar (H05), anular una entrega equivocada, tomas programadas con alertas de retraso (MAR de hospitalización, H04). Las recetas emitidas y anuladas ya salen en la línea de tiempo (no en la exportación).
+
+## Hecho en documentos y consentimientos (primera parte)
+- **Plantillas:** cinco por clínica (atención, eutanasia, informe, constancia, defunción). Editar el texto crea una versión; los documentos ya hechos no cambian. Permiso `documents.template.manage`.
+- **Documento:** borrador editable → emitido (número DOC-AAAA-000001, texto fijado y SHA-256) → firmado; se anula con motivo o se sustituye. Los campos `{{…}}` sin dato impiden emitir.
+- **Firma:** solo el titular o un responsable vigente con permiso de autorizar; guarda fecha, IP, navegador, firmante y la huella del texto firmado. No es firma digital.
+- **Impresión:** desde el navegador.
+- **Pendiente:** PDF en servidor y copia archivada (D02), subida de archivos (C21), formularios de contingencia, y los documentos en la línea de tiempo del paciente.
+
