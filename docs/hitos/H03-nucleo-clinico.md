@@ -95,7 +95,8 @@
 - **Avisos que no bloquean:** peso con más de 30 días (`PHARMACY_STALE_WEIGHT_DAYS`), sin peso para una dosis por kilo, y medicamento controlado.
 - **Impresión:** documento A5 con el diálogo de impresión del navegador (sin PDF en servidor; D02 sigue abierto). Una receta anulada se imprime con la marca «RECETA ANULADA».
 - **Privacidad:** las indicaciones, el motivo de alergia y el de anulación no llegan a la bitácora de auditoría.
-- **Pendiente:** planes terapéuticos, reacciones adversas, calculadora de dosis en vivo con concentración y validación de la receta impresa con asesoría (Ley 31151).
+- **Calculadora de dosis:** al escribir la receta muestra cuánto dar por toma, su equivalencia en ml o tabletas cuando la concentración se entiende sin ambigüedad, el total del tratamiento y si pasa el máximo de la especie. Es una ayuda; el servidor recalcula al guardar.
+- **Pendiente:** planes terapéuticos, reacciones adversas, validación de la receta impresa con asesoría (Ley 31151).
 
 ## Hecho en entregas y tomas (C04)
 - **Tres hechos, tres registros:** lo recetado (receta), lo entregado (`medication_dispensations`) y lo efectivamente administrado (`medication_administrations`) se guardan en tablas distintas. Emitir una receta no crea ninguno de los otros dos, y entregar un medicamento no lo marca como administrado (hay prueba).
