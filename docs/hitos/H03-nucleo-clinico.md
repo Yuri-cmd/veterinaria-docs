@@ -74,7 +74,8 @@
 - **Problemas del paciente:** lista de activos y resueltos con fecha; se marcan resueltos o se reabren (sin duplicar el activo).
 - **Signos vitales en la consulta:** pestaña «Examen físico» con «+ Registrar signos vitales», mismos rangos y unidades que el triaje; el peso también entra a la curva de peso. Se ven junto a los del triaje de la misma admisión.
 - **Privacidad:** la nota de un diagnóstico no llega a la bitácora de auditoría.
-- **Pendiente:** clasificación estándar (CIE-vet/VeNom) y la edición del catálogo desde pantalla; hoy se administra por API.
+- **Administración del catálogo:** Administración → Catálogos → Diagnósticos (solo dirección médica): buscar, crear, editar, desactivar y sustituir por otro. Reactivar un diagnóstico le quita el sustituto.
+- **Pendiente:** clasificación estándar (CIE-vet/VeNom).
 
 ## Hecho en la historia clínica del paciente
 - **Dónde:** `/historias?historia=ID`, desde «Ver historia clínica» en la ficha del paciente y «Ver historia del paciente» dentro de una consulta. Exige `clinical.encounter.view`; cada consulta queda en `access_logs` (`patient_history`).
