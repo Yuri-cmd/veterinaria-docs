@@ -19,10 +19,10 @@
 - [x] Notas restringidas (`restricted`).
 
 ### Historia clínica (§9)
-- [x] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica). Hoy: consultas con sus diagnósticos y recetas; se suman laboratorio y documentos cuando existan.
+- [x] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica). Hoy: consultas con sus diagnósticos, recetas y documentos emitidos; se suma laboratorio cuando exista.
 - [x] Filtros por tipo, estado, fecha y diagnóstico (nombre o sinónimo). Incluye el filtro por profesional.
 - [x] Resumen: alertas (con alergias y condiciones crónicas), problemas activos, últimos signos vitales y gráfico de peso. La medicación activa sale de las recetas emitidas cuya duración no ha terminado (o sin duración), con su última toma; las anuladas y reemplazadas no cuentan.
-- [x] Exportación completa de las consultas cerradas con motivo + `access_logs` (`export`), por el diálogo de impresión («Guardar como PDF»). El PDF generado en el servidor con hash llega con los documentos (D02).
+- [x] Exportación de las consultas cerradas y las recetas vigentes con motivo + `access_logs` (`export`), por el diálogo de impresión («Guardar como PDF»). El PDF generado en el servidor con hash llega con los documentos (D02).
 
 ### Diagnósticos (§10)
 - [x] Catálogo con sinónimos, clasificación, aplicabilidad por especie, riesgo/zoonosis.
@@ -83,7 +83,8 @@
 - **Filtros:** tipo, estado, fecha desde y hasta (hora de la clínica) y diagnóstico por nombre o sinónimo.
 - **Profesional:** el filtro ofrece solo a quienes atendieron al paciente.
 - **Exportar:** «Exportar historia» (permiso `records.record.export`) pide un motivo, lo deja en `access_logs` y abre la impresión con las consultas cerradas (motivo, anamnesis, signos vitales, examen, evaluación, diagnósticos, plan, cierre y adendas). Nunca incluye notas restringidas; el pie dice que no es un documento emitido ni firmado.
-- **Pendiente:** PDF generado en el servidor con hash y numeración (D02, junto a los documentos) y los demás eventos (laboratorio y documentos).
+- **Documentos y recetas:** los documentos emitidos, firmados o anulados salen en la línea de tiempo (solo para quien puede ver documentos; sin borradores) y la exportación incluye las recetas vigentes.
+- **Pendiente:** PDF generado en el servidor con hash y numeración (D02, junto a los documentos) y los eventos de laboratorio.
 
 ## Hecho en recetas (primera parte)
 - **Dónde:** pestaña «Evaluación y plan» de la consulta, sección «Recetas» con «+ Nueva receta». Crear, editar, emitir y descartar exigen `pharmacy.prescription.issue`; modificar, `pharmacy.prescription.modify`; anular, `pharmacy.prescription.void`. Consultar, `clinical.encounter.view`.
@@ -106,14 +107,14 @@
 - **Correcciones:** los registros no se borran. Una toma equivocada se anula con motivo y queda tachada con quién y por qué. No se registran tomas a pacientes fallecidos.
 - **Quién ve qué:** recepción y administración no ven ni registran nada de esto. Cada consulta del historial de tratamiento queda en `access_logs`.
 - **Privacidad:** notas y motivos (entrega, omisión, anulación) no llegan a la bitácora de auditoría.
-- **Pendiente:** descontar del inventario al entregar (H05), anular una entrega equivocada, tomas programadas con alertas de retraso (MAR de hospitalización, H04). Las recetas emitidas y anuladas ya salen en la línea de tiempo (no en la exportación).
+- **Pendiente:** descontar del inventario al entregar (H05), tomas programadas con alertas de retraso (MAR de hospitalización, H04). Una entrega mal registrada se anula con motivo y queda tachada, igual que una toma.
 
 ## Hecho en documentos y consentimientos (primera parte)
 - **Plantillas:** cinco por clínica (atención, eutanasia, informe, constancia, defunción). Editar el texto crea una versión; los documentos ya hechos no cambian. Permiso `documents.template.manage`.
 - **Documento:** borrador editable → emitido (número DOC-AAAA-000001, texto fijado y SHA-256) → firmado; se anula con motivo o se sustituye. Los campos `{{…}}` sin dato impiden emitir.
 - **Firma:** solo el titular o un responsable vigente con permiso de autorizar; guarda fecha, IP, navegador, firmante y la huella del texto firmado. No es firma digital.
 - **Impresión:** desde el navegador.
-- **Pendiente:** PDF en servidor y copia archivada (D02), y los documentos en la línea de tiempo del paciente.
+- **Pendiente:** PDF en servidor y copia archivada (D02), y la variante de plantilla por sede.
 
 ## Hecho en archivos adjuntos
 - **Dónde:** en la historia del paciente y dentro de cada consulta (solo los de esa consulta).
