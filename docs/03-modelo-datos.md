@@ -303,6 +303,15 @@ Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Perm
 | Permisos | `pharmacy.prescription.issue`, `.modify`, `.void` y `pharmacy.medication.manage` (dirección médica) |
 | Bitácora | `instructions` y `void_reason` de la receta, `instructions` de la línea y `reason` del override se excluyen de `audit_logs` |
 
+### medication_dispensations y medication_administrations (H03, entregas y tomas)
+| Campo | Regla |
+|---|---|
+| `medication_dispensations` | Entrega de un medicamento recetado: `prescription_id`, `prescription_item_id`, `quantity`, `quantity_unit`, `dispensed_at` (hora del servidor), `dispensed_by`, `note`. Solo se agrega |
+| `medication_administrations` | Toma dada o no dada: `status` given, omitted o refused; `administered_at` (hora real, no futura); `dose_amount`, `dose_unit` y `route` solo si fue administrada; `reason` si no; `administered_by`. Un error se anula con `voided_at`, `voided_by` y `void_reason` sin perder el registro |
+| Separación (C04) | Ninguna de las dos se crea al emitir la receta ni una a partir de la otra |
+| Permisos | Entregar: `pharmacy.dispensation.record`. Administrar y anular una toma: `clinical.medication.administer`. Ver: `clinical.encounter.view` |
+| Bitácora | `note`, `reason` y `void_reason` se excluyen de `audit_logs` |
+
 ### diagnoses, encounter_diagnoses y patient_diagnoses (H03, diagnósticos)
 | Campo | Regla |
 |---|---|

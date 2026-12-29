@@ -273,6 +273,10 @@ Las pantallas de administración las usa personal de clínica sin formación té
 - Emitir con alergia: la respuesta `allergy_block` se lee con `allergyConflicts(error)` y abre un diálogo que pide un motivo por medicamento; al confirmar se reenvía con `overrides`.
 - `prescriptionsApi.ts` tiene los hooks (`usePrescriptions`, `useMedicationSearch`, `usePrescriptionMutations`) y las etiquetas de unidades. `prescriptionPrint.ts` arma el HTML A5 (escapa todo el texto libre) que se imprime con `shared/print`.
 
+### Entregas y tomas
+- `TreatmentSection` se muestra dentro de cada receta emitida: lista las entregas y las tomas por separado, con las anuladas tachadas. «Registrar entrega» y «Registrar toma» abren un `Modal` y dependen de `pharmacy.dispensation.record` y `clinical.medication.administer`.
+- La toma precarga la dosis y la vía recetadas; omitida o rechazada piden motivo y ocultan la dosis. El aviso `dose_above_prescribed` de la respuesta se muestra sin bloquear.
+
 ### Historia clínica del paciente
 - `PatientHistoryView` (`/historias?historia=ID`) junta alertas (`shared/patients`), problemas activos, últimos signos vitales, `WeightChart` (SVG) y una línea de tiempo con filtros. Otras pantallas llegan por URL (`?historia=`), sin importar la feature.
 - `ExportHistoryForm` pide el motivo y `historyPrint.ts` arma el documento HTML (escapa todo el texto libre) que se imprime con `shared/print`; el PDF lo produce el diálogo de impresión del navegador mientras no exista el generador del servidor (D02).

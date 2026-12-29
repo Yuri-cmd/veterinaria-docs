@@ -39,7 +39,7 @@
 - [ ] Alertas de límite de dosis por especie y de peso desactualizado. 🆕 R4 (el aviso de peso desactualizado y el de medicamento controlado ya existen; faltan los límites de dosis por especie)
 - [ ] Planes terapéuticos; estados de tratamiento de §2.
 - [x] Modificar = nueva versión; anular con motivo; correlativo legal. 🆕 R8 (C16)
-- [ ] Separación prescrito / dispensado / administrado (tablas distintas). (C04)
+- [x] Separación prescrito / dispensado / administrado (tablas distintas). (C04) Falta la parte de inventario de la dispensación (H05).
 - [ ] Registro de reacciones adversas.
 
 ### Documentos (§24)
@@ -95,4 +95,14 @@
 - **Avisos que no bloquean:** peso con más de 30 días (`PHARMACY_STALE_WEIGHT_DAYS`), sin peso para una dosis por kilo, y medicamento controlado.
 - **Impresión:** documento A5 con el diálogo de impresión del navegador (sin PDF en servidor; D02 sigue abierto). Una receta anulada se imprime con la marca «RECETA ANULADA».
 - **Privacidad:** las indicaciones, el motivo de alergia y el de anulación no llegan a la bitácora de auditoría.
-- **Pendiente:** dispensado y administrado (C04), planes terapéuticos, reacciones adversas, límites de dosis por especie, calculadora de dosis en vivo con concentración, pantalla del catálogo y validación de la receta impresa con asesoría (Ley 31151).
+- **Pendiente:** planes terapéuticos, reacciones adversas, límites de dosis por especie, calculadora de dosis en vivo con concentración, pantalla del catálogo y validación de la receta impresa con asesoría (Ley 31151).
+
+## Hecho en entregas y tomas (C04)
+- **Tres hechos, tres registros:** lo recetado (receta), lo entregado (`medication_dispensations`) y lo efectivamente administrado (`medication_administrations`) se guardan en tablas distintas. Emitir una receta no crea ninguno de los otros dos, y entregar un medicamento no lo marca como administrado (hay prueba).
+- **Dónde:** dentro de cada receta emitida, la sección «Entregas y tomas» con «Registrar entrega» y «Registrar toma». Solo se registra sobre recetas emitidas y vigentes; con la receta anulada, reemplazada o en borrador se rechaza (`prescription_not_active`).
+- **Entrega:** cantidad y unidad, nota opcional; la hora la pone el servidor y queda quién la registró. Exige `pharmacy.dispensation.record` (dirección médica, veterinaria, especialistas y enfermería).
+- **Toma:** administrada (dosis, unidad y vía, con la dosis recetada precargada), omitida o rechazada (con motivo obligatorio y sin dosis). La hora real se puede indicar y no puede estar en el futuro. Exige `clinical.medication.administer`. Si la dosis dada supera en más de 10 % la calculada para la toma, avisa sin bloquear.
+- **Correcciones:** los registros no se borran. Una toma equivocada se anula con motivo y queda tachada con quién y por qué. No se registran tomas a pacientes fallecidos.
+- **Quién ve qué:** recepción y administración no ven ni registran nada de esto. Cada consulta del historial de tratamiento queda en `access_logs`.
+- **Privacidad:** notas y motivos (entrega, omisión, anulación) no llegan a la bitácora de auditoría.
+- **Pendiente:** descontar del inventario al entregar (H05), anular una entrega equivocada, tomas programadas con alertas de retraso (MAR de hospitalización, H04) y mostrar la medicación activa en el resumen de la historia.

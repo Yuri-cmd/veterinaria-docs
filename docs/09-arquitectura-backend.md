@@ -293,6 +293,12 @@ DB::transaction(function () use ($slot, $resourceIds) {
 - Rutas bajo `/api/v1/pharmacy`: `medications`, `dosage-options`, `prescriptions` (lista por paciente, detalle, alta, edición, descarte) y `prescriptions/{id}/issue|revise|void`. Las lecturas exigen `clinical.encounter.view`.
 - `config/pharmacy.php`: `stale_weight_days` (30).
 
+### Entregas y tomas (C04)
+- `TreatmentFlow` registra `dispense` y `administer` solo sobre recetas emitidas (`prescription_not_active` si no), valida que la línea sea de esa receta, pone la hora del servidor a las entregas y acepta una hora real no futura (margen de 5 minutos) en las tomas. `void` anula una toma con motivo sin borrarla. `history` devuelve entregas y tomas con el nombre de quien las registró.
+- La advertencia `dose_above_prescribed` se calcula contra `prescription_items.calculation` cuando la unidad coincide, con tolerancia del 10 %; no bloquea.
+- Rutas bajo `/api/v1/pharmacy`: `prescriptions/{id}/treatment`, `prescriptions/{id}/dispensations`, `prescriptions/{id}/administrations` y `administrations/{id}/void`.
+- Las claves foráneas compuestas llevan nombre explícito (`meddisp_*_fk`, `medadm_*_fk`): el nombre automático supera los 64 caracteres de MySQL.
+
 ### Historia clínica del paciente
 - `PatientHistoryController` (`GET /api/v1/clinical/patients/{id}/history`) devuelve resumen (paciente, últimos signos vitales, 30 pesajes) y la línea de tiempo de consultas con filtros `kind`, `status`, `from`, `to` y `diagnosis`. Las fechas se interpretan con la hora de la clínica (`ClinicTime`). Registra la consulta en `access_logs` como `patient_history`.
 - `POST /api/v1/clinical/patients/{id}/history/export` (`records.record.export`) exige `reason`, devuelve las consultas cerradas con todo su detalle (sin notas restringidas) y registra `access_logs` con `action=export` y el motivo. Sin consultas cerradas responde 422 `nothing_to_export` y no deja constancia. La respuesta incluye `staff_options` para el filtro por profesional (`staff_id`).
