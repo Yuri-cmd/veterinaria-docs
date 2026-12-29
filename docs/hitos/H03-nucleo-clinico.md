@@ -37,7 +37,7 @@
 - [ ] Calculadora de dosis como ayuda; guarda cálculo, peso, concentración usados.
 - [x] Bloqueo por alergia/contraindicación con override motivado y auditado. 🆕 R4 (C14) Cruza el principio activo con las alergias a medicamentos; las contraindicaciones por condición crónica quedan pendientes.
 - [x] Alertas de límite de dosis por especie y de peso desactualizado. 🆕 R4 El máximo por toma y por día lo define la clínica por medicamento y especie (no viene sembrado: es criterio médico); la receta avisa, no bloquea.
-- [ ] Planes terapéuticos; estados de tratamiento de §2.
+- [x] Planes terapéuticos; estados de tratamiento de §2. Pendiente, en curso, suspendido, finalizado y cancelado; «modificado» queda en el historial del plan. Con seguimiento de adherencia, motivo de suspensión y tarea de control para el equipo veterinario.
 - [x] Modificar = nueva versión; anular con motivo; correlativo legal. 🆕 R8 (C16)
 - [x] Separación prescrito / dispensado / administrado (tablas distintas). (C04) Falta la parte de inventario de la dispensación (H05).
 - [x] Registro de reacciones adversas. Desde la receta emitida; avisa en las recetas siguientes del mismo principio activo (sin bloquear) y puede registrarse además como alergia (bloquea sin motivo). No se borran: se anulan.
@@ -96,7 +96,7 @@
 - **Impresión:** documento A5 con el diálogo de impresión del navegador (sin PDF en servidor; D02 sigue abierto). Una receta anulada se imprime con la marca «RECETA ANULADA».
 - **Privacidad:** las indicaciones, el motivo de alergia y el de anulación no llegan a la bitácora de auditoría.
 - **Calculadora de dosis:** al escribir la receta muestra cuánto dar por toma, su equivalencia en ml o tabletas cuando la concentración se entiende sin ambigüedad, el total del tratamiento y si pasa el máximo de la especie. Es una ayuda; el servidor recalcula al guardar.
-- **Pendiente:** planes terapéuticos, validación de la receta impresa con asesoría (Ley 31151).
+- **Pendiente:** validación de la receta impresa con asesoría (Ley 31151).
 
 ## Hecho en entregas y tomas (C04)
 - **Tres hechos, tres registros:** lo recetado (receta), lo entregado (`medication_dispensations`) y lo efectivamente administrado (`medication_administrations`) se guardan en tablas distintas. Emitir una receta no crea ninguno de los otros dos, y entregar un medicamento no lo marca como administrado (hay prueba).
