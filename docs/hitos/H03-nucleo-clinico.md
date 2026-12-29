@@ -10,7 +10,7 @@
 - [x] Examen general y por sistemas con valores `normal / anormal / no_evaluado` (nunca default "normal"). 
 - [ ] Formularios configurables por especie/especialidad/tipo (definición JSON validada; datos en columnas/tablas).
 - [x] Evaluación: diagnósticos presuntivo/diferencial/confirmado, gravedad, pronóstico.
-- [ ] Plan vinculado a órdenes (recetas, procedimientos, futuros lab/imágenes).
+- [ ] Plan vinculado a órdenes (recetas, procedimientos, futuros lab/imágenes). (hoy: consulta y receta emitida; procedimientos, laboratorio e imágenes llegan con H04/H05)
 - [x] Cierre con reglas de completitud; cerrado = inmutable; correcciones por adenda. (C02)
 - [x] Bloqueo optimista en edición concurrente. 🆕 R2 (C15)
 - [x] `occurred_at` vs `recorded_at` + marca de registro tardío. 🆕 R3 (C19)
@@ -34,7 +34,7 @@
 - [x] Catálogo de medicamentos (principio activo, forma, concentración, presentación, controlado sí/no). (D09) Sembrado con 25 frecuentes; se administra en Administración → Farmacia (solo dirección médica).
 - [x] Receta con peso usado + fecha, profesional con credencial vigente. (C03)
 - [x] Posología estructurada con unidades estandarizadas y conversiones centralizadas. 🆕 R4
-- [ ] Calculadora de dosis como ayuda; guarda cálculo, peso, concentración usados.
+- [x] Calculadora de dosis como ayuda; guarda cálculo, peso, concentración usados. La receta guarda peso, cálculo y concentración con que se hizo.
 - [x] Bloqueo por alergia/contraindicación con override motivado y auditado. 🆕 R4 (C14) Cruza el principio activo con las alergias a medicamentos; las contraindicaciones por condición crónica quedan pendientes.
 - [x] Alertas de límite de dosis por especie y de peso desactualizado. 🆕 R4 El máximo por toma y por día lo define la clínica por medicamento y especie (no viene sembrado: es criterio médico); la receta avisa, no bloquea.
 - [x] Planes terapéuticos; estados de tratamiento de §2. Pendiente, en curso, suspendido, finalizado y cancelado; «modificado» queda en el historial del plan. Con seguimiento de adherencia, motivo de suspensión y tarea de control para el equipo veterinario.
