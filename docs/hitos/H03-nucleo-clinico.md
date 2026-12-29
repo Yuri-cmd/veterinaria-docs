@@ -48,7 +48,7 @@
 - [x] Estados borrador/emitido/firmado/anulado/sustituido.
 - [x] Firma simple en pantalla con evidencia (fecha, IP, dispositivo, firmante) — no rotulada como "firma digital". (D08)
 - [x] Plantillas mínimas (la receta usa su propio módulo): consentimiento consulta, receta, informe, constancia, certificado de defunción, consentimiento de eutanasia. 🆕 R1
-- [ ] Subida de archivos: MIME real, tamaño, antivirus en cola. 🆕 R10 (C21)
+- [x] Subida de archivos: MIME real, tamaño, antivirus en cola. 🆕 R10 (C21) En producción falta instalar ClamAV y un worker de cola.
 - [ ] Formularios de contingencia imprimibles (consulta, triaje). 🆕 R3
 
 ## Criterios de aceptación
@@ -112,5 +112,12 @@
 - **Documento:** borrador editable → emitido (número DOC-AAAA-000001, texto fijado y SHA-256) → firmado; se anula con motivo o se sustituye. Los campos `{{…}}` sin dato impiden emitir.
 - **Firma:** solo el titular o un responsable vigente con permiso de autorizar; guarda fecha, IP, navegador, firmante y la huella del texto firmado. No es firma digital.
 - **Impresión:** desde el navegador.
-- **Pendiente:** PDF en servidor y copia archivada (D02), subida de archivos (C21), formularios de contingencia, y los documentos en la línea de tiempo del paciente.
+- **Pendiente:** PDF en servidor y copia archivada (D02), formularios de contingencia, y los documentos en la línea de tiempo del paciente.
+
+## Hecho en archivos adjuntos
+- **Dónde:** en la historia del paciente y dentro de cada consulta (solo los de esa consulta).
+- **Tipos:** JPG, PNG, WebP (15 MB), PDF (20 MB) y DICOM (50 MB). Manda el contenido real, no la extensión. Las fotos se reescriben sin EXIF/GPS.
+- **Antivirus:** `FILES_SCANNER=clamav` en producción. El modo `basic` de desarrollo solo reconoce EICAR y PDF con código, y en producción deja todo «En revisión».
+- **Acceso:** disco privado; se descarga con sesión y permiso clínico, con constancia. No se borran: se anulan con motivo. No se usan URL firmadas: la sesión es más estricta.
+- **Al desplegar:** instalar ClamAV, poner `FILES_SCAN_CONNECTION=redis` con worker, ajustar `upload_max_filesize`/`post_max_size`/`client_max_body_size` a 55 MB o más e incluir `storage/app/private` en las copias de seguridad.
 
