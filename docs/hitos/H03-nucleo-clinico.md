@@ -21,7 +21,7 @@
 ### Historia clínica (§9)
 - [x] Línea de tiempo longitudinal (vista/consulta sobre eventos, no tabla monolítica). Hoy: consultas y sus diagnósticos; se suman recetas, laboratorio y documentos cuando existan.
 - [x] Filtros por tipo, estado, fecha y diagnóstico (nombre o sinónimo). Incluye el filtro por profesional.
-- [x] Resumen: alertas (con alergias y condiciones crónicas), problemas activos, últimos signos vitales y gráfico de peso. La medicación activa llega con las recetas.
+- [x] Resumen: alertas (con alergias y condiciones crónicas), problemas activos, últimos signos vitales y gráfico de peso. La medicación activa sale de las recetas emitidas cuya duración no ha terminado (o sin duración), con su última toma; las anuladas y reemplazadas no cuentan.
 - [x] Exportación completa de las consultas cerradas con motivo + `access_logs` (`export`), por el diálogo de impresión («Guardar como PDF»). El PDF generado en el servidor con hash llega con los documentos (D02).
 
 ### Diagnósticos (§10)
@@ -105,4 +105,4 @@
 - **Correcciones:** los registros no se borran. Una toma equivocada se anula con motivo y queda tachada con quién y por qué. No se registran tomas a pacientes fallecidos.
 - **Quién ve qué:** recepción y administración no ven ni registran nada de esto. Cada consulta del historial de tratamiento queda en `access_logs`.
 - **Privacidad:** notas y motivos (entrega, omisión, anulación) no llegan a la bitácora de auditoría.
-- **Pendiente:** descontar del inventario al entregar (H05), anular una entrega equivocada, tomas programadas con alertas de retraso (MAR de hospitalización, H04) y mostrar la medicación activa en el resumen de la historia.
+- **Pendiente:** descontar del inventario al entregar (H05), anular una entrega equivocada, tomas programadas con alertas de retraso (MAR de hospitalización, H04) y las recetas como eventos de la línea de tiempo.
