@@ -7,7 +7,7 @@ Lista viva. Cada ítem tiene dueño y hito que bloquea. Al resolver, registrar l
 | # | Pregunta | Propuesta por defecto | Bloquea | Estado |
 |---|---|---|---|---|
 | D01 | ¿Laragon o Docker para entorno local? ¿MySQL o PostgreSQL? | MySQL 8.0 de Laragon, sin Docker — ADR-0005 | H00 | ✅ Resuelta |
-| D02 | Generador de PDF | Browsershot (Chromium) por fidelidad HTML/CSS; DomPDF como fallback | H03 | Abierta |
+| D02 | Generador de PDF | DomPDF (PHP puro, sin instalar nada más en el servidor) | H03 | Decidida: DomPDF, aprobada por el usuario |
 | D03 | Multi-tenancy: ¿columna + scope o esquema por tenant? | Columna `organization_id` + global scope + FKs compuestas — ver ADR-0002 | H01 | Propuesta |
 | D04 | IDs | ULID — ver ADR-0003 | H01 | Propuesta |
 | D05 | Panel interno: React SPA o Filament para administración | React para todo lo operativo; evaluar Filament solo para backoffice SaaS | H01 | Abierta |

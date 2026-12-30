@@ -21,7 +21,7 @@ Guía inicial (§33). El diccionario detallado (columnas, tipos, índices) se co
 | Clínica | clinical_records, clinical_encounters, anamneses, physical_examinations, vital_signs, clinical_notes, addenda | H03 |
 | Diagnósticos | diagnoses, encounter_diagnoses, patient_diagnoses | H03 |
 | Tratamientos | treatment_plans, prescriptions, prescription_items, treatment_administrations, adverse_events, medications | H03 |
-| Documentos | documents, document_templates, document_versions, consents, signatures | H03 |
+| Documentos | documents, document_templates, document_versions, consents, signatures, document_files (PDF archivado) | H03 |
 | Preventiva | vaccines, vaccination_records, deworming_records, preventive_protocols | H04 |
 | Laboratorio | lab_orders, lab_order_items, lab_samples, lab_results, lab_result_items, lab_providers, lab_tests, lab_reference_ranges | H04 |
 | Imágenes | imaging_orders, imaging_studies, imaging_reports, imaging_files | H04 |

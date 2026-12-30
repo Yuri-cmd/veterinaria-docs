@@ -44,7 +44,7 @@
 
 ### Documentos (§24)
 - [x] Plantillas versionadas por organización (no se sobrescriben si fueron usadas), con texto propio por sede.
-- [ ] Generación PDF (D02) con numeración, metadatos, hash SHA-256; copia exacta inmutable.
+- [x] Generación PDF (D02) con numeración, metadatos, hash SHA-256; copia exacta inmutable. Con dompdf: se archiva al emitir y otra copia al firmar, con la huella del archivo verificada en cada descarga. Anulados y sustituidos se entregan marcados sin tocar lo archivado. En el servidor: `storage/` con permiso de escritura (PDF y caché de fuentes) e incluido en la copia de seguridad.
 - [x] Estados borrador/emitido/firmado/anulado/sustituido.
 - [x] Firma simple en pantalla con evidencia (fecha, IP, dispositivo, firmante) — no rotulada como "firma digital". (D08)
 - [x] Plantillas mínimas (la receta usa su propio módulo): consentimiento consulta, receta, informe, constancia, certificado de defunción, consentimiento de eutanasia. 🆕 R1
