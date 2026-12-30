@@ -17,11 +17,13 @@ Decisiones: el sistema no trae productos ni periodicidades; los define la direcc
 - [x] Reacciones post-vacunales vinculadas a expediente.
 
 ### Seguimiento (§19) — MVP
-- [ ] Seguimientos creados desde consulta, cirugía, laboratorio, alta (polimórfico al origen).
-- [ ] Tipos configurables; responsable y vencimiento (usa `tasks`).
-- [ ] Registro de contacto: contactado/no, respuesta del tutor ≠ evaluación profesional.
-- [ ] Mensaje enviado ≠ control completado.
-- [ ] Bandeja de vencidos.
+- [ ] Seguimientos creados desde consulta, cirugía, laboratorio, alta (polimórfico al origen). (hecho desde la consulta y desde la ficha; la API admite el plan de tratamiento; cirugía, laboratorio y alta llegan con sus módulos)
+- [x] Tipos configurables; responsable y vencimiento (usa `tasks`).
+- [x] Registro de contacto: contactado/no, respuesta del tutor ≠ evaluación profesional.
+- [x] Mensaje enviado ≠ control completado. Para darlo por hecho se exige un contacto con respuesta o una evaluación.
+- [x] Bandeja de vencidos.
+
+Pendiente del §19: adjuntar fotos o resultados al seguimiento y enviar el mensaje desde el sistema (hoy se anota).
 
 ### Importador de datos (🆕 R16) — MVP
 - [ ] Plantillas CSV/XLSX: clientes, pacientes, vacunas, citas futuras.
