@@ -323,3 +323,10 @@ Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Perm
 | `vital_signs.encounter_id` | Signos vitales tomados en la consulta (los del triaje usan `admission_id`) |
 | Permisos | Confirmar y resolver: `clinical.diagnosis.validate`. Administrar el catálogo: `clinical.diagnosis.manage` |
 | Bitácora | `encounter_diagnoses.note` se excluye de `audit_logs` |
+
+### clinical_forms y encounter_form_values (H03, campos adicionales)
+
+| Tabla | Contenido |
+|---|---|
+| `clinical_forms` | Formulario de la clínica: nombre, especies, tipos de consulta, especialidad y definición de campos (JSON validado). No se borra: se desactiva |
+| `encounter_form_values` | Una fila por respuesta: consulta, formulario, campo, etiqueta, tipo, unidad y valor. El valor no va a la bitácora |

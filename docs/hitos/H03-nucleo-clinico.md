@@ -8,7 +8,7 @@
 - [x] `clinical_encounters` vinculada a paciente, cliente, admisión/cita, sede, profesional, tipo.
 - [x] Anamnesis estructurada; marca dato reportado vs observado.
 - [x] Examen general y por sistemas con valores `normal / anormal / no_evaluado` (nunca default "normal"). 
-- [ ] Formularios configurables por especie/especialidad/tipo (definición JSON validada; datos en columnas/tablas).
+- [x] Formularios configurables por especie/especialidad/tipo (definición JSON validada; datos en columnas/tablas). El examen básico queda fijo y la clínica agrega campos encima; no se siembra ninguno.
 - [x] Evaluación: diagnósticos presuntivo/diferencial/confirmado, gravedad, pronóstico.
 - [ ] Plan vinculado a órdenes (recetas, procedimientos, futuros lab/imágenes). (hoy: consulta y receta emitida; procedimientos, laboratorio e imágenes llegan con H04/H05)
 - [x] Cierre con reglas de completitud; cerrado = inmutable; correcciones por adenda. (C02)
@@ -65,7 +65,8 @@
 - **Cierre:** exige motivo, un dato de anamnesis, un ítem examinado, la evaluación y un resumen. Cerrada, no se edita; se corrige con adendas (motivo, texto, autor y fecha).
 - **Concurrencia:** si otra persona guardó antes, la segunda recibe un aviso y no pisa lo guardado.
 - **Registro tardío:** si pasan más de 60 minutos entre cuándo ocurrió y cuándo se registra, queda marcado y exige un motivo (`CLINICAL_LATE_AFTER_MINUTES`).
-- **Pendiente de la consulta:** órdenes del plan (recetas, procedimientos), formularios por especie.
+- **Formularios adicionales:** la dirección médica (`clinical.form.manage`) los define en Administración → Catálogos → Formularios de consulta: campos de texto, número con unidad, lista o sí/no, opcionalmente obligatorios. Aplican según especie del paciente, tipo de consulta y especialidad de quien atiende; aparecen en el examen físico y en la historia exportada. Las respuestas guardan la etiqueta y unidad del momento (`encounter_form_values`): cambiar o desactivar un formulario no altera consultas cerradas. No se copian con «copiar de la última consulta» ni con las plantillas.
+- **Pendiente de la consulta:** órdenes del plan (recetas, procedimientos).
 
 ## Hecho en diagnósticos y signos vitales
 - **Catálogo por clínica:** 40 diagnósticos frecuentes con sinónimos, clasificación, especies a las que aplican, zoonosis y riesgo. Cada clínica agrega los suyos (permiso `clinical.diagnosis.manage`, dirección médica); se desactivan o se sustituyen por otro, nunca se borran. Las clínicas nuevas y las existentes reciben la semilla.
