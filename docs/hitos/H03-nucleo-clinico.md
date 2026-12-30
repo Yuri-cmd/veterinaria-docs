@@ -35,7 +35,7 @@
 - [x] Receta con peso usado + fecha, profesional con credencial vigente. (C03)
 - [x] Posología estructurada con unidades estandarizadas y conversiones centralizadas. 🆕 R4
 - [x] Calculadora de dosis como ayuda; guarda cálculo, peso, concentración usados. La receta guarda peso, cálculo y concentración con que se hizo.
-- [x] Bloqueo por alergia/contraindicación con override motivado y auditado. 🆕 R4 (C14) Cruza el principio activo con las alergias a medicamentos; las contraindicaciones por condición crónica quedan pendientes.
+- [x] Bloqueo por alergia/contraindicación con override motivado y auditado. 🆕 R4 (C14) Cruza el principio activo con las alergias a medicamentos y con las contraindicaciones por condición crónica que define la clínica.
 - [x] Alertas de límite de dosis por especie y de peso desactualizado. 🆕 R4 El máximo por toma y por día lo define la clínica por medicamento y especie (no viene sembrado: es criterio médico); la receta avisa, no bloquea.
 - [x] Planes terapéuticos; estados de tratamiento de §2. Pendiente, en curso, suspendido, finalizado y cancelado; «modificado» queda en el historial del plan. Con seguimiento de adherencia, motivo de suspensión y tarea de control para el equipo veterinario.
 - [x] Modificar = nueva versión; anular con motivo; correlativo legal. 🆕 R8 (C16)
@@ -92,7 +92,8 @@
 - **Borrador y emisión:** el borrador no consume número. Al emitir se asigna el correlativo REC-AAAA-000001 por sede y año, se retoma el último peso del paciente y se recalculan las dosis por kilo. Lo emitido no se edita.
 - **Credencial (C03):** emitir exige una credencial profesional verificada y vigente; sin ella, 422 `credential_required`.
 - **Posología estructurada:** cantidad, unidad (por kilo o absoluta, de una lista cerrada), vía del catálogo, cada cuántas horas y por cuántos días. Una dosis por kilo sin peso registrado no se puede emitir (`weight_required`). Hasta 15 medicamentos por receta.
-- **Alergias (C14):** al emitir se cruza el principio activo con las alergias activas a medicamentos del paciente. Si choca, 422 `allergy_block` con la lista de choques; para seguir hay que indicar un motivo (mínimo 10 caracteres) por medicamento, que queda en `allergy_overrides` con quién y cuándo. La receta muestra «Emitida con alergia».
+- **Alergias (C14):** al emitir se cruza el principio activo con las alergias activas a medicamentos del paciente. Si choca, 422 `safety_block` con la lista de choques; para seguir hay que indicar un motivo (mínimo 10 caracteres) por medicamento, que queda en `allergy_overrides` con quién y cuándo. La receta muestra «Emitida con alergia».
+- **Contraindicaciones (R4):** la dirección médica define en Administración → Farmacia → Contraindicaciones qué principio activo no va con qué condición (con otros nombres). Se compara, como palabras completas y sin tildes ni mayúsculas, con los antecedentes **crónicos** activos y los problemas activos (diagnóstico y sinónimos). Al emitir bloquea igual que una alergia, en el mismo diálogo, y queda en `contraindication_overrides`; la calculadora lo avisa antes. No se siembra ninguna regla. Una condición anotada con palabras que la regla no contempla no se detecta.
 - **Versiones (C16):** «Modificar» crea un borrador con el mismo contenido; al emitirlo conserva el número y sube la versión, y la anterior pasa a «Reemplazada». Anular exige motivo y conserva el número.
 - **Avisos que no bloquean:** peso con más de 30 días (`PHARMACY_STALE_WEIGHT_DAYS`), sin peso para una dosis por kilo, y medicamento controlado.
 - **Impresión:** documento A5 con el diálogo de impresión del navegador (sin PDF en servidor; D02 sigue abierto). Una receta anulada se imprime con la marca «RECETA ANULADA».

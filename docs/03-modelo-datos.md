@@ -38,7 +38,7 @@ Guía inicial (§33). El diccionario detallado (columnas, tipos, índices) se co
 | Integraciones | external_references, webhook_events, integration_jobs, integration_errors | H07 |
 | 🆕 Núcleo transversal | tasks, alerts, sequences, addenda, reason_codes, merge_logs, organization_features, holidays, ubigeos, units | H01 |
 | 🆕 Fallecimiento | patient_deaths (causa, tipo, disposición del cuerpo, necropsia) | H02 |
-| 🆕 Seguridad medicación | medications, active_ingredients, patient_allergies (por principio activo), dose_limits, controlled_drug_ledger, allergy_overrides | H03/H05 |
+| 🆕 Seguridad medicación | medications, active_ingredients, patient_allergies (por principio activo), dose_limits, controlled_drug_ledger, allergy_overrides, medication_contraindications, contraindication_overrides | H03/H05 |
 | 🆕 Presupuestos | estimates, estimate_items | H05 |
 | 🆕 Importación | import_batches, import_rows | H04 |
 
@@ -300,6 +300,8 @@ Motivos de inasistencia: categoría `appointment_no_show` (`reason_codes`). Perm
 | `prescriptions` | `code` (REC-AAAA-000001) se asigna al emitir y es nulo en el borrador; `version` y `replaces_id` encadenan las modificaciones; `status` draft, issued, superseded o void; `weight_kg`, `weight_measured_at` y `weight_source` guardan el peso usado; `staff_id` es quien prescribe. Único por clínica, código y versión. `lock_version` |
 | `prescription_items` | Una línea por medicamento: `dose_amount` y `dose_unit` (lista cerrada), `route` (catálogo), `frequency_hours`, `duration_days`, `quantity`, `instructions` y `calculation` (peso, dosis por toma y unidad) |
 | `allergy_overrides` | Quien prescribió pese a una alergia: receta, alergia, medicamento, motivo y usuario. Solo se agregan |
+| `medication_contraindications` | Principio activo que no va con una condición crónica: condición, otros nombres e indicación. Lo define la clínica |
+| `contraindication_overrides` | Quien prescribió pese a una contraindicación: receta, medicamento, regla, condición, antecedente, motivo y usuario. Solo se agregan |
 | Permisos | `pharmacy.prescription.issue`, `.modify`, `.void` y `pharmacy.medication.manage` (dirección médica) |
 | Bitácora | `instructions` y `void_reason` de la receta, `instructions` de la línea y `reason` del override se excluyen de `audit_logs` |
 
