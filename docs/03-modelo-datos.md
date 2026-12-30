@@ -22,7 +22,7 @@ Guía inicial (§33). El diccionario detallado (columnas, tipos, índices) se co
 | Diagnósticos | diagnoses, encounter_diagnoses, patient_diagnoses | H03 |
 | Tratamientos | treatment_plans, prescriptions, prescription_items, treatment_administrations, adverse_events, medications | H03 |
 | Documentos | documents, document_templates, document_versions, consents, signatures, document_files (PDF archivado) | H03 |
-| Preventiva | vaccines, vaccination_records, deworming_records, preventive_protocols | H04 |
+| Preventiva | preventive_products, preventive_protocols, preventive_applications (vacunas y desparasitaciones), preventive_schedules, preventive_reactions | H04 |
 | Laboratorio | lab_orders, lab_order_items, lab_samples, lab_results, lab_result_items, lab_providers, lab_tests, lab_reference_ranges | H04 |
 | Imágenes | imaging_orders, imaging_studies, imaging_reports, imaging_files | H04 |
 | Procedimientos | procedures, procedure_records, procedure_materials | H04 |

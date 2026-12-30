@@ -1,18 +1,20 @@
 # H04 — Continuidad clínica
 
-**Spec:** §12 Preventiva, §13 Laboratorio, §14 Imágenes, §15 Procedimientos, §19 Seguimiento, §20 Derivaciones. **Edición:** Practice (12, 19) / Clinic (resto). **Depende de:** H03. **Estado:** ⬜
+**Spec:** §12 Preventiva, §13 Laboratorio, §14 Imágenes, §15 Procedimientos, §19 Seguimiento, §20 Derivaciones. **Edición:** Practice (12, 19) / Clinic (resto). **Depende de:** H03. **Estado:** 🟡 en curso (Preventiva)
 
 > Para el **MVP piloto** basta con Preventiva + Seguimiento + Importador (R16). El resto puede seguir en paralelo al piloto.
 
 ## Tareas
 
 ### Medicina preventiva (§12) — MVP
-- [ ] Catálogo de vacunas y antiparasitarios; protocolos por especie/edad/condición (configurables).
-- [ ] Registro de aplicación con lote, vencimiento, vía, lugar anatómico, profesional.
-- [ ] Generación de próximo refuerzo sin duplicados; fecha sugerida vs confirmada.
-- [ ] Carné de vacunación y certificado PDF.
-- [ ] Lista de pendientes/vencidos por sede.
-- [ ] Reacciones post-vacunales vinculadas a expediente.
+- [x] Catálogo de vacunas y antiparasitarios; protocolos por especie/edad/condición (configurables).
+- [x] Registro de aplicación con lote, vencimiento, vía, lugar anatómico, profesional.
+- [x] Generación de próximo refuerzo sin duplicados; fecha sugerida vs confirmada.
+- [ ] Carné de vacunación y certificado PDF. (hecho el carné; falta el certificado numerado y archivado, que irá con Documentos)
+
+Decisiones: el sistema no trae productos ni periodicidades; los define la dirección médica. Vacunas y desparasitaciones comparten tabla, distinguidas por tipo. Los recordatorios automáticos de refuerzo quedan pendientes.
+- [x] Lista de pendientes/vencidos por sede.
+- [x] Reacciones post-vacunales vinculadas a expediente.
 
 ### Seguimiento (§19) — MVP
 - [ ] Seguimientos creados desde consulta, cirugía, laboratorio, alta (polimórfico al origen).
