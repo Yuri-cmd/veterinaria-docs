@@ -10,7 +10,7 @@
 - [x] Catálogo de vacunas y antiparasitarios; protocolos por especie/edad/condición (configurables).
 - [x] Registro de aplicación con lote, vencimiento, vía, lugar anatómico, profesional.
 - [x] Generación de próximo refuerzo sin duplicados; fecha sugerida vs confirmada.
-- [ ] Carné de vacunación y certificado PDF. (hecho el carné; falta el certificado numerado y archivado, que irá con Documentos)
+- [x] Carné de vacunación y certificado PDF. El certificado es un documento (numerado, PDF archivado con huella, anulable): solo lista las vacunas aplicadas en la clínica (no las declaradas por el tutor ni las importadas), no se edita a mano, no se emite si el carné cambió desde el borrador y exige credencial verificada. Se pide desde Vacunas → **Certificado**. *(Pendiente: validar el formato con la autoridad o un asesor antes de usarlo en trámites, por ejemplo viajes.)*
 
 Decisiones: el sistema no trae productos ni periodicidades; los define la dirección médica. Vacunas y desparasitaciones comparten tabla, distinguidas por tipo. Los recordatorios automáticos de refuerzo quedan pendientes.
 - [x] Lista de pendientes/vencidos por sede.
