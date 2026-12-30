@@ -27,6 +27,7 @@ Guía inicial (§33). El diccionario detallado (columnas, tipos, índices) se co
 | Imágenes | imaging_orders, imaging_studies, imaging_reports, imaging_files | H04 |
 | Procedimientos | procedures, procedure_records, procedure_materials | H04 |
 | Seguimiento | follow_ups, follow_up_events, reminders | H04 |
+| Migración | import_batches, import_records (marca de origen de cada registro importado) | H04 |
 | Derivación | referrals, referral_attachments, referral_responses | H04 |
 | Cirugía | surgeries, surgical_teams, anesthesia_records, surgery_checklists, recovery_records | H05 |
 | Hospitalización | hospitalizations, hospitalization_spaces, patient_observations, nursing_tasks, medication_administration_records, handovers | H05 |

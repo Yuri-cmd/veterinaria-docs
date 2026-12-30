@@ -26,8 +26,10 @@ Decisiones: el sistema no trae productos ni periodicidades; los define la direcc
 Pendiente del §19: adjuntar fotos o resultados al seguimiento y enviar el mensaje desde el sistema (hoy se anota).
 
 ### Importador de datos (🆕 R16) — MVP
-- [ ] Plantillas CSV/XLSX: clientes, pacientes, vacunas, citas futuras.
-- [ ] Modo simulación, errores por fila, deduplicación, marca `source=migration`, reversión por lote.
+- [ ] Plantillas CSV/XLSX: clientes, pacientes, vacunas, citas futuras. *(Hecho en CSV; XLSX necesita una librería nueva, sin aprobar.)*
+- [x] Modo simulación, errores por fila, deduplicación, marca de origen (`import_records`), reversión por lote.
+
+Menú **Importar datos** (solo administración de la clínica). Cada fila usa las mismas reglas que las pantallas; las filas con error o ya registradas se omiten y se informan. Máximo 1000 filas y 1 MB por archivo. Vacunas y citas quedan en la sede activa, y los productos y servicios deben existir antes. La simulación recorre la importación completa dentro de una transacción que se deshace, así que conviene importar fuera del horario de atención. Deshacer conserva lo que ya se usó o modificó.
 
 ### Laboratorio (§13)
 - [ ] Catálogo de pruebas y parámetros; rangos de referencia por especie/edad/método con fuente.
