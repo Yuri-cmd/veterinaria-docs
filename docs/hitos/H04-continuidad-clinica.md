@@ -23,7 +23,7 @@ Decisiones: el sistema no trae productos ni periodicidades; los define la direcc
 - [x] Mensaje enviado ≠ control completado. Para darlo por hecho se exige un contacto con respuesta o una evaluación.
 - [x] Bandeja de vencidos.
 
-Pendiente del §19: adjuntar fotos o resultados al seguimiento y enviar el mensaje desde el sistema (hoy se anota).
+Desde el seguimiento se envía un correo al titular (queda anotado con su estado de entrega y no cuenta como control hecho) y se adjuntan fotos o resultados, que solo ve quien tiene permiso clínico. El correo sale por el mismo proveedor que los recordatorios; WhatsApp solo se anota.
 
 ### Importador de datos (🆕 R16) — MVP
 - [x] Plantillas CSV/XLSX: clientes, pacientes, vacunas, citas futuras. Lee `.xlsx` (openspout) y CSV, reconoce nombres de columna habituales («DNI», «Mascota», «Canino»…) y trae un ejemplo ficticio en [docs/importacion](../importacion/README.md). *(Falta probar con datos anonimizados de la clínica piloto.)*
