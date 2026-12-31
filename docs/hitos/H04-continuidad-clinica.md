@@ -56,6 +56,7 @@ Menú **Importar datos** (solo administración de la clínica). Cada fila usa la
 - [ ] Respuesta integrada al expediente; alertas de derivaciones sin respuesta.
 
 ## Criterios de aceptación
-- [ ] Flujos §35.D (vacunación) y §35.E (laboratorio) en E2E.
-- [ ] C07 en verde.
+- [x] Flujo §35.D (vacunación) en E2E: `flow-vaccination.spec.ts`, pasos 1 a 6.
+- [ ] Flujo §35.E (laboratorio) en E2E. Necesita el módulo de laboratorio; no forma parte del MVP piloto.
+- [ ] C07 en verde (también depende del laboratorio).
 - [ ] Importación de datos reales anonimizados de la clínica piloto sin errores no explicados.
