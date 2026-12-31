@@ -12,7 +12,7 @@
 - [x] Generación de próximo refuerzo sin duplicados; fecha sugerida vs confirmada.
 - [x] Carné de vacunación y certificado PDF. El certificado es un documento (numerado, PDF archivado con huella, anulable): solo lista las vacunas aplicadas en la clínica (no las declaradas por el tutor ni las importadas), no se edita a mano, no se emite si el carné cambió desde el borrador y exige credencial verificada. Se pide desde Vacunas → **Certificado**. *(Pendiente: validar el formato con la autoridad o un asesor antes de usarlo en trámites, por ejemplo viajes.)*
 
-Decisiones: el sistema no trae productos ni periodicidades; los define la dirección médica. Vacunas y desparasitaciones comparten tabla, distinguidas por tipo. Los recordatorios automáticos de refuerzo quedan pendientes.
+Decisiones: el sistema no trae productos ni periodicidades; los define la dirección médica. Vacunas y desparasitaciones comparten tabla, distinguidas por tipo. El aviso al tutor sale por correo 7 días antes (configurable con `PREVENTIVE_REMINDERS_DAYS_BEFORE`), una sola vez por paciente y fecha, sin nombrar el producto; lo vencido no se avisa solo y la lista de «Vacunas» muestra si se avisó o si hay que llamar. Requiere el programador de tareas (cron) activo en el servidor.
 - [x] Lista de pendientes/vencidos por sede.
 - [x] Reacciones post-vacunales vinculadas a expediente.
 
